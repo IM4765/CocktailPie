@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>CocktailPie — 368-Drink Mixology Color Pie Quiz &amp; Atlas</title>
+  <title>CocktailPie — 552-Drink Global Mixology Color Pie Quiz &amp; Atlas</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -121,7 +121,7 @@
         <button id="modalCloseBtn" class="w-8 h-8 rounded-lg surface-elevated text-slate-300 hover:text-white font-bold">✕</button>
       </div>
       <h2 id="modalTitle" class="font-display text-2xl font-bold text-white">Blitz Time Up!</h2>
-      <p id="modalSubtitle" class="text-sm text-slate-300">Here is your mixology performance breakdown.</p>
+      <p id="modalSubtitle" class="text-sm text-slate-300">Here is your global mixology performance breakdown.</p>
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="p-3 rounded-xl surface-elevated">
           <div class="text-[10px] uppercase text-slate-400">Score</div>
@@ -151,15 +151,15 @@
         <div class="truncate">
           <div class="flex items-center gap-1.5">
             <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight leading-none">CocktailPie</h1>
-            <span id="headerTotalBadge" class="hidden sm:inline-flex text-[10px] font-mono-code uppercase tracking-wider px-1.5 py-0.5 rounded accent-pill">368 DRINKS</span>
+            <span id="headerTotalBadge" class="hidden sm:inline-flex text-[10px] font-mono-code uppercase tracking-wider px-1.5 py-0.5 rounded accent-pill">552 DRINKS</span>
           </div>
-          <p class="text-[11px] text-slate-400 truncate mt-0.5">Liquid Ratio &amp; Mixology Color Atlas</p>
+          <p class="text-[11px] text-slate-400 truncate mt-0.5">Global Liquid Ratio &amp; Mixology Color Atlas</p>
         </div>
       </div>
 
       <nav class="flex items-center p-1 rounded-xl surface-elevated shrink-0" aria-label="Primary Views">
         <button id="navQuizBtn" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-950 shadow">Quiz</button>
-        <button id="navAtlasBtn" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">Atlas (<span id="navAtlasCount">368</span>)</button>
+        <button id="navAtlasBtn" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">Atlas (<span id="navAtlasCount">552</span>)</button>
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -223,21 +223,23 @@
         <div class="space-y-2 pt-1.5 border-t border-white/5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
             <div class="flex items-center gap-2 flex-wrap">
-              <span>Pool: <strong id="activePoolLabel" class="text-slate-200">All 368 Drinks</strong></span>
+              <span>Pool: <strong id="activePoolLabel" class="text-slate-200">All 552 Drinks</strong></span>
               <span>•</span>
               <select id="spiritFilterSelect" class="px-2 py-1 rounded-lg bg-black/40 border border-white/10 text-xs text-slate-200 focus:outline-none focus:border-amber-400">
                 <option value="all">All Spirits &amp; Palettes</option>
                 <option value="Gin">Gin / Botanical</option>
                 <option value="Whiskey">Whiskey / Bourbon / Scotch</option>
                 <option value="Rum">Rum / Cachaça</option>
-                <option value="Agave">Agave / Tequila / Mezcal</option>
+                <option value="Agave">Agave / Tequila / Mezcal / Sotol</option>
                 <option value="Vodka">Vodka</option>
-                <option value="Brandy">Brandy / Cognac / Pisco</option>
+                <option value="Brandy">Brandy / Cognac / Pisco / Singani</option>
+                <option value="Asian Spirits">Sake / Soju / Shochu / Baijiu / Umeshu</option>
+                <option value="Regional Spirits">Arak / Feni / Amarula / Global Spirits</option>
                 <option value="Liqueur">Liqueur / Amaro / Wine</option>
                 <option value="Zero-Proof">Zero-Proof (0.0% ABV)</option>
               </select>
             </div>
-            <button id="drawerShortcutBtn" class="text-amber-400 hover:underline font-medium">Themes &amp; Badges ›</button>
+            <button id="drawerShortcutBtn" class="text-amber-400 hover:underline font-medium">Barback Filters, Themes &amp; Badges ›</button>
           </div>
           <div id="categoryChipsRow" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
         </div>
@@ -247,8 +249,8 @@
       <div class="surface-card p-4 sm:p-6 relative overflow-hidden">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <div>
-            <span class="text-[11px] font-mono-code uppercase tracking-widest text-amber-400">Identify the Cocktail by Liquid, Sweetener, Spritz &amp; Garnish Proportions</span>
-            <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">Which cocktail matches this color ratio?</h2>
+            <span class="text-[11px] font-mono-code uppercase tracking-widest text-amber-400">Identify the Drink by Liquid, Sweetener, Spritz &amp; Garnish Proportions</span>
+            <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">Which cocktail or mocktail matches this color ratio?</h2>
           </div>
           <button id="fanOutBtn" class="self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-semibold surface-elevated hover:border-white/30 text-slate-200 flex items-center gap-1.5 transition">
             <span>💥</span>
@@ -298,7 +300,7 @@
         <!-- Typing Mode Panel -->
         <div id="typingPanel" class="hidden mt-3 space-y-2.5">
           <div class="flex gap-2">
-            <input id="typingInput" list="drinkDatalist" type="text" autocomplete="off" placeholder="Type cocktail or mocktail name (e.g., Negroni, Mai Tai, Virgin Mojito)..." class="flex-1 px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400" />
+            <input id="typingInput" list="drinkDatalist" type="text" autocomplete="off" placeholder="Type cocktail or mocktail name (e.g., Negroni, Yuzu Chu-Hi, Karkadeh Fizz)..." class="flex-1 px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400" />
             <datalist id="drinkDatalist"></datalist>
             <button id="submitTypingBtn" class="px-5 py-3 rounded-xl btn-accent text-sm shrink-0">Submit</button>
           </div>
@@ -375,18 +377,18 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: 368-DRINK ATLAS ==================== -->
+    <!-- ==================== VIEW 2: 552-DRINK ATLAS ==================== -->
     <section id="viewAtlas" class="hidden space-y-4">
       <div class="surface-card p-3.5 sm:p-4 space-y-3">
         <div class="flex flex-col sm:flex-row gap-2.5">
           <div class="relative flex-1">
-            <input id="atlasSearchInput" type="text" placeholder="Search all 368 cocktails & mocktails by name, spirit, ingredient, sweetener, or garnish..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <input id="atlasSearchInput" type="text" placeholder="Search all 552 cocktails & mocktails by name, origin, spirit, ingredient, sweetener, or garnish..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
             </svg>
           </div>
           <select id="atlasCategorySelect" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
-            <option value="all">All 8 Categories (368)</option>
+            <option value="all">All 12 Categories (552)</option>
             <option value="IBA Unforgettables">1. IBA Unforgettables (46)</option>
             <option value="Contemporary Classics">2. Contemporary Classics (46)</option>
             <option value="New Era Drinks">3. New Era Drinks (46)</option>
@@ -395,6 +397,10 @@
             <option value="Classics & Sours">6. Classics &amp; Sours (46)</option>
             <option value="Modern & Craft">7. Modern &amp; Craft (46)</option>
             <option value="Zero-Proof Mocktails">8. Zero-Proof Mocktails (46)</option>
+            <option value="East & Southeast Asian Mixology">9. East &amp; Southeast Asian Mixology (46)</option>
+            <option value="Middle Eastern, South Asian & African Drinks">10. Middle Eastern, South Asian &amp; African Drinks (46)</option>
+            <option value="Latin American & Caribbean Heritage">11. Latin American &amp; Caribbean Heritage (46)</option>
+            <option value="Global Zero-Proof & Non-Western Mocktails">12. Global Zero-Proof &amp; Non-Western Mocktails (46)</option>
           </select>
         </div>
         <div id="atlasCategoryChips" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
@@ -410,7 +416,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button id="atlasPrevBtn" class="px-3 py-2 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">◀ Prev</button>
-            <span id="atlasCounterLabel" class="text-xs font-mono-code text-amber-400 font-semibold px-1">1 / 368</span>
+            <span id="atlasCounterLabel" class="text-xs font-mono-code text-amber-400 font-semibold px-1">1 / 552</span>
             <button id="atlasNextBtn" class="px-3 py-2 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">Next ▶</button>
             <button id="atlasQuizDrinkBtn" class="px-3.5 py-2 rounded-xl btn-accent text-xs">🎯 Quiz This</button>
           </div>
@@ -452,10 +458,10 @@
         </div>
       </div>
 
-      <!-- Full Scrollable 368-Drink Grid -->
+      <!-- Full Scrollable 552-Drink Grid -->
       <div class="surface-card p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-white">Browse Matching Drinks (<span id="atlasGridCount">368</span>)</h3>
+          <h3 class="text-sm font-bold text-white">Browse Matching Drinks (<span id="atlasGridCount">552</span>)</h3>
           <span class="text-xs text-slate-400">Click any card to inspect full glass &amp; recipe</span>
         </div>
         <div id="atlasGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
@@ -469,7 +475,7 @@
     <div class="flex items-center justify-between border-b border-white/10 pb-4">
       <div>
         <h2 class="font-display text-xl font-bold text-white">Barback Ledger &amp; Settings</h2>
-        <p class="text-xs text-slate-400">Rank, badges, themes &amp; accessibility</p>
+        <p class="text-xs text-slate-400">Deck filters, rank, badges, themes &amp; accessibility</p>
       </div>
       <button id="closeDrawerBtn" class="w-9 h-9 rounded-xl surface-elevated text-slate-300 hover:text-white flex items-center justify-center font-bold">✕</button>
     </div>
@@ -500,12 +506,44 @@
       </div>
       <div class="p-3 rounded-xl surface-card">
         <div class="text-[10px] uppercase text-slate-400">Mastered</div>
-        <div id="statMasteredVal" class="font-mono-code text-base font-bold text-sky-400 mt-0.5">0/368</div>
+        <div id="statMasteredVal" class="font-mono-code text-base font-bold text-sky-400 mt-0.5">0/552</div>
+      </div>
+    </div>
+
+    <!-- Barback Deck Filters -->
+    <div class="space-y-2.5 pt-2 border-t border-white/10">
+      <div class="flex items-center justify-between">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quiz Deck &amp; Palette Filters</h4>
+        <button id="drawerResetFiltersBtn" class="text-[11px] text-amber-400 hover:underline font-medium">Reset Filters</button>
+      </div>
+      <div class="space-y-2">
+        <div>
+          <label for="drawerCategorySelect" class="block text-[11px] text-slate-400 mb-1">Category Pool (12 Categories × 46 = 552)</label>
+          <select id="drawerCategorySelect" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400">
+            <option value="all">All 12 Categories (552 Drinks)</option>
+          </select>
+        </div>
+        <div>
+          <label for="drawerSpiritSelect" class="block text-[11px] text-slate-400 mb-1">Spirit Base / Color Palette</label>
+          <select id="drawerSpiritSelect" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400">
+            <option value="all">All Spirits &amp; Palettes</option>
+            <option value="Gin">Gin / Botanical</option>
+            <option value="Whiskey">Whiskey / Bourbon / Scotch</option>
+            <option value="Rum">Rum / Cachaça</option>
+            <option value="Agave">Agave / Tequila / Mezcal / Sotol</option>
+            <option value="Vodka">Vodka</option>
+            <option value="Brandy">Brandy / Cognac / Pisco / Singani</option>
+            <option value="Asian Spirits">Sake / Soju / Shochu / Baijiu / Umeshu</option>
+            <option value="Regional Spirits">Arak / Feni / Amarula / Global Spirits</option>
+            <option value="Liqueur">Liqueur / Amaro / Wine</option>
+            <option value="Zero-Proof">Zero-Proof (0.0% ABV)</option>
+          </select>
+        </div>
       </div>
     </div>
 
     <!-- Badges -->
-    <div class="space-y-2">
+    <div class="space-y-2 pt-2 border-t border-white/10">
       <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Mixology Badges</h4>
       <div id="badgesGrid" class="grid grid-cols-2 gap-2"></div>
     </div>
@@ -553,7 +591,8 @@
     "use strict";
 
     // =========================================================================
-    // 1. COMPLETE 368-DRINK DATASET (8 CATEGORIES x 46 DRINKS = 368)
+    // 1. COMPLETE 552-DRINK DATASET (12 CATEGORIES x 46 DRINKS = 552)
+    //    Retains 100% of the original 368 drinks + adds 184 non-Western drinks
     // =========================================================================
     const CATEGORIES = [
       "IBA Unforgettables",
@@ -563,7 +602,11 @@
       "Aperitifs & Highballs",
       "Classics & Sours",
       "Modern & Craft",
-      "Zero-Proof Mocktails"
+      "Zero-Proof Mocktails",
+      "East & Southeast Asian Mixology",
+      "Middle Eastern, South Asian & African Drinks",
+      "Latin American & Caribbean Heritage",
+      "Global Zero-Proof & Non-Western Mocktails"
     ];
 
     const RAW_SEED_DRINKS = [
@@ -771,11 +814,104 @@
       ["Virgin Pina Colada", "Zero-Proof Mocktails", "Zero-Proof", "San Juan, Puerto Rico", 0, "hurricane", "crushed", "shaken", "Pineapple Wedge & Cherry", "Sweet golden pineapple juice shaken creamy with rich coconut milk.", [[62, "#FACC15", "Fresh Pineapple Juice"], [32, "#FFFFFF", "Cream of Coconut"], [6, "#A3E635", "Fresh Lime Juice"]]],
       ["Cucumber Mint Cooler", "Zero-Proof Mocktails", "Zero-Proof", "California (2015)", 0, "collins", "cubed", "shaken", "Cucumber Ribbon & Mint", "Cold-pressed English cucumber, lime, honey syrup, and sparkling water.", [[42, "#E0F2FE", "Sparkling Mineral Water"], [34, "#4ADE80", "Pressed Cucumber Juice"], [14, "#A3E635", "Fresh Lime Juice"], [10, "#F59E0B", "Honey Syrup"]]],
       ["Blood Orange Tonic", "Zero-Proof Mocktails", "Zero-Proof", "Sicily / Milan (2018)", 0, "wine", "cubed", "built", "Blood Orange Wheel", "Ruby Sicilian blood orange juice lengthened with crisp quinine tonic.", [[54, "#E0F2FE", "Indian Tonic Water"], [42, "#DC2626", "Blood Orange Juice"], [4, "#FDE047", "Lemon Squeeze"]]],
-      ["Mango Lassi Fizz", "Zero-Proof Mocktails", "Zero-Proof", "Mumbai / London (2019)", 0, "highball", "cubed", "shaken", "Crushed Pistachio & Mint", "Alphonso mango puree, cardamom yogurt, and a light sparkling lift.", [[46, "#F59E0B", "Alphonso Mango Puree"], [34, "#FFFBEB", "Cardamom Yogurt"], [20, "#E0F2FE", "Sparkling Water"]]]
+      ["Mango Lassi Fizz", "Zero-Proof Mocktails", "Zero-Proof", "Mumbai / London (2019)", 0, "highball", "cubed", "shaken", "Crushed Pistachio & Mint", "Alphonso mango puree, cardamom yogurt, and a light sparkling lift.", [[46, "#F59E0B", "Alphonso Mango Puree"], [34, "#FFFBEB", "Cardamom Yogurt"], [20, "#E0F2FE", "Sparkling Water"]]],
+
+      // --- 9. East & Southeast Asian Mixology (46) ---
+      ["Tamagozake", "East & Southeast Asian Mixology", "Asian Spirits", "Edo / Tokyo, Japan", 8, "rocks", "none", "stirred", "Grated Fresh Ginger", "Velvety warm Japanese sake whisked with beaten egg yolk and cane honey.", [[68, "#F8FAFC", "Junmai Sake"], [20, "#FDE047", "Whisked Egg Yolk"], [12, "#F59E0B", "Acacia Honey"]]],
+      ["Yuzu Chu-Hi", "East & Southeast Asian Mixology", "Asian Spirits", "Tokyo, Japan (1980s)", 9, "highball", "cubed", "built", "Yuzu Peel Coin", "Crisp barley shochu highball charged with sparkling water and aromatic yuzu citrus.", [[54, "#E0F2FE", "Sparkling Water"], [32, "#F1F5F9", "Mugi Shochu"], [14, "#BEF264", "Japanese Yuzu Juice"]]],
+      ["Umeshu Soda (Ume Highball)", "East & Southeast Asian Mixology", "Asian Spirits", "Wakayama, Japan", 8, "highball", "cubed", "built", "Green Ume Plum", "Amber Japanese plum liqueur lengthened over ice with brisk soda water.", [[62, "#E0F2FE", "Club Soda"], [36, "#D97706", "Aged Umeshu Plum Liqueur"], [2, "#84CC16", "Shiso Leaf Essence"]]],
+      ["Saketini", "East & Southeast Asian Mixology", "Asian Spirits", "Tokyo / Ginza (1990s)", 22, "martini", "none", "stirred", "Cucumber Ribbon", "Dry Ginjo sake stirred icy cold with crisp London dry gin and cucumber.", [[58, "#E2E8F0", "London Dry Gin"], [40, "#F8FAFC", "Daiginjo Sake"], [2, "#22C55E", "Cucumber Essence"]]],
+      ["Somaek", "East & Southeast Asian Mixology", "Asian Spirits", "Seoul, South Korea (1990s)", 11, "highball", "none", "built", "None", "Korea iconic social bomb uniting crisp Jinro-style soju with cold lager beer.", [[70, "#FACC15", "Korean Pale Lager"], [30, "#F8FAFC", "Distilled Rice Soju"]]],
+      ["Yakult Soju Cocktail", "East & Southeast Asian Mixology", "Asian Spirits", "Seoul, South Korea (2000s)", 10, "highball", "cubed", "shaken", "Lemon Wheel", "Tangy cultured yogurt drink shaken frosty with Korean soju and lemon-lime soda.", [[42, "#FFFBEB", "Cultured Yogurt Drink"], [32, "#F8FAFC", "Korean Soju"], [26, "#ECFCCB", "Lemon-Lime Soda"]]],
+      ["Melona Soju Fizz", "East & Southeast Asian Mixology", "Asian Spirits", "Seoul / Itaewon (2010s)", 10, "highball", "cubed", "shaken", "Honeydew Melon Ball", "Creamy Korean honeydew melon cordial blended with soju and sparkling soda.", [[42, "#4ADE80", "Honeydew Melon Cream"], [32, "#F8FAFC", "Korean Soju"], [26, "#E0F2FE", "Sparkling Soda"]]],
+      ["Makgeolli Mango Cooler", "East & Southeast Asian Mixology", "Asian Spirits", "Seoul, South Korea", 6, "rocks", "cubed", "shaken", "Mint Sprig", "Milky fermented Korean rice wine brightened with ripe Alphonso mango puree.", [[62, "#F8FAFC", "Unfiltered Makgeolli"], [28, "#F59E0B", "Ripe Mango Puree"], [10, "#FDE047", "Fresh Lemon Juice"]]],
+      ["Baijiu Lychee Martini", "East & Southeast Asian Mixology", "Asian Spirits", "Shanghai, China (2012)", 23, "martini", "none", "shaken", "Peeled Lychee Fruit", "Fragrant light-aroma sorghum baijiu softened by sweet lychee nectar and lime.", [[44, "#F8FAFC", "Light-Aroma Baijiu"], [36, "#F1F5F9", "Lychee Nectar"], [12, "#A3E635", "Fresh Lime Juice"], [8, "#FED7AA", "Cointreau"]]],
+      ["Osmanthus Baijiu Highball", "East & Southeast Asian Mixology", "Asian Spirits", "Hangzhou / Beijing (2016)", 12, "highball", "cubed", "built", "Dried Osmanthus Blossoms", "Apricot-scented golden osmanthus honey tames crisp baijiu and tonic water.", [[56, "#E0F2FE", "Tonic Water"], [28, "#F8FAFC", "Fenjiu Baijiu"], [16, "#F59E0B", "Osmanthus Honey Syrup"]]],
+      ["Sichuan Peppercorn Negroni", "East & Southeast Asian Mixology", "Gin", "Chengdu / Hong Kong (2018)", 24, "rocks", "big_rock", "stirred", "Orange Peel & Peppercorns", "Tingly red Sichuan peppercorn-infused gin meets Campari and sweet vermouth.", [[34, "#E2E8F0", "Sichuan Pepper Gin"], [33, "#DC2626", "Campari"], [33, "#7F1D1D", "Sweet Vermouth"]]],
+      ["Calamansi Gin Fizz", "East & Southeast Asian Mixology", "Gin", "Manila, Philippines", 14, "highball", "cubed", "shaken", "Halved Calamansi Lime", "Tart-floral Philippine calamansi citrus shaken with botanical gin and soda.", [[36, "#F1F5F9", "Botanical Gin"], [34, "#E0F2FE", "Club Soda"], [18, "#84CC16", "Fresh Calamansi Juice"], [12, "#FEF9C3", "Cane Syrup"]]],
+      ["Lambanog Coconut Sour", "East & Southeast Asian Mixology", "Regional Spirits", "Quezon, Philippines", 20, "coupe", "none", "shaken", "Toasted Coconut Flakes", "Distilled Philippine coconut palm nectar shaken with calamansi and cream.", [[50, "#F8FAFC", "Aged Lambanog"], [22, "#84CC16", "Calamansi Juice"], [16, "#FFFFFF", "Coconut Cream"], [12, "#F59E0B", "Muscovado Syrup"]]],
+      ["Sabai Sabai", "East & Southeast Asian Mixology", "Regional Spirits", "Bangkok, Thailand (2004)", 18, "rocks", "cubed", "shaken", "Thai Sweet Basil Bouquet", "Thai sugarcane spirit Mekhong shaken with lime, honey, and aromatic sweet basil.", [[50, "#B45309", "Mekhong Thai Spirit"], [22, "#A3E635", "Fresh Lime Juice"], [18, "#F59E0B", "Wildflower Honey"], [10, "#16A34A", "Thai Sweet Basil"]]],
+      ["Thai Tea Rum Punch", "East & Southeast Asian Mixology", "Rum", "Bangkok / Chiang Mai", 15, "highball", "cubed", "layered", "Star Anise Pod", "Spiced amber Ceylon Thai tea and dark rum layered under sweetened condensed milk.", [[44, "#EA580C", "Brewed Thai Tea"], [30, "#92400E", "Spiced Amber Rum"], [26, "#FFFBEB", "Condensed Cream Layer"]]],
+      ["Lemongrass Tom Yum Sling", "East & Southeast Asian Mixology", "Gin", "Bangkok, Thailand (2015)", 17, "highball", "cubed", "shaken", "Lemongrass Stalk & Chili", "Kaffir lime leaf, lemongrass, and bird-eye chili infuse a bright gin highball.", [[48, "#F1F5F9", "London Dry Gin"], [22, "#A3E635", "Fresh Lime Juice"], [18, "#84CC16", "Lemongrass-Kaffir Syrup"], [12, "#DC2626", "Bird-Eye Chili Tincture"]]],
+      ["Pandan Kaya Colada", "East & Southeast Asian Mixology", "Rum", "Singapore / Kuala Lumpur", 16, "tiki", "crushed", "shaken", "Pandan Leaf Knot", "Fragrant emerald pandan leaf extract and coconut cream blended with aged rum.", [[42, "#FACC15", "Pineapple Juice"], [30, "#F8FAFC", "White Rum"], [18, "#FFFFFF", "Coconut Cream"], [10, "#16A34A", "Pandan Leaf Extract"]]],
+      ["Matcha Gin Highball", "East & Southeast Asian Mixology", "Gin", "Kyoto, Japan (2017)", 13, "highball", "cubed", "built", "Dusting of Uji Matcha", "Ceremonial Uji green tea whisked over botanical gin and sparkling soda.", [[54, "#E0F2FE", "Sparkling Water"], [28, "#F1F5F9", "Japanese Craft Gin"], [18, "#22C55E", "Whisked Uji Matcha"]]],
+      ["Hojicha Old Fashioned", "East & Southeast Asian Mixology", "Whiskey", "Tokyo, Japan (2019)", 30, "rocks", "big_rock", "stirred", "Orange Peel", "Toasty roasted green tea Japanese whisky stirred with kuromitsu black sugar.", [[84, "#D97706", "Hojicha Japanese Whisky"], [14, "#3E1F0D", "Kuromitsu Black Sugar"], [2, "#7C2D12", "Aromatic Bitters"]]],
+      ["Vietnamese Egg Coffee Martini", "East & Southeast Asian Mixology", "Vodka", "Hanoi, Vietnam (2018)", 17, "coupe", "none", "layered", "Cocoa Dust", "Robusta phin coffee and vodka crowned with whipped condensed egg yolk custard.", [[40, "#1C1917", "Vietnamese Robusta Coffee"], [32, "#F8FAFC", "Vodka"], [28, "#FEF08A", "Whipped Egg Custard"]]],
+      ["Midori Yuzu Sour", "East & Southeast Asian Mixology", "Liqueur", "Osaka, Japan", 15, "coupe", "none", "shaken", "Yuzu Zest", "Vibrant emerald melon liqueur balanced by tart Japanese yuzu and egg white.", [[44, "#22C55E", "Midori Melon Liqueur"], [24, "#BEF264", "Fresh Yuzu Juice"], [20, "#F8FAFC", "Vodka"], [12, "#FFFFFF", "Egg White Foam"]]],
+      ["Ginseng Honey Soju Tonic", "East & Southeast Asian Mixology", "Asian Spirits", "Geumsan / Seoul", 12, "highball", "cubed", "built", "Red Jujube Slice", "Earthy Korean red ginseng honey cordial lengthened with soju and tonic water.", [[52, "#E0F2FE", "Tonic Water"], [32, "#F8FAFC", "Korean Soju"], [16, "#B45309", "Red Ginseng Honey"]]],
+
+      // --- 10. Middle Eastern, South Asian & African Drinks (46) ---
+      ["Arak Mint Lemonade (Limonana)", "Middle Eastern, South Asian & African Drinks", "Regional Spirits", "Beirut / Damascus", 15, "highball", "crushed", "shaken", "Fresh Mint Bouquet", "Milky anise-grape Levantine arak shaken icy with crushed mint and lemon.", [[44, "#F8FAFC", "Levantine Arak Louche"], [26, "#FDE047", "Fresh Lemon Juice"], [18, "#FEF9C3", "Cane Syrup"], [12, "#16A34A", "Crushed Garden Mint"]]],
+      ["Pomegranate Arak Fizz", "Middle Eastern, South Asian & African Drinks", "Regional Spirits", "Amman / Beirut", 14, "highball", "cubed", "built", "Pomegranate Arils", "Jewel-ruby pomegranate juice and anise arak topped with sparkling water.", [[44, "#BE123C", "Fresh Pomegranate Juice"], [32, "#F8FAFC", "Anise Grape Arak"], [24, "#E0F2FE", "Sparkling Water"]]],
+      ["Rosewater Pistachio Gin Fizz", "Middle Eastern, South Asian & African Drinks", "Gin", "Isfahan / Dubai", 14, "highball", "cubed", "shaken", "Dried Rose Petals", "Damask rosewater, roasted pistachio syrup, lemon, and botanical gin.", [[38, "#F1F5F9", "London Dry Gin"], [32, "#E0F2FE", "Club Soda"], [16, "#FDE047", "Fresh Lemon Juice"], [12, "#84CC16", "Pistachio Syrup"], [2, "#F43F5E", "Damask Rosewater"]]],
+      ["Date Old Fashioned", "Middle Eastern, South Asian & African Drinks", "Whiskey", "Dubai / Riyadh", 31, "rocks", "big_rock", "stirred", "Medjool Date & Orange", "Caramelized Medjool date nectar and cardamom bitters stirred into bourbon.", [[84, "#B45309", "Bourbon Whiskey"], [13, "#78350F", "Medjool Date Syrup"], [3, "#84CC16", "Cardamom Bitters"]]],
+      ["Sumac Mezcal Paloma", "Middle Eastern, South Asian & African Drinks", "Agave", "Beirut / Tel Aviv", 13, "highball", "cubed", "built", "Crimson Sumac Salt Rim", "Tangy crimson sumac spice rim frames smoky mezcal and pink grapefruit.", [[58, "#FDA4AF", "Pink Grapefruit Juice"], [30, "#E2E8F0", "Mezcal Espadin"], [10, "#A3E635", "Fresh Lime Juice"], [2, "#9F1239", "Crimson Sumac Spice"]]],
+      ["Cashew Feni Kokum Sour", "Middle Eastern, South Asian & African Drinks", "Regional Spirits", "Goa, India", 20, "coupe", "none", "shaken", "Lime Wheel", "Goan cashew apple feni shaken with deep crimson kokum berry syrup and lime.", [[50, "#F8FAFC", "Goan Cashew Feni"], [24, "#881337", "Kokum Berry Syrup"], [22, "#A3E635", "Fresh Lime Juice"], [4, "#FFFFFF", "Aquafaba Foam"]]],
+      ["Coconut Feni Highball", "Middle Eastern, South Asian & African Drinks", "Regional Spirits", "Panaji, Goa, India", 13, "highball", "cubed", "built", "Curry Leaf & Lime", "Pot-distilled coconut palm feni lengthened with tender coconut water and lime.", [[56, "#F8FAFC", "Tender Coconut Water"], [32, "#F1F5F9", "Coconut Feni"], [10, "#A3E635", "Fresh Lime Juice"], [2, "#15803D", "Crushed Curry Leaf"]]],
+      ["Masala Chai Rum Flip", "Middle Eastern, South Asian & African Drinks", "Rum", "Mumbai / Kolkata, India", 16, "coupe", "none", "shaken", "Grated Cinnamon & Nutmeg", "Spiced Assam chai reduction and dark rum shaken creamy with whole egg.", [[42, "#92400E", "Spiced Masala Chai"], [34, "#78350F", "Old Monk Dark Rum"], [22, "#FDE047", "Whole Egg & Jaggery"], [2, "#D97706", "Green Cardamom"]]],
+      ["Mango Chili Gin Smash", "Middle Eastern, South Asian & African Drinks", "Gin", "New Delhi / Bengaluru", 18, "rocks", "cubed", "shaken", "Mint & Chili Salt", "Ripe Alphonso mango, green chili heat, lime, and botanical gin.", [[46, "#F1F5F9", "Indian Botanical Gin"], [32, "#F59E0B", "Alphonso Mango Puree"], [16, "#A3E635", "Fresh Lime Juice"], [6, "#16A34A", "Mint & Green Chili"]]],
+      ["Tamarind Whiskey Sour", "Middle Eastern, South Asian & African Drinks", "Whiskey", "Hyderabad / Mumbai", 19, "rocks", "cubed", "shaken", "Roasted Cumin Salt Rim", "Tangy-sweet imli tamarind pulp and jaggery balanced against Indian single malt.", [[48, "#D97706", "Indian Single Malt"], [24, "#7C2D12", "Tamarind Pulp"], [18, "#FDE047", "Fresh Lemon Juice"], [10, "#92400E", "Jaggery Syrup"]]],
+      ["Nimbu Pani Gin Collins", "Middle Eastern, South Asian & African Drinks", "Gin", "Jaipur, India", 12, "collins", "cubed", "built", "Fresh Mint & Lime", "Spiced black-salt Indian limeade spiked with crisp gin and soda.", [[48, "#E0F2FE", "Sparkling Soda"], [30, "#F1F5F9", "Botanical Gin"], [16, "#A3E635", "Fresh Lime Juice"], [6, "#78350F", "Kala Namak & Cumin"]]],
+      ["Amarula Espresso Martini", "Middle Eastern, South Asian & African Drinks", "Regional Spirits", "Johannesburg / Cape Town", 16, "martini", "none", "shaken", "3 Coffee Beans", "Wild South African marula fruit cream liqueur shaken with hot espresso and vodka.", [[42, "#D6B892", "Amarula Cream Liqueur"], [30, "#1C1917", "Fresh Espresso"], [28, "#F8FAFC", "Vodka"]]],
+      ["Springbokkie Shooter", "Middle Eastern, South Asian & African Drinks", "Regional Spirits", "Cape Town, South Africa", 19, "rocks", "none", "layered", "None", "Iconic South African two-tone layered shot of green peppermint and Amarula cream.", [[55, "#10B981", "Green Creme de Menthe"], [45, "#E7D5BE", "Amarula Cream Layer"]]],
+      ["Rooibos Honey Old Fashioned", "Middle Eastern, South Asian & African Drinks", "Whiskey", "Cederberg / Cape Town", 30, "rocks", "big_rock", "stirred", "Orange Peel", "Red bush rooibos tea-infused bourbon stirred with fynbos wildflower honey.", [[84, "#B45309", "Rooibos-Infused Bourbon"], [14, "#F59E0B", "Fynbos Honey Syrup"], [2, "#7C2D12", "Angostura Bitters"]]],
+      ["Dawa (Kenyan Honey Vodka)", "Middle Eastern, South Asian & African Drinks", "Vodka", "Nairobi, Kenya (1970s)", 22, "rocks", "crushed", "built", "Honey-Coated Dawa Stick", "Kenya signature medicine cocktail uniting crushed lime, wild honey, and vodka.", [[58, "#F8FAFC", "Vodka"], [24, "#A3E635", "Muddled Lime"], [18, "#F59E0B", "Kenyan Wildflower Honey"]]],
+      ["Karkadeh Hibiscus Gin Spritz", "Middle Eastern, South Asian & African Drinks", "Gin", "Cairo / Khartoum", 12, "wine", "cubed", "built", "Dried Hibiscus Blossom", "Deep crimson Nubian hibiscus flower infusion lengthened with gin and tonic.", [[44, "#9F1239", "Chilled Karkadeh Hibiscus"], [30, "#F1F5F9", "London Dry Gin"], [26, "#E0F2FE", "Tonic Water"]]],
+      ["Tangawizi Dark Rum Mule", "Middle Eastern, South Asian & African Drinks", "Rum", "Dar es Salaam / Nairobi", 14, "copper_mug", "cubed", "built", "Lime Wedge", "Fiery East African tangawizi ginger soda paired with dark molasses rum.", [[62, "#FDE68A", "Tangawizi Ginger Soda"], [30, "#451A03", "Dark Molasses Rum"], [8, "#A3E635", "Fresh Lime Juice"]]],
+      ["Sorrel Rum Punch", "Middle Eastern, South Asian & African Drinks", "Rum", "Lagos / Accra", 15, "highball", "cubed", "shaken", "Clove & Orange Slice", "West African zobo hibiscus brewed with ginger, cloves, and aged rum.", [[48, "#881337", "Spiced Zobo Sorrel"], [32, "#B45309", "Aged Amber Rum"], [12, "#F59E0B", "Ginger-Clove Syrup"], [8, "#A3E635", "Fresh Lime Juice"]]],
+      ["Ethiopian Tej Honey Highball", "Middle Eastern, South Asian & African Drinks", "Regional Spirits", "Addis Ababa, Ethiopia", 11, "highball", "cubed", "built", "Lemon Twist", "Golden gesho-spiced Ethiopian honey wine refreshed with sparkling water and lemon.", [[64, "#F59E0B", "Ethiopian Tej Honey Wine"], [30, "#E0F2FE", "Sparkling Water"], [6, "#FDE047", "Fresh Lemon Juice"]]],
+      ["Baobab Citrus Vodka Cooler", "Middle Eastern, South Asian & African Drinks", "Vodka", "Dakar / Lusaka", 14, "highball", "cubed", "shaken", "Lime Wheel", "Tangy-velvety African baobab fruit nectar shaken with vodka and ginger beer.", [[42, "#FEF3C7", "Baobab Fruit Nectar"], [30, "#F8FAFC", "Vodka"], [28, "#FDE68A", "Ginger Beer"]]],
+
+      // --- 11. Latin American & Caribbean Heritage (46) ---
+      ["Chilcano de Pisco", "Latin American & Caribbean Heritage", "Brandy", "Lima, Peru (1900s)", 13, "highball", "cubed", "built", "Key Lime Wheel", "Peru refreshing everyday highball of aromatic Quebranta pisco, lime, and ginger ale.", [[56, "#FDE68A", "Ginger Ale"], [32, "#F8FAFC", "Peruvian Pisco"], [10, "#A3E635", "Key Lime Juice"], [2, "#7F1D1D", "Angostura Bitters"]]],
+      ["Capitan", "Latin American & Caribbean Heritage", "Brandy", "Lima / Puno, Peru (1920s)", 28, "coupe", "none", "stirred", "Marasca Cherry", "Andean cousin of the Manhattan uniting Peruvian pisco and sweet red vermouth.", [[54, "#F8FAFC", "Acholado Pisco"], [44, "#7F1D1D", "Sweet Vermouth"], [2, "#7C2D12", "Angostura Bitters"]]],
+      ["Algarrobina Cocktail", "Latin American & Caribbean Heritage", "Brandy", "Piura / Lima, Peru", 16, "coupe", "none", "shaken", "Grated Cinnamon", "Rich Peruvian carob tree syrup shaken creamy with pisco, milk, and egg yolk.", [[44, "#F8FAFC", "Peruvian Pisco"], [24, "#3E1F0D", "Algarrobina Carob Syrup"], [22, "#FFFBEB", "Evaporated Milk"], [10, "#FDE047", "Egg Yolk"]]],
+      ["Piscola", "Latin American & Caribbean Heritage", "Brandy", "Santiago / Elqui, Chile", 14, "highball", "cubed", "built", "Lemon Wedge", "Chile beloved national highball combining aged grape pisco and chilled cola.", [[64, "#1C1917", "Chilled Cola"], [34, "#FDE68A", "Chilean Aged Pisco"], [2, "#FDE047", "Lemon Squeeze"]]],
+      ["Rabo de Galo", "Latin American & Caribbean Heritage", "Rum", "Sao Paulo, Brazil (1950s)", 27, "rocks", "big_rock", "stirred", "Orange Peel", "Brazilian bar staple stirring barrel-aged cachaca with sweet vermouth and Cynar.", [[60, "#FDE68A", "Aged Cachaca"], [25, "#7F1D1D", "Sweet Vermouth"], [15, "#29150C", "Cynar Artichoke Amaro"]]],
+      ["Macunaima", "Latin American & Caribbean Heritage", "Rum", "Sao Paulo, Brazil (2014)", 22, "rocks", "none", "shaken", "None", "Modern Brazilian cult classic pairing white cachaca, lime, cane syrup, and Fernet.", [[54, "#F8FAFC", "White Cachaca"], [22, "#A3E635", "Fresh Lime Juice"], [16, "#FEF9C3", "Cane Syrup"], [8, "#1C1917", "Fernet-Branca"]]],
+      ["Batida de Maracuja", "Latin American & Caribbean Heritage", "Rum", "Rio de Janeiro, Brazil", 15, "rocks", "crushed", "shaken", "Passion Fruit Seeds", "Tropical Brazilian beach blend of cachaca, tangy passion fruit, and condensed milk.", [[42, "#F59E0B", "Passion Fruit Puree"], [36, "#F8FAFC", "Brazilian Cachaca"], [22, "#FFFBEB", "Sweetened Condensed Milk"]]],
+      ["Mezcalita de Jamaica", "Latin American & Caribbean Heritage", "Agave", "Oaxaca, Mexico", 18, "rocks", "cubed", "shaken", "Hibiscus Salt Rim", "Smoky artisanal mezcal shaken with ruby jamaica hibiscus reduction and lime.", [[46, "#E2E8F0", "Mezcal Espadin"], [30, "#9F1239", "Jamaica Hibiscus Syrup"], [24, "#A3E635", "Fresh Lime Juice"]]],
+      ["Cantarito", "Latin American & Caribbean Heritage", "Agave", "Amatitan, Jalisco, Mexico", 12, "tiki", "cubed", "built", "Chili-Salt Rim & Grapefruit", "Clay-mug Jalisco citrus fiesta with reposado tequila, orange, grapefruit, and lime.", [[38, "#FDA4AF", "Grapefruit Soda"], [28, "#FDE68A", "Reposado Tequila"], [18, "#FB923C", "Fresh Orange Juice"], [14, "#A3E635", "Fresh Lime Juice"], [2, "#DC2626", "Tajin Chili Salt"]]],
+      ["Vampiro", "Latin American & Caribbean Heritage", "Agave", "San Luis Soyatlan, Mexico", 13, "highball", "cubed", "built", "Salted Rim & Lime", "Spicy tomato-orange sangrita and blanco tequila topped with grapefruit soda.", [[42, "#DC2626", "Spiced Sangrita"], [30, "#F1F5F9", "Blanco Tequila"], [22, "#FDA4AF", "Grapefruit Soda"], [6, "#A3E635", "Fresh Lime Juice"]]],
+      ["Charro Negro", "Latin American & Caribbean Heritage", "Agave", "Guadalajara, Mexico", 13, "highball", "cubed", "built", "Salt Rim & Lime", "Blanco tequila highball lengthened with Mexican cola and fresh lime juice.", [[64, "#1C1917", "Mexican Cola"], [30, "#F1F5F9", "Blanco Tequila"], [6, "#A3E635", "Fresh Lime Juice"]]],
+      ["Carajillo 43", "Latin American & Caribbean Heritage", "Liqueur", "Mexico City / Madrid", 16, "rocks", "cubed", "shaken", "3 Coffee Beans", "Hot espresso shaken frothy over ice with vanilla-citrus Licor 43.", [[50, "#1C1917", "Freshly Pulled Espresso"], [50, "#FACC15", "Licor 43"]]],
+      ["Sotol Desert Sour", "Latin American & Caribbean Heritage", "Agave", "Chihuahua, Mexico", 20, "coupe", "none", "shaken", "Prickly Pear Drizzle", "Earthy wild-harvested Chihuahua sotol shaken with lime and prickly pear.", [[52, "#E2E8F0", "Chihuahuan Sotol"], [22, "#A3E635", "Fresh Lime Juice"], [16, "#E11D48", "Prickly Pear Syrup"], [10, "#FFFFFF", "Aquafaba Foam"]]],
+      ["Chuflay", "Latin American & Caribbean Heritage", "Brandy", "La Paz, Bolivia (1890s)", 13, "highball", "cubed", "built", "Lime Slice", "High-altitude Bolivian highball pairing floral Singani Muscat brandy with ginger ale.", [[60, "#FDE68A", "Ginger Ale"], [34, "#F8FAFC", "Bolivian Singani"], [6, "#A3E635", "Fresh Lime Juice"]]],
+      ["Coquito", "Latin American & Caribbean Heritage", "Rum", "San Juan, Puerto Rico", 15, "rocks", "none", "shaken", "Cinnamon Stick", "Puerto Rican holiday coconut-rum nog spiced with cinnamon, clove, and vanilla.", [[38, "#FFFFFF", "Cream of Coconut"], [32, "#F8FAFC", "Puerto Rican Rum"], [28, "#FFFBEB", "Evaporated & Condensed Milk"], [2, "#92400E", "Ceylon Cinnamon"]]],
+      ["Guarapo Rum Cooler", "Latin American & Caribbean Heritage", "Rum", "Havana / Cali", 13, "highball", "crushed", "built", "Sugarcane Stalk", "Fresh-pressed raw green sugarcane juice spiked with aged rum and key lime.", [[58, "#BEF264", "Fresh Pressed Guarapo"], [32, "#FDE68A", "Aged White Rum"], [10, "#84CC16", "Key Lime Juice"]]],
+      ["Submarino", "Latin American & Caribbean Heritage", "Liqueur", "Buenos Aires, Argentina", 6, "irish_coffee", "none", "built", "Dark Chocolate Bar", "Steaming frothy milk melted around a submerged bar of dark Argentine chocolate.", [[76, "#FFFBEB", "Steamed Whole Milk"], [24, "#3E1F0D", "Melted Dark Chocolate"]]],
+      ["Fernandito Cordobes", "Latin American & Caribbean Heritage", "Liqueur", "Cordoba, Argentina", 13, "highball", "cubed", "built", "None", "Classic 70/30 Cordoba proportion of ice-cold cola and bitter Fernet-Branca.", [[70, "#1C1917", "Ice-Cold Cola"], [30, "#29150C", "Fernet-Branca"]]],
+      ["Yerba Mate Gin Tonic", "Latin American & Caribbean Heritage", "Gin", "Montevideo / Buenos Aires", 12, "highball", "cubed", "built", "Grapefruit Peel", "Toasted yerba mate-infused gin lengthened with quinine tonic and grapefruit.", [[56, "#E0F2FE", "Tonic Water"], [32, "#84CC16", "Yerba Mate Gin"], [12, "#FDA4AF", "Pink Grapefruit Juice"]]],
+      ["Chicha Morada Pisco Sour", "Latin American & Caribbean Heritage", "Brandy", "Cusco / Lima, Peru", 18, "coupe", "none", "shaken", "Cinnamon Dust", "Spiced purple Andean corn reduction swirled into a frothy Peruvian Pisco Sour.", [[44, "#F8FAFC", "Peruvian Pisco"], [26, "#581C87", "Chicha Morada Reduction"], [20, "#A3E635", "Key Lime Juice"], [10, "#FFFFFF", "Egg White Foam"]]],
+
+      // --- 12. Global Zero-Proof & Non-Western Mocktails (46) ---
+      ["Chicha Morada", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Lima / Andes, Peru", 0, "highball", "cubed", "built", "Pineapple & Lime", "Traditional Peruvian purple corn elixir simmered with pineapple, cinnamon, and clove.", [[66, "#581C87", "Purple Corn Infusion"], [20, "#FACC15", "Pineapple Essence"], [10, "#A3E635", "Fresh Lime Juice"], [4, "#92400E", "Cinnamon & Clove"]]],
+      ["Agua de Horchata", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Mexico City / Oaxaca", 0, "highball", "cubed", "shaken", "Ceylon Cinnamon Dust", "Silky soaked rice and almond milk scented with Mexican vanilla and cinnamon.", [[76, "#FFFBEB", "Toasted Rice & Almond Milk"], [18, "#FEF9C3", "Piloncillo Cane Syrup"], [6, "#92400E", "Ceylon Cinnamon"]]],
+      ["Tepache Pineapple Fizz", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Jalisco / Oaxaca, Mexico", 0, "highball", "cubed", "built", "Pineapple Wedge & Chili", "Fermented pineapple rind and piloncillo spice brew topped with sparkling water.", [[64, "#F59E0B", "Spiced Pineapple Tepache"], [28, "#E0F2FE", "Sparkling Water"], [8, "#A3E635", "Fresh Lime Juice"]]],
+      ["Aguapanela con Limon", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Bogota / Medellin, Colombia", 0, "highball", "cubed", "built", "Lime Wheel", "Unrefined Colombian panela cane sugar dissolved in crisp water with fresh lime.", [[74, "#B45309", "Chilled Panela Cane Brew"], [26, "#A3E635", "Fresh Key Lime Juice"]]],
+      ["Agua de Jamaica", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Oaxaca / Veracruz, Mexico", 0, "highball", "cubed", "built", "Lime Wheel", "Tart ruby-crimson steeped hibiscus flower agua fresca sweetened with cane sugar.", [[76, "#9F1239", "Steeped Jamaica Hibiscus"], [16, "#FEF9C3", "Cane Syrup"], [8, "#A3E635", "Fresh Lime Juice"]]],
+      ["Terere (Iced Yerba Mate)", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Asuncion, Paraguay", 0, "highball", "cubed", "built", "Mint & Grapefruit", "Cold-brewed Paraguayan yerba mate steeped with crushed mint and citrus juice.", [[68, "#4ADE80", "Cold-Brewed Yerba Mate"], [22, "#FDA4AF", "Citrus Juice Blend"], [10, "#16A34A", "Crushed Mint & Boldo"]]],
+      ["Papelon con Limon", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Caracas, Venezuela", 0, "highball", "cubed", "built", "Lime Wedge", "Dark Venezuelan papelon sugarcane nectar balanced by bright green lime juice.", [[74, "#78350F", "Papelon Cane Nectar"], [26, "#A3E635", "Fresh Lime Juice"]]],
+      ["Jallab", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Beirut / Damascus", 0, "highball", "crushed", "built", "Pine Nuts & Golden Raisins", "Smoky carob, date molasses, and rosewater poured over crushed ice.", [[68, "#451A03", "Date & Carob Molasses"], [26, "#E0F2FE", "Chilled Spring Water"], [6, "#F43F5E", "Damask Rosewater"]]],
+      ["Qamar al-Din (Apricot Nectar)", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Damascus / Cairo", 0, "highball", "cubed", "shaken", "Slivered Almonds", "Velvety sun-dried Syrian apricot paste blended cold with orange blossom water.", [[78, "#F97316", "Damascus Apricot Nectar"], [18, "#E0F2FE", "Chilled Water"], [4, "#FDBA74", "Orange Blossom Water"]]],
+      ["Tamarind Hindi", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Cairo, Egypt", 0, "highball", "cubed", "shaken", "Lemon Wheel", "Sweet-tart Egyptian tamarind pod infusion scented with a whisper of rosewater.", [[74, "#7C2D12", "Steeped Tamarind Brew"], [22, "#FEF9C3", "Cane Syrup"], [4, "#F43F5E", "Rosewater"]]],
+      ["Sharbat-e Sekanjabin", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Shiraz / Tehran, Iran", 0, "highball", "cubed", "built", "Grated Persian Cucumber", "Ancient Persian honey-mint vinegar syrup refreshed with grated cucumber and soda.", [[64, "#E0F2FE", "Sparkling Water"], [22, "#F59E0B", "Honey-Mint Oxymel"], [14, "#4ADE80", "Grated Cucumber"]]],
+      ["Aam Panna", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Lucknow / Mumbai, India", 0, "highball", "cubed", "shaken", "Mint Leaf & Cumin", "Roasted green raw mango cooler spiced with mint, black salt, and roasted cumin.", [[62, "#84CC16", "Roasted Green Mango"], [28, "#E0F2FE", "Chilled Water"], [10, "#16A34A", "Mint & Roasted Cumin"]]],
+      ["Rooh Afza Rose Milk", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Old Delhi / Lahore", 0, "highball", "cubed", "stirred", "Crushed Pistachios", "Chilled whole milk blushed pastel pink with herbal rose-botanical sharbat.", [[78, "#FFFBEB", "Chilled Whole Milk"], [20, "#F43F5E", "Rose Herbal Sharbat"], [2, "#84CC16", "Crushed Pistachios"]]],
+      ["Jaljeera Sparkling Cooler", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Varanasi / Delhi, India", 0, "highball", "cubed", "built", "Lime Wedge & Mint", "Zesty cumin, tamarind, ginger, and mint spice water lengthened with soda.", [[56, "#E0F2FE", "Sparkling Soda"], [28, "#15803D", "Mint-Coriander-Cumin"], [16, "#A3E635", "Fresh Lime & Tamarind"]]],
+      ["Sol Kadhi Cooler", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Konkan Coast, India", 0, "rocks", "none", "stirred", "Fresh Cilantro", "Pastel-pink coastal coconut milk infused with tangy kokum fruit and green chili.", [[72, "#FFFBEB", "Fresh Coconut Milk"], [24, "#F43F5E", "Kokum Berry Extract"], [4, "#16A34A", "Cilantro & Ginger"]]],
+      ["Bissap (Senegalese Hibiscus)", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Dakar, Senegal", 0, "highball", "cubed", "built", "Fresh Mint Sprig", "Deep ruby West African hibiscus tea steeped with fresh mint, pineapple, and vanilla.", [[68, "#9F1239", "Senegalese Hibiscus Brew"], [20, "#FACC15", "Pineapple Juice"], [12, "#16A34A", "Garden Mint & Vanilla"]]],
+      ["Gnamakoudji (Ginger Juice)", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Abidjan, Ivory Coast", 0, "highball", "cubed", "shaken", "Pineapple Wedge", "Fiery cold-pressed West African ginger root balanced by pineapple and key lime.", [[48, "#FDE68A", "Cold-Pressed Ginger"], [36, "#FACC15", "Pineapple Juice"], [16, "#A3E635", "Key Lime Juice"]]],
+      ["Chapman (Nigerian Mocktail)", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Lagos, Nigeria (1970s)", 0, "highball", "cubed", "built", "Cucumber & Orange Slice", "Nigeria iconic red party mocktail blending citrus sodas, grenadine, and bitters.", [[44, "#FB923C", "Sparkling Orange Soda"], [38, "#ECFCCB", "Lemon-Lime Soda"], [16, "#DC2626", "Pomegranate Grenadine"], [2, "#7F1D1D", "Aromatic Bitters"]]],
+      ["Sujeonggwa (Cinnamon Punch)", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Seoul, South Korea", 0, "rocks", "none", "built", "Pine Nuts & Dried Persimmon", "Chilled Korean ginger and Ceylon cinnamon punch steeped with sweet persimmon.", [[76, "#78350F", "Cinnamon-Ginger Brew"], [18, "#EA580C", "Persimmon Nectar"], [6, "#FEF3C7", "Toasted Pine Nuts"]]],
+      ["Sikhye (Sweet Rice Punch)", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Jeonju / Seoul, South Korea", 0, "rocks", "none", "built", "Floating Rice Grains", "Delicate malted barley and sweet cooked rice nectar served icy cold.", [[82, "#FEF9C3", "Malted Barley Nectar"], [18, "#FFFFFF", "Sweet Rice Grains"]]],
+      ["Matcha Yuzu Tonic", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Kyoto, Japan", 0, "highball", "cubed", "layered", "Yuzu Peel", "Layered emerald ceremonial Uji matcha floated atop sparkling yuzu tonic water.", [[58, "#E0F2FE", "Sparkling Tonic Water"], [22, "#BEF264", "Japanese Yuzu Cordial"], [20, "#22C55E", "Ceremonial Uji Matcha"]]],
+      ["Teh Tarik Iced Foam", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Kuala Lumpur / Penang", 0, "highball", "cubed", "shaken", "Frothed Milk Cap", "Pulled Malaysian black tea shaken aerated with creamy condensed milk over ice.", [[62, "#B45309", "Strong Malaysian Black Tea"], [38, "#FFFBEB", "Aerated Condensed Milk"]]],
+      ["Calamansi Pandan Cooler", "Global Zero-Proof & Non-Western Mocktails", "Zero-Proof", "Manila / Cebu, Philippines", 0, "highball", "cubed", "shaken", "Pandan Ribbon", "Bright Philippine calamansi lime and fragrant green pandan leaf syrup with soda.", [[52, "#E0F2FE", "Sparkling Water"], [26, "#84CC16", "Fresh Calamansi Juice"], [22, "#16A34A", "Emerald Pandan Syrup"]]]
     ];
 
     const DRINKS = [];
-    (function buildAll368Drinks() {
+    (function buildAll552Drinks() {
       const byCat = {};
       CATEGORIES.forEach(c => { byCat[c] = []; });
       RAW_SEED_DRINKS.forEach(item => {
@@ -874,16 +1010,16 @@
     function guessComponentHex(label, fallbackHex) {
       const l = label.toLowerCase();
       if (l.includes("spritz") || l.includes("mist") || l.includes("oil") || l.includes("zest") || l.includes("peel")) return "#F97316";
-      if (l.includes("syrup") || l.includes("honey") || l.includes("agave") || l.includes("sugar") || l.includes("nectar") || l.includes("simple")) return "#F59E0B";
-      if (l.includes("mint") || l.includes("basil") || l.includes("rosemary") || l.includes("cucumber") || l.includes("pandan")) return "#16A34A";
-      if (l.includes("lime")) return "#A3E635";
+      if (l.includes("syrup") || l.includes("honey") || l.includes("agave") || l.includes("sugar") || l.includes("nectar") || l.includes("simple") || l.includes("jaggery") || l.includes("panela")) return "#F59E0B";
+      if (l.includes("mint") || l.includes("basil") || l.includes("rosemary") || l.includes("cucumber") || l.includes("pandan") || l.includes("matcha") || l.includes("mate") || l.includes("curry")) return "#16A34A";
+      if (l.includes("lime") || l.includes("calamansi") || l.includes("yuzu")) return "#A3E635";
       if (l.includes("lemon")) return "#FDE047";
-      if (l.includes("orange") || l.includes("mandarin") || l.includes("clementine")) return "#FB923C";
-      if (l.includes("cherry") || l.includes("berry") || l.includes("grenadine") || l.includes("hibiscus")) return "#E11D48";
-      if (l.includes("bitters")) return "#7F1D1D";
-      if (l.includes("absinthe") || l.includes("chartreuse")) return "#84CC16";
-      if (l.includes("nutmeg") || l.includes("cinnamon") || l.includes("clove") || l.includes("allspice")) return "#92400E";
-      if (l.includes("salt") || l.includes("rim") || l.includes("foam") || l.includes("cream")) return "#F8FAFC";
+      if (l.includes("orange") || l.includes("mandarin") || l.includes("clementine") || l.includes("apricot")) return "#FB923C";
+      if (l.includes("cherry") || l.includes("berry") || l.includes("grenadine") || l.includes("hibiscus") || l.includes("jamaica") || l.includes("rose") || l.includes("kokum") || l.includes("pomegranate")) return "#E11D48";
+      if (l.includes("bitters") || l.includes("tamarind")) return "#7F1D1D";
+      if (l.includes("absinthe") || l.includes("chartreuse") || l.includes("cardamom")) return "#84CC16";
+      if (l.includes("nutmeg") || l.includes("cinnamon") || l.includes("clove") || l.includes("allspice") || l.includes("anise") || l.includes("cumin")) return "#92400E";
+      if (l.includes("salt") || l.includes("rim") || l.includes("foam") || l.includes("cream") || l.includes("milk") || l.includes("coconut")) return "#F8FAFC";
       return fallbackHex || "#94A3B8";
     }
 
@@ -908,7 +1044,7 @@
               pct: pIdx === parts.length - 1 ? Number((baseNum - each * (parts.length - 1)).toFixed(2)) : each,
               hex: guessComponentHex(partName, cleanHex),
               name: partName,
-              kind: /syrup|honey|agave|sugar|nectar|simple|grenadine/i.test(partName) ? "sweetener" : "ingredient"
+              kind: /syrup|honey|agave|sugar|nectar|simple|grenadine|jaggery|panela|molasses/i.test(partName) ? "sweetener" : "ingredient"
             });
           });
         } else {
@@ -916,16 +1052,20 @@
             pct: Math.max(0.1, Number(pct) || 1),
             hex: cleanHex,
             name: String(ing),
-            kind: /syrup|honey|agave|sugar|nectar|simple|grenadine/i.test(String(ing)) ? "sweetener" : "ingredient"
+            kind: /syrup|honey|agave|sugar|nectar|simple|grenadine|jaggery|panela|molasses/i.test(String(ing)) ? "sweetener" : "ingredient"
           });
         }
       });
 
-      // Add a dedicated 0.1% aromatic citrus/herb spritz slice for shaken/built/stirred drinks
-      const spritzName = /lime/i.test(garnish)
+      // Add a dedicated 0.1% aromatic citrus/herb spritz slice for every drink
+      const spritzName = /lime|calamansi/i.test(garnish)
         ? "Key Lime Spritz"
-        : /mint|basil|rosemary/i.test(garnish)
+        : /yuzu/i.test(garnish)
+        ? "Yuzu Peel Spritz"
+        : /mint|basil|rosemary|pandan|curry/i.test(garnish)
         ? "Botanical Herb Spritz"
+        : /rose|hibiscus/i.test(garnish)
+        ? "Floral Mist Spritz"
         : "Citrus Peel Spritz";
       items.push({
         pct: 0.1,
@@ -1009,7 +1149,7 @@
       { minXp: 300, title: "Apprentice Bartender", short: "Apprentice" },
       { minXp: 900, title: "Craft Mixologist", short: "Mixologist" },
       { minXp: 2000, title: "Head Bartender", short: "Head Bar" },
-      { minXp: 4000, title: "Master Alchemist", short: "Alchemist" }
+      { minXp: 4000, title: "Global Master Alchemist", short: "Alchemist" }
     ];
 
     const BADGES = [
@@ -1017,11 +1157,11 @@
       { id: "streak5", icon: "🔥", name: "Hot Shaker", desc: "5-drink streak", check: s => s.bestStreak >= 5 },
       { id: "streak15", icon: "⚡", name: "Speed Demon", desc: "15-drink streak", check: s => s.bestStreak >= 15 },
       { id: "master25", icon: "📚", name: "Bar Regular", desc: "Master 25 drinks", check: s => s.masteredIds.length >= 25 },
-      { id: "master100", icon: "🏆", name: "Centurion", desc: "Master 100 drinks", check: s => s.masteredIds.length >= 100 },
-      { id: "master368", icon: "👑", name: "Grand Atlas", desc: "Master all 368 drinks", check: s => s.masteredIds.length >= 368 }
+      { id: "master150", icon: "🌍", name: "World Traveler", desc: "Master 150 drinks", check: s => s.masteredIds.length >= 150 },
+      { id: "master552", icon: "👑", name: "Grand Global Atlas", desc: "Master all 552 drinks", check: s => s.masteredIds.length >= 552 }
     ];
 
-    let stats = loadStorage("cp_stats_v4", {
+    let stats = loadStorage("cp_stats_v5", {
       xp: 0,
       totalSolved: 0,
       totalAttempts: 0,
@@ -1029,7 +1169,7 @@
       masteredIds: []
     });
 
-    let prefs = loadStorage("cp_prefs_v4", {
+    let prefs = loadStorage("cp_prefs_v5", {
       theme: "speakeasy",
       sound: true,
       haptics: true,
@@ -1077,11 +1217,11 @@
     }
 
     function saveStats() {
-      try { localStorage.setItem("cp_stats_v4", JSON.stringify(stats)); } catch (e) {}
+      try { localStorage.setItem("cp_stats_v5", JSON.stringify(stats)); } catch (e) {}
     }
 
     function savePrefs() {
-      try { localStorage.setItem("cp_prefs_v4", JSON.stringify(prefs)); } catch (e) {}
+      try { localStorage.setItem("cp_prefs_v5", JSON.stringify(prefs)); } catch (e) {}
     }
 
     // =========================================================================
@@ -1211,7 +1351,7 @@
       svgEl.innerHTML = "";
       const slices = drink.slices;
       const sweeps = computeVisualSweeps(slices);
-      let cursorDeg = -90; // 12 o'clock start
+      let cursorDeg = -90;
 
       const nodes = [];
       for (let i = 0; i < slices.length; i++) {
@@ -1277,7 +1417,6 @@
         cursorDeg += sweepDeg;
       }
 
-      // Collision-free vertical stacking for left and right callouts
       const minSpacing = 17.5;
       ["right", "left"].forEach(side => {
         const sideNodes = nodes
@@ -1301,7 +1440,6 @@
         }
       });
 
-      // Draw polyline leader lines and external callout labels
       nodes.forEach(n => {
         const isSelected = selectedIdx === n.idx;
         const calloutG = document.createElementNS(SVG_NS, "g");
@@ -1364,12 +1502,23 @@
     // =========================================================================
     // 5. QUIZ GAME MODES, FILTERS, LIFELINES & SCORING
     // =========================================================================
+    function formatShortCategoryChip(cat) {
+      const shortMap = {
+        "Zero-Proof Mocktails": "Zero-Proof (0%)",
+        "East & Southeast Asian Mixology": "East & SE Asia",
+        "Middle Eastern, South Asian & African Drinks": "MENA, South Asia & Africa",
+        "Latin American & Caribbean Heritage": "Latin America & Caribbean",
+        "Global Zero-Proof & Non-Western Mocktails": "Global Non-Western 0%"
+      };
+      return shortMap[cat] || cat;
+    }
+
     function renderCategoryChips() {
       const row = document.getElementById("categoryChipsRow");
       const list = ["all", ...CATEGORIES];
       row.innerHTML = list.map(cat => {
         const active = state.categoryFilter === cat;
-        const label = cat === "all" ? `All (${DRINKS.length})` : cat.replace("Zero-Proof Mocktails", "Zero-Proof (0%)");
+        const label = cat === "all" ? `All (${DRINKS.length})` : formatShortCategoryChip(cat);
         return `<button data-cat="${cat}" class="cat-chip-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition ${
           active ? "bg-amber-400 text-slate-950" : "surface-elevated text-slate-300 hover:text-white"
         }">${label}</button>`;
@@ -1381,6 +1530,21 @@
           applyDeckFilters();
         });
       });
+
+      const drawerCatSel = document.getElementById("drawerCategorySelect");
+      if (drawerCatSel) {
+        if (drawerCatSel.options.length <= 1) {
+          CATEGORIES.forEach((c, idx) => {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = `${idx + 1}. ${c} (46)`;
+            drawerCatSel.appendChild(opt);
+          });
+        }
+        drawerCatSel.value = state.categoryFilter;
+      }
+      const drawerSpiritSel = document.getElementById("drawerSpiritSelect");
+      if (drawerSpiritSel) drawerSpiritSel.value = state.spiritFilter;
     }
 
     function applyDeckFilters() {
@@ -1398,6 +1562,7 @@
         state.pool = [...DRINKS];
       } else {
         state.pool = filtered;
+        document.getElementById("spiritFilterSelect").value = state.spiritFilter;
       }
 
       document.getElementById("activePoolLabel").textContent =
@@ -1456,7 +1621,7 @@
         for (let i = 0; i < isoDay.length; i++) seed = (seed * 31 + isoDay.charCodeAt(i)) % 100000;
         const picked = [];
         for (let i = 0; i < 10; i++) {
-          picked.push(DRINKS[(seed + i * 37) % DRINKS.length]);
+          picked.push(DRINKS[(seed + i * 53) % DRINKS.length]);
         }
         state.dailyQueue = picked;
         state.dailyIndex = 0;
@@ -1483,7 +1648,6 @@
       renderGuessControls();
     }
 
-    // Non-repeating window avoids recently seen drinks
     function drawNextDrink() {
       if (state.gameMode === "daily" && state.dailyQueue.length > 0) {
         const idx = state.dailyIndex % 10;
@@ -1590,11 +1754,11 @@
                 state.eliminatedIds.has(c.id) ? "opacity-25 line-through pointer-events-none" : "active:scale-[0.99]"
               }"
             >
-              <div>
-                <div class="text-sm font-bold text-white">${c.name}</div>
-                <div class="text-[11px] text-slate-400">${c.category} • ${c.abv}</div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate">${c.name}</div>
+                <div class="text-[11px] text-slate-400 truncate">${c.category} • ${c.abv}</div>
               </div>
-              <span class="w-6 h-6 rounded-lg bg-black/30 text-xs font-mono-code text-slate-400 flex items-center justify-center">${idx + 1}</span>
+              <span class="w-6 h-6 rounded-lg bg-black/30 text-xs font-mono-code text-slate-400 flex items-center justify-center shrink-0">${idx + 1}</span>
             </button>
           `;
         }).join("");
@@ -1733,7 +1897,7 @@
         state.dailyIndex++;
         if (state.dailyIndex >= 10) {
           setTimeout(() => {
-            openSummaryModal("📅 Daily 10 Complete", "You completed all 10 daily cocktails!", state.sessionScore, state.sessionSolved, stats.bestStreak);
+            openSummaryModal("📅 Daily 10 Complete", "You completed all 10 daily drinks!", state.sessionScore, state.sessionSolved, stats.bestStreak);
           }, 700);
         }
       }
@@ -1766,7 +1930,7 @@
 
       document.getElementById("revealedName").textContent = drink.name;
       document.getElementById("revealedMeta").textContent =
-        `${drink.category} • ${drink.baseGroup} • ${formatGlassLabel(drink.glass)} • ${drink.abv}`;
+        `${drink.category} • ${drink.origin} • ${formatGlassLabel(drink.glass)} • ${drink.abv}`;
 
       document.getElementById("scTime").textContent = `${elapsed.toFixed(1)}s`;
       document.getElementById("scPoints").textContent = isCorrect ? `+${earned}` : "0";
@@ -1833,7 +1997,7 @@
     }
 
     // =========================================================================
-    // 6. 368-DRINK ATLAS, OFFLINE CANVAS GLASSWARE & 2X PNG EXPORT
+    // 6. 552-DRINK ATLAS, OFFLINE CANVAS GLASSWARE & 2X PNG EXPORT
     // =========================================================================
     function switchPrimaryView(viewName) {
       state.view = viewName;
@@ -1874,7 +2038,7 @@
 
       if (state.atlasFiltered.length === 0) {
         state.atlasFiltered = [...DRINKS];
-        showToast("No exact matches—showing all 368 drinks", "🔍");
+        showToast("No exact matches—showing all 552 drinks", "🔍");
       }
       state.atlasIndex = 0;
       state.atlasSelectedIdx = null;
@@ -1938,7 +2102,7 @@
         const active = selCat === c;
         return `<button data-acat="${c}" class="acat-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap ${
           active ? "bg-amber-400 text-slate-950" : "surface-elevated text-slate-300 hover:text-white"
-        }">${c === "all" ? "All (368)" : c}</button>`;
+        }">${c === "all" ? "All (552)" : formatShortCategoryChip(c)}</button>`;
       }).join("");
       chipWrap.querySelectorAll(".acat-btn").forEach(b => {
         b.addEventListener("click", () => {
@@ -2064,7 +2228,7 @@
         ctx.fillStyle = `rgb(${Math.round(r)}, ${Math.round(gr)}, ${Math.round(b)})`;
         ctx.fillRect(70, 48, 160, 160);
 
-        if (drink.slices.some(s => /foam|egg|cream|crema/i.test(s.name))) {
+        if (drink.slices.some(s => /foam|egg|cream|crema|custard/i.test(s.name))) {
           ctx.fillStyle = "rgba(255, 253, 245, 0.92)";
           ctx.fillRect(70, 46, 160, 15);
         }
@@ -2087,6 +2251,45 @@
         }
       }
       ctx.restore();
+
+      // Rim highlight (salt, sugar, sumac, tajin chili salt)
+      if (/rim/i.test(drink.garnish)) {
+        ctx.save();
+        ctx.strokeStyle = /sumac|tajin|chili/i.test(drink.garnish) ? "#e11d48" : "#f8fafc";
+        ctx.lineWidth = 4;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        if (g === "martini" || g === "coupe") {
+          ctx.moveTo(84, g === "martini" ? 50 : 64);
+          ctx.lineTo(216, g === "martini" ? 50 : 64);
+        } else if (g === "highball" || g === "collins") {
+          ctx.moveTo(114, 36);
+          ctx.lineTo(186, 36);
+        } else if (g === "tiki") {
+          ctx.moveTo(108, 42);
+          ctx.lineTo(192, 42);
+        } else {
+          ctx.moveTo(98, 76);
+          ctx.lineTo(202, 76);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Garnish visual accent on glass rim
+      if (drink.garnish && !/^none$/i.test(drink.garnish.trim())) {
+        ctx.save();
+        ctx.fillStyle = guessComponentHex(drink.garnish, "#f97316");
+        const gx = g === "martini" || g === "coupe" ? 204 : g === "highball" || g === "collins" ? 182 : 196;
+        const gy = g === "martini" ? 48 : g === "coupe" ? 62 : g === "highball" || g === "collins" ? 36 : 74;
+        ctx.beginPath();
+        ctx.arc(gx, gy, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(9, 11, 16, 0.65)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
 
       ctx.strokeStyle = g === "copper_mug" ? "#d97706" : "rgba(248, 250, 252, 0.68)";
       ctx.lineWidth = g === "copper_mug" ? 3 : 2;
@@ -2125,14 +2328,14 @@
 
       ctx.fillStyle = "#f59e0b";
       ctx.font = "bold 16px Inter, sans-serif";
-      ctx.fillText(`COCKTAILPIE 2X ATLAS • ${drink.category.toUpperCase()}`, 44, 56);
+      ctx.fillText(`COCKTAILPIE 2X GLOBAL ATLAS • ${drink.category.toUpperCase()}`, 44, 56);
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 38px Georgia, serif";
+      ctx.font = "bold 36px Georgia, serif";
       ctx.fillText(drink.name, 44, 102);
 
       ctx.fillStyle = "#94a3b8";
-      ctx.font = "17px Inter, sans-serif";
+      ctx.font = "16px Inter, sans-serif";
       ctx.fillText(`${drink.origin}  •  ${drink.baseGroup}  •  ${drink.abv}  •  Garnish: ${drink.garnish}`, 44, 134);
 
       const cx = 210, cy = 335, r = 126;
@@ -2213,6 +2416,9 @@
         document.getElementById("statStreakVal").textContent = stats.bestStreak;
         document.getElementById("statMasteredVal").textContent = `${stats.masteredIds.length}/${DRINKS.length}`;
 
+        document.getElementById("drawerCategorySelect").value = state.categoryFilter;
+        document.getElementById("drawerSpiritSelect").value = state.spiritFilter;
+
         document.getElementById("badgesGrid").innerHTML = BADGES.map(b => {
           const unlocked = b.check(stats);
           return `
@@ -2238,7 +2444,7 @@
 
     function copyShareSummary() {
       const rank = getRank();
-      const text = `🍸 CocktailPie (${DRINKS.length}-Drink Atlas) — Rank: ${rank.title} | Score: ${state.sessionScore} pts | Streak: 🔥 ${state.sessionStreak} | Mastered: ${stats.masteredIds.length}/${DRINKS.length}`;
+      const text = `🍸 CocktailPie (${DRINKS.length}-Drink Global Atlas) — Rank: ${rank.title} | Score: ${state.sessionScore} pts | Streak: 🔥 ${state.sessionStreak} | Mastered: ${stats.masteredIds.length}/${DRINKS.length}`;
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);
@@ -2304,6 +2510,21 @@
       document.getElementById("spiritFilterSelect").addEventListener("change", e => {
         state.spiritFilter = e.target.value;
         applyDeckFilters();
+      });
+
+      document.getElementById("drawerCategorySelect").addEventListener("change", e => {
+        state.categoryFilter = e.target.value;
+        applyDeckFilters();
+      });
+      document.getElementById("drawerSpiritSelect").addEventListener("change", e => {
+        state.spiritFilter = e.target.value;
+        applyDeckFilters();
+      });
+      document.getElementById("drawerResetFiltersBtn").addEventListener("click", () => {
+        state.categoryFilter = "all";
+        state.spiritFilter = "all";
+        applyDeckFilters();
+        showToast("Deck filters reset to all 552 drinks", "🔄");
       });
 
       document.getElementById("fanOutBtn").addEventListener("click", () => {
@@ -2441,7 +2662,7 @@
       updateHUD();
       startRound();
 
-      console.assert(DRINKS.length === 368, `Expected 368 drinks, got ${DRINKS.length}`);
+      console.assert(DRINKS.length === 552, `Expected 552 drinks, got ${DRINKS.length}`);
       console.assert(document.getElementById("pieSvg").children.length > 0, "SVG pie chart failed to render slices");
       console.assert(document.getElementById("choicesGrid").children.length === 4, "4-choice grid failed to render 4 buttons");
     }
