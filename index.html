@@ -50,6 +50,18 @@
       --accent-border: rgba(251, 113, 133, 0.42);
     }
 
+    body[data-theme="emerald"] {
+      --bg-primary: #06120e;
+      --bg-secondary: #0c1f19;
+      --bg-card: #112921;
+      --bg-elevated: #18382d;
+      --border-subtle: rgba(167, 243, 208, 0.1);
+      --border-strong: rgba(167, 243, 208, 0.22);
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.16);
+      --accent-border: rgba(52, 211, 153, 0.42);
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -164,6 +176,9 @@
     <span id="toast-text">Notification</span>
   </div>
 
+  <!-- Runtime Error Fallback Banner -->
+  <div id="runtime-error-banner" class="hidden max-w-5xl mx-auto mt-3 px-4 py-3 rounded-xl bg-rose-950/90 border border-rose-500/50 text-rose-200 text-xs font-mono-code"></div>
+
   <!-- Top Header -->
   <header class="sticky top-0 z-30 backdrop-blur-xl border-b border-white/10" style="background-color: color-mix(in srgb, var(--bg-primary) 86%, transparent);">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
@@ -247,6 +262,9 @@
           </div>
           <div class="w-full h-2 rounded-full bg-black/40 overflow-hidden">
             <div id="mode-progress-fill" class="h-full bg-amber-400 transition-all duration-100" style="width: 100%;"></div>
+          </div>
+        </div>
+
         <!-- Active Filter Pill Bar & Quick Category Chips -->
         <div class="space-y-2 pt-1 border-t border-white/5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
@@ -321,8 +339,9 @@
             <button onclick="submitTypedGuess()" class="px-5 py-3 rounded-xl btn-accent text-sm shrink-0">Guess</button>
           </div>
           <div id="typing-suggestions" class="flex flex-wrap gap-1.5"></div>
-          <div class="flex justify-end">
-            <button onclick="giveUpRound()" class="text-xs text-slate-400 hover:text-rose-400 underline">Skip / Reveal Drink</button>
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="revealFirstLetterHint()" class="text-xs text-amber-400 hover:underline font-medium">💡 First-Letter Hint</button>
+            <button type="button" onclick="giveUpRound()" class="text-xs text-slate-400 hover:text-rose-400 underline">Skip / Reveal Drink</button>
           </div>
         </div>
 
@@ -348,23 +367,32 @@
             </div>
           </div>
 
-          <!-- Round Metrics Strip -->
-          <div class="grid grid-cols-4 gap-2 text-center">
-            <div class="p-2 rounded-xl bg-black/30 border border-white/5">
-              <div class="text-[10px] uppercase text-slate-400">Time</div>
-              <div id="sc-time" class="font-mono-code text-xs sm:text-sm font-bold text-white">2.4s</div>
+          <!-- Solved Cocktail Glass Canvas & Round Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-4 rounded-xl bg-black/35 border border-white/10 p-2 flex items-center justify-center">
+              <canvas id="quiz-solved-glass-canvas" class="w-[150px] h-[125px]"></canvas>
             </div>
-            <div class="p-2 rounded-xl bg-black/30 border border-white/5">
-              <div class="text-[10px] uppercase text-slate-400">Points</div>
-              <div id="sc-points" class="font-mono-code text-xs sm:text-sm font-bold text-amber-400">+120</div>
-            </div>
-            <div class="p-2 rounded-xl bg-black/30 border border-white/5">
-              <div class="text-[10px] uppercase text-slate-400">Solved</div>
-              <div id="sc-solved" class="font-mono-code text-xs sm:text-sm font-bold text-emerald-400">1/1</div>
-            </div>
-            <div class="p-2 rounded-xl bg-black/30 border border-white/5">
-              <div class="text-[10px] uppercase text-slate-400">Accuracy</div>
-              <div id="sc-accuracy" class="font-mono-code text-xs sm:text-sm font-bold text-sky-400">100%</div>
+            <div class="sm:col-span-8 space-y-2.5">
+              <!-- Round Metrics Strip -->
+              <div class="grid grid-cols-4 gap-2 text-center">
+                <div class="p-2 rounded-xl bg-black/30 border border-white/5">
+                  <div class="text-[10px] uppercase text-slate-400">Time</div>
+                  <div id="sc-time" class="font-mono-code text-xs sm:text-sm font-bold text-white">2.4s</div>
+                </div>
+                <div class="p-2 rounded-xl bg-black/30 border border-white/5">
+                  <div class="text-[10px] uppercase text-slate-400">Points</div>
+                  <div id="sc-points" class="font-mono-code text-xs sm:text-sm font-bold text-amber-400">+120</div>
+                </div>
+                <div class="p-2 rounded-xl bg-black/30 border border-white/5">
+                  <div class="text-[10px] uppercase text-slate-400">Solved</div>
+                  <div id="sc-solved" class="font-mono-code text-xs sm:text-sm font-bold text-emerald-400">1/1</div>
+                </div>
+                <div class="p-2 rounded-xl bg-black/30 border border-white/5">
+                  <div class="text-[10px] uppercase text-slate-400">Accuracy</div>
+                  <div id="sc-accuracy" class="font-mono-code text-xs sm:text-sm font-bold text-sky-400">100%</div>
+                </div>
+              </div>
+              <p id="sc-tasting-note" class="text-xs text-slate-300 leading-relaxed bg-black/25 p-2.5 rounded-xl border border-white/5"></p>
             </div>
           </div>
 
@@ -393,6 +421,8 @@
           Next ›
         </button>
       </div>
+    </section>
+
     <!-- ==================== VIEW 2: COCKTAIL ATLAS (368+) ==================== -->
     <section id="view-atlas" class="hidden space-y-4">
       <!-- Search & Category Filter Bar -->
@@ -616,11 +646,12 @@
 
     <!-- Dark Themes -->
     <div class="space-y-2 pt-2 border-t border-white/10">
-      <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Lounge Theme</h4>
-      <div class="grid grid-cols-3 gap-2">
-        <button onclick="setTheme('midnight')" class="theme-btn p-2.5 rounded-xl border border-amber-400 bg-slate-950 text-xs font-semibold text-white">Midnight</button>
-        <button onclick="setTheme('slate')" class="theme-btn p-2.5 rounded-xl border border-white/15 bg-slate-800 text-xs font-semibold text-slate-200">Slate</button>
-        <button onclick="setTheme('abyss')" class="theme-btn p-2.5 rounded-xl border border-white/15 bg-black text-xs font-semibold text-slate-200">Abyss</button>
+      <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Lounge Theme (4 Dark Palettes)</h4>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="setTheme('midnight')" class="theme-btn p-2.5 rounded-xl border border-amber-400 bg-slate-950 text-xs font-semibold text-white">Midnight Amber</button>
+        <button onclick="setTheme('slate')" class="theme-btn p-2.5 rounded-xl border border-white/15 bg-slate-800 text-xs font-semibold text-slate-200">Cobalt Slate</button>
+        <button onclick="setTheme('abyss')" class="theme-btn p-2.5 rounded-xl border border-white/15 bg-black text-xs font-semibold text-slate-200">Obsidian Rose</button>
+        <button onclick="setTheme('emerald')" class="theme-btn p-2.5 rounded-xl border border-white/15 bg-emerald-950 text-xs font-semibold text-emerald-100">Absinthe Emerald</button>
       </div>
     </div>
 
@@ -3113,147 +3144,7 @@
         ["Americano Perfecto", "Milan, Italy (1930s)", "~12% ABV", "Campari & Split Vermouth", "highball", "cubed", "built", "Lemon & Orange Twists", "spirit-dark", [["Campari", 34, "#DC2626"], ["Sweet & Dry Vermouth Split", 34, "#991B1B"], ["Chilled Club Soda", 32, "#E0F2FE"]], "A drier, crisper Americano splitting sweet and dry vermouths."],
         ["Cardinale", "Rome, Italy (1950)", "~26% ABV", "London Dry Gin & Campari", "coupe", "none", "stirred", "Lemon Twist", "spirit-dark", [["London Dry Gin", 56, "#E2E8F0"], ["Dry French Vermouth", 24, "#FEF9C3"], ["Campari", 20, "#DC2626"]], "Invented at Rome's Hotel Excelsior; a dry, bright-red Negroni variation."],
         ["Old Pal", "Harry's Bar, Paris (1922)", "~28% ABV", "Rye Whiskey & Campari", "coupe", "none", "stirred", "Lemon Twist", "spirit-dark", [["Straight Rye Whiskey", 34, "#C2410C"], ["Dry French Vermouth", 33, "#FEF9C3"], ["Campari", 33, "#DC2626"]], "Harry MacElhone's dry rye Boulevardier using crisp French dry vermouth."],
-        ["Rosita", "Gary Regan / Mexico (1988)", "~26% ABV", "Reposado Tequila", "rocks", "big_rock", "stirred", "Lemon Twist", "spirit-dark", [["Reposado Tequila", 46, "#FDE68A"], ["Campari", 18, "#DC2626"], ["Sweet & Dry Vermouth Split", 34, "#7F1D1D"], ["Angostura Bitters", 2, "#7C2D12"]], "Oak-aged tequila Negroni balanced with equal parts sweet and dry vermouth."],
-        ["Negroni Sbagliato", "Milan (1972)", "~14% ABV", "Campari & Prosecco", "rocks", "cubed", "built", "Orange Slice", "spirit-dark", [["Brut Prosecco", 34, "#FEF9C3"], ["Campari", 33, "#DC2626"], ["Sweet Vermouth", 33, "#7F1D1D"]], "Sparkling Milanese aperitivo classic."],
-        ["Vermouth Cassis", "Paris, France (1920s)", "~13% ABV", "Dry French Vermouth", "highball", "cubed", "built", "Lemon Twist", "spirit-dark", [["Dry French Vermouth", 50, "#FEF9C3"], ["Chilled Club Soda", 36, "#E0F2FE"], ["Crème de Cassis", 14, "#581C87"]], "Low-ABV Parisian sidewalk cafe staple balancing herbal vermouth and blackcurrant."],
-        ["Adonis Highball", "New York (1900s)", "~11% ABV", "Fino Sherry & Sweet Vermouth", "highball", "cubed", "built", "Orange Slice", "spirit-dark", [["Fino Sherry", 36, "#FEF3C7"], ["Sweet Vermouth", 34, "#7F1D1D"], ["Chilled Club Soda", 30, "#E0F2FE"]], "Effervescent fortified-wine highball with toasted nut and dried fruit notes."],
-        ["Pimm's Spritz", "London (2010s)", "~9% ABV", "Pimm's No. 1 & Prosecco", "wine", "cubed", "built", "Strawberry & Mint", "spirit-dark", [["Dry Prosecco", 48, "#FEF9C3"], ["Pimm's No. 1 Cup", 34, "#7C2D12"], ["Club Soda & Strawberry", 18, "#F43F5E"]], "Sparkling upgrade to the classic British summer cup."],
-        ["Fiero & Tonic", "Turin, Italy (2018)", "~9% ABV", "Martini Fiero Vermouth", "wine", "cubed", "built", "Blood Orange Wheel", "spirit-dark", [["Martini Fiero Blood Orange Vermouth", 50, "#DC2626"], ["Chilled Indian Tonic Water", 50, "#E0F2FE"]], "Vibrant crimson blood-orange vermouth paired 1:1 with crisp tonic."],
-        ["Suze & Tonic", "Paris, France (1930s)", "~9% ABV", "Suze Gentian Liqueur", "highball", "cubed", "built", "Lemon Wedge", "bright-citrus", [["Chilled Tonic Water", 66, "#E0F2FE"], ["Suze Gentian Aperitif", 32, "#FACC15"], ["Fresh Lemon Juice", 2, "#FDE047"]], "French alpine gentian root bitterness meets sparkling quinine."],
-        ["Salted Plum Highball", "Tokyo, Japan (2000s)", "~11% ABV", "Shochu / Japanese Whisky & Ume", "highball", "cubed", "built", "Shiso Leaf", "bright-citrus", [["Hyper-Carbonated Soda", 68, "#E0F2FE"], ["Barley Shochu / Whisky", 24, "#F8FAFC"], ["Pickled Umeboshi Plum Cordial", 8, "#FB7185"]], "Savory-tart Japanese umeboshi plum brightens a crisp highball."],
-        ["Yuzu Highball", "Tokyo, Japan (2010s)", "~12% ABV", "Japanese Whisky", "highball", "cubed", "built", "Yuzu Peel", "bright-citrus", [["Chilled Soda Water", 68, "#E0F2FE"], ["Japanese Whisky", 25, "#FDE68A"], ["Fresh Japanese Yuzu Juice", 7, "#FACC15"]], "Fragrant mandarin-grapefruit yuzu citrus elevates crisp Japanese whisky."],
-        ["Highball Peach", "Georgia / Kentucky (2000s)", "~12% ABV", "Kentucky Bourbon", "highball", "cubed", "built", "Fresh Peach Slice & Mint", "bright-citrus", [["Ginger Ale / Club Soda", 64, "#FDE68A"], ["Kentucky Bourbon", 26, "#B45309"], ["Ripe Peach Nectar", 10, "#FDBA74"]], "Southern summer highball blending vanilla bourbon and juicy Georgia peach."],
-        ["Tequila Paloma Spritz", "Jalisco, Mexico (2010s)", "~12% ABV", "Reposado Tequila & Prosecco", "wine", "cubed", "built", "Pink Grapefruit Wedge", "bright-citrus", [["Fresh Pink Grapefruit Juice", 42, "#FDA4AF"], ["Reposado Tequila", 28, "#FDE68A"], ["Dry Prosecco & Lime", 30, "#FEF9C3"]], "Bubbly brunch spin on Mexico's classic grapefruit highball."],
-        ["Cassis & Soda", "Tokyo / Paris (1980s)", "~8% ABV", "Crème de Cassis", "highball", "cubed", "built", "Lemon Wedge", "spirit-dark", [["Chilled Club Soda", 74, "#E0F2FE"], ["Crème de Cassis", 24, "#581C87"], ["Fresh Lemon Squeeze", 2, "#FDE047"]], "Crisp, low-ABV blackcurrant spritzer popular in Japanese izakayas."],
-        ["Amaro & Soda", "Milan / Rome (1960s)", "~10% ABV", "Amaro Montenegro / Averna", "highball", "cubed", "built", "Expressed Orange Peel", "spirit-dark", [["Chilled Club Soda", 64, "#E0F2FE"], ["Italian Amaro", 34, "#451A03"], ["Orange Peel Oil", 2, "#FB923C"]], "Aromatic bittersweet herbs opened up by effervescent mineral water."],
-        ["Bitter Bianco Spritz", "Milan, Italy (2016)", "~11% ABV", "Luxardo Bitter Bianco & Prosecco", "wine", "cubed", "built", "Rosemary Sprig & Lemon", "bright-citrus", [["Dry Prosecco", 50, "#FEF9C3"], ["Luxardo Bitter Bianco", 32, "#F1F5F9"], ["Club Soda & Rosemary", 18, "#E0F2FE"]], "Crystal-clear white bitter aperitivo with notes of wormwood, rosemary, and bitter orange."]
-      ],
-      "Classics & Sours": [
-        ["New York Sour", "Chicago / New York (1880s)", "~19% ABV", "Rye or Bourbon Whiskey", "rocks", "cubed", "layered", "Lemon Twist", "spirit-dark", [["Bourbon / Rye Whiskey", 48, "#B45309"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Simple Syrup", 16, "#FEF9C3"], ["Dry Red Wine Float", 14, "#7F1D1D"]], "A classic Whiskey Sour crowned with a dramatic ruby float of dry Shiraz or Malbec."],
-        ["Pisco Punch", "Bank Exchange, San Francisco (1880s)", "~20% ABV", "Peruvian Pisco", "coupe", "none", "shaken", "Pineapple Wedge", "bright-citrus", [["Peruvian Pisco", 48, "#F8FAFC"], ["Fresh Pineapple Juice", 26, "#FACC15"], ["Fresh Lemon Juice", 14, "#FDE047"], ["Gum Arabic Syrup", 12, "#FEF9C3"]], "Duncan Nicol's legendary Gold Rush era pineapple-pisco sour."],
-        ["Sidecar Bourbon", "Kentucky / Paris (1930s)", "~23% ABV", "Kentucky Bourbon", "coupe", "none", "shaken", "Orange Twist", "bright-citrus", [["Kentucky Bourbon", 52, "#B45309"], ["Cointreau", 26, "#FED7AA"], ["Fresh Lemon Juice", 22, "#FDE047"]], "American whiskey interpretation of the classic French citrus daisy."],
-        ["Fitzgerald", "Dale DeGroff, NYC (1990s)", "~22% ABV", "London Dry Gin", "rocks", "cubed", "shaken", "Lemon Wedge", "bright-citrus", [["London Dry Gin", 56, "#F1F5F9"], ["Fresh Lemon Juice", 24, "#FDE047"], ["Simple Syrup", 18, "#FEF9C3"], ["Angostura Bitters", 2, "#7C2D12"]], "King Cocktail Dale DeGroff's aromatic-bitters-spiked gin sour."],
-        ["Bennett", "New York (1930s)", "~23% ABV", "London Dry Gin", "coupe", "none", "shaken", "Lime Wheel", "bright-citrus", [["London Dry Gin", 58, "#F1F5F9"], ["Fresh Lime Juice", 22, "#A3E635"], ["Simple Syrup", 18, "#FEF9C3"], ["Angostura Bitters", 2, "#7C2D12"]], "A Gimlet spiced with two dashes of aromatic Angostura bitters."],
-        ["Army & Navy", "Washington, D.C. (1920s)", "~22% ABV", "London Dry Gin", "coupe", "none", "shaken", "Lemon Twist", "bright-citrus", [["London Dry Gin", 56, "#F1F5F9"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Almond Orgeat Syrup", 20, "#F5F5F4"], ["Angostura Bitters", 2, "#7C2D12"]], "Creamy almond orgeat softens bright lemon and juniper gin."],
-        ["Japanese Cocktail", "Jerry Thomas, NYC (1862)", "~28% ABV", "VSOP Cognac", "coupe", "none", "stirred", "Lemon Twist", "spirit-dark", [["VSOP Cognac", 74, "#B45309"], ["Almond Orgeat Syrup", 22, "#F5F5F4"], ["Angostura / Bogart's Bitters", 4, "#7C2D12"]], "Codified by Jerry Thomas in 1862—nutty marzipan orgeat and spiced French Cognac."],
-        ["Metropolitan", "New York (1900)", "~27% ABV", "VSOP Brandy", "coupe", "none", "stirred", "Marasca Cherry", "spirit-dark", [["VSOP Brandy", 64, "#B45309"], ["Sweet Italian Vermouth", 32, "#7F1D1D"], ["Simple Syrup & Angostura", 4, "#7C2D12"]], "A lush grape-brandy Manhattan with warming dried-fruit notes."],
-        ["Harvard", "New York (1895)", "~27% ABV", "VSOP Cognac", "coupe", "none", "stirred", "Lemon Twist", "spirit-dark", [["VSOP Cognac", 58, "#B45309"], ["Sweet Italian Vermouth", 38, "#7F1D1D"], ["Simple Syrup & Angostura", 4, "#7C2D12"]], "Gilded Age Cognac Manhattan named for the Ivy League university."],
-        ["Princeton", "New York (1900)", "~27% ABV", "Old Tom Gin", "coupe", "none", "stirred", "Orange Twist", "bright-citrus", [["Old Tom Gin", 62, "#F1F5F9"], ["Dry French Vermouth", 24, "#FEF9C3"], ["Tawny Port Float & Orange Bitters", 14, "#881337"]], "Dry Martini variation crowned with a rich ruby Port float."],
-        ["Yale", "New York (1895)", "~29% ABV", "London Dry Gin", "coupe", "none", "stirred", "Lemon Twist", "bright-citrus", [["London Dry Gin", 64, "#F1F5F9"], ["Dry French Vermouth", 22, "#FEF9C3"], ["Maraschino Liqueur & Orange Bitters", 14, "#E2E8F0"]], "Crisp botanical Martini scented with cherry-pit maraschino and orange bitters."],
-        ["Pendennis Club", "Louisville, KY (1920s)", "~23% ABV", "London Dry Gin", "coupe", "none", "shaken", "Lime Twist", "bright-citrus", [["London Dry Gin", 54, "#F1F5F9"], ["Apricot Brandy", 26, "#F59E0B"], ["Fresh Lime Juice", 18, "#A3E635"], ["Peychaud's Bitters", 2, "#E11D48"]], "Named after Louisville's historic club (birthplace of the Old Fashioned); apricot, lime, and Peychaud's."],
-        ["Jasmine", "Paul Harrington, Emeryville (1990s)", "~21% ABV", "London Dry Gin & Campari", "coupe", "none", "shaken", "Lemon Twist", "bright-citrus", [["London Dry Gin", 50, "#F1F5F9"], ["Fresh Lemon Juice", 24, "#FDE047"], ["Cointreau", 16, "#FED7AA"], ["Campari", 10, "#DC2626"]], "Tastes uncannily like fresh pink grapefruit juice despite containing zero grapefruit."],
-        ["Water Lily", "Richard Boccato, NYC (2007)", "~21% ABV", "London Dry Gin", "coupe", "none", "shaken", "Orange Twist", "bright-citrus", [["London Dry Gin", 25, "#F1F5F9"], ["Cointreau", 25, "#FED7AA"], ["Crème de Violette", 25, "#8B5CF6"], ["Fresh Lemon Juice", 25, "#FDE047"]], "Equal-parts lavender-hued modern classic balancing floral violet and bright citrus."],
-        ["Income Tax", "New York (1920s)", "~22% ABV", "London Dry Gin", "coupe", "none", "shaken", "Orange Twist", "bright-citrus", [["London Dry Gin", 48, "#F1F5F9"], ["Fresh Orange Juice", 24, "#FB923C"], ["Sweet & Dry Vermouth Split", 26, "#991B1B"], ["Angostura Bitters", 2, "#7C2D12"]], "A Bronx cocktail spiced with aromatic Angostura bitters."],
-        ["Bronx", "Waldorf-Astoria, NYC (1906)", "~22% ABV", "London Dry Gin", "coupe", "none", "shaken", "Orange Twist", "bright-citrus", [["London Dry Gin", 48, "#F1F5F9"], ["Fresh Orange Juice", 24, "#FB923C"], ["Sweet Vermouth", 14, "#7F1D1D"], ["Dry Vermouth", 14, "#FEF9C3"]], "Johnny Solon's pre-Prohibition favorite—one of the very first cocktails to incorporate fresh fruit juice."],
-        ["Satan's Whiskers", "London (1930)", "~23% ABV", "London Dry Gin", "coupe", "none", "shaken", "Orange Twist", "bright-citrus", [["London Dry Gin", 32, "#F1F5F9"], ["Sweet & Dry Vermouth Split", 32, "#991B1B"], ["Fresh Orange Juice", 22, "#FB923C"], ["Grand Marnier & Orange Bitters", 14, "#EA580C"]], "A richer, Grand Marnier-fortified cousin of the classic Bronx."],
-        ["Chanticleer", "New York (1930s)", "~24% ABV", "London Dry Gin & Calvados", "coupe", "none", "shaken", "Apple Slice", "bright-citrus", [["London Dry Gin", 34, "#F1F5F9"], ["Calvados Apple Brandy", 33, "#D97706"], ["Dry Vermouth & Lemon Juice", 33, "#FDE047"]], "Crisp Normandy apple brandy and botanical gin sharpened with dry vermouth."],
-        ["Applejack Rabbit", "Judge Jr., NYC (1927)", "~21% ABV", "Bonded Applejack", "coupe", "none", "shaken", "Lemon Twist", "bright-citrus", [["Bonded Applejack Brandy", 52, "#D97706"], ["Fresh Orange Juice", 20, "#FB923C"], ["Fresh Lemon Juice", 16, "#FDE047"], ["Pure Grade-A Maple Syrup", 12, "#78350F"]], "Autumnal orchard classic sweetened with rich dark maple syrup."],
-        ["Stone Fence", "Colonial New England (1775)", "~15% ABV", "Applejack or Rye Whiskey", "highball", "cubed", "built", "Apple Slice & Cinnamon", "bright-citrus", [["Dry Sparkling Hard Apple Cider", 68, "#FDE68A"], ["Bonded Applejack / Rye Whiskey", 30, "#B45309"], ["Angostura Bitters", 2, "#7C2D12"]], "Historic Revolutionary-era highball uniting hard cider and aged spirit."],
-        ["Mamie Taylor", "New York (1899)", "~13% ABV", "Blended Scotch Whisky", "highball", "cubed", "built", "Lime Wedge", "bright-citrus", [["Spicy Ginger Beer", 64, "#FDE68A"], ["Blended Scotch Whisky", 28, "#D97706"], ["Fresh Lime Juice", 8, "#A3E635"]], "Predecessor to the Moscow Mule built with smoky Scotch whisky and fresh lime."],
-        ["Presbyterian Scotch", "Scotland / USA (1900s)", "~13% ABV", "Blended Scotch Whisky", "highball", "cubed", "built", "Orange Twist", "bright-citrus", [["Ginger Ale & Club Soda Split", 70, "#FDE68A"], ["Blended Scotch Whisky", 30, "#D97706"]], "Crisp, effervescent Scotch highball balanced by dry ginger and sparkling water."],
-        ["Morning Glory Fizz", "New York (1880s)", "~15% ABV", "Blended Scotch Whisky", "collins", "none", "shaken", "Lemon Twist", "bright-citrus", [["Blended Scotch Whisky", 34, "#D97706"], ["Chilled Club Soda", 32, "#E0F2FE"], ["Fresh Lemon Juice & Sugar", 22, "#FDE047"], ["Egg White & Absinthe Rinse", 12, "#FFFFFF"]], "Frothy, anise-scented Scotch sour fizzed with club soda."],
-        ["Royal Gin Fizz", "New York (1880s)", "~14% ABV", "London Dry Gin", "collins", "none", "shaken", "Lemon Wheel", "bright-citrus", [["London Dry Gin", 34, "#F1F5F9"], ["Chilled Club Soda", 32, "#E0F2FE"], ["Fresh Lemon Juice & Sugar", 22, "#FDE047"], ["Whole Egg Emulsion", 12, "#FDE68A"]], "Velvety golden-tinted Gin Fizz enriched with a whole farm egg."],
-        ["Silver Gin Fizz", "New York (1880s)", "~14% ABV", "London Dry Gin", "collins", "none", "shaken", "Lemon Wheel", "bright-citrus", [["London Dry Gin", 34, "#F1F5F9"], ["Chilled Club Soda", 32, "#E0F2FE"], ["Fresh Lemon Juice & Sugar", 22, "#FDE047"], ["Egg White Foam", 12, "#FFFFFF"]], "Cloud-capped Gin Fizz shaken with egg white for silky body."],
-        ["Golden Gin Fizz", "New York (1880s)", "~14% ABV", "London Dry Gin", "collins", "none", "shaken", "Orange Twist", "bright-citrus", [["London Dry Gin", 34, "#F1F5F9"], ["Chilled Club Soda", 32, "#E0F2FE"], ["Fresh Lemon Juice & Sugar", 22, "#FDE047"], ["Rich Egg Yolk Emulsion", 12, "#FACC15"]], "Custard-rich golden fizz emulsified with egg yolk."],
-        ["Pink Lady", "New York (1912)", "~20% ABV", "London Dry Gin & Applejack", "coupe", "none", "shaken", "Marasca Cherry", "bright-citrus", [["London Dry Gin", 44, "#F1F5F9"], ["Bonded Applejack", 16, "#D97706"], ["Fresh Lemon Juice", 18, "#FDE047"], ["Real Grenadine & Egg White", 22, "#FDA4AF"]], "Pastel-rose Edwardian theater favorite combining gin, apple brandy, pomegranate, and silky foam."],
-        ["Millionaire", "New York (1900)", "~22% ABV", "Bourbon & Curaçao", "coupe", "none", "shaken", "Grated Nutmeg", "bright-citrus", [["Kentucky Bourbon", 50, "#B45309"], ["Fresh Lime Juice", 18, "#A3E635"], ["Dry Curaçao & Grenadine", 22, "#EA580C"], ["Egg White & Absinthe", 10, "#FFFFFF"]], "Luxe bourbon daisy scented with absinthe and grated nutmeg."],
-        ["Twentieth Century Rum", "Havana / London (1930s)", "~21% ABV", "White Cuban Rum", "coupe", "none", "shaken", "Lemon Twist", "bright-citrus", [["White Cuban Rum", 48, "#F8FAFC"], ["Lillet Blanc", 20, "#FEF3C7"], ["White Crème de Cacao", 16, "#F8FAFC"], ["Fresh Lemon Juice", 16, "#FDE047"]], "Cuban rum variation of the chocolate-citrus 20th Century."],
-        ["Queen Bee", "New York (2000s)", "~21% ABV", "Reposado Tequila", "coupe", "none", "shaken", "Lemon Twist", "bright-citrus", [["Reposado Tequila", 56, "#FDE68A"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Wildflower Honey Syrup", 22, "#F59E0B"]], "Oak-aged tequila rendition of the Bee's Knees."],
-        ["Toreador", "London (1937)", "~22% ABV", "Blanco Tequila & Apricot Brandy", "coupe", "none", "shaken", "Lime Wheel", "bright-citrus", [["Blanco Tequila", 52, "#F1F5F9"], ["Apricot Brandy", 26, "#F59E0B"], ["Fresh Lime Juice", 22, "#A3E635"]], "Café Royal Cocktail Book classic uniting blue agave, stone fruit, and lime."],
-        ["Pegu Sour", "New York (2000s)", "~21% ABV", "London Dry Gin", "coupe", "none", "shaken", "Lime Wheel & Bitters", "bright-citrus", [["London Dry Gin", 50, "#F1F5F9"], ["Dry Curaçao", 18, "#EA580C"], ["Fresh Lime Juice", 18, "#A3E635"], ["Egg White & Angostura", 14, "#FFFFFF"]], "Silky egg-white sour riff on Burma's classic Pegu Club."],
-        ["Cinzano Bianco Sour", "Turin, Italy (1960s)", "~13% ABV", "Bianco Vermouth", "rocks", "cubed", "shaken", "Lemon Wheel & Rosemary", "bright-citrus", [["Italian Bianco Vermouth", 64, "#FEF9C3"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Simple Syrup", 12, "#FFFBEB"], ["Angostura Bitters", 2, "#7C2D12"]], "Vanilla-and-botanical-blossom white vermouth brightened into a crisp low-ABV sour."],
-        ["Amaro Sour", "Bologna / NYC (2010s)", "~18% ABV", "Amaro Nonino / Averna & Bourbon", "rocks", "cubed", "shaken", "Orange Twist & Cherry", "spirit-dark", [["Italian Amaro", 44, "#451A03"], ["High-Rye Bourbon", 20, "#B45309"], ["Fresh Lemon Juice", 24, "#FDE047"], ["Egg White & Simple Syrup", 12, "#FFFFFF"]], "Bittersweet Alpine herbs balanced against bright lemon and frothy meringue."],
-        ["Cynar Flip", "New York (2010s)", "~16% ABV", "Cynar Artichoke Amaro", "coupe", "none", "shaken", "Grated Nutmeg", "spirit-dark", [["Cynar Artichoke Amaro", 62, "#3E1F0D"], ["Whole Farm Egg Emulsion", 24, "#FDE047"], ["Demerara Syrup & Nutmeg", 14, "#78350F"]], "Surprisingly decadent coffee-caramel custard texture crafted from artichoke liqueur."],
-        ["Brandy Flip", "New York (1870s)", "~20% ABV", "VSOP Cognac", "coupe", "none", "shaken", "Freshly Grated Nutmeg", "spirit-dark", [["VSOP Cognac", 62, "#B45309"], ["Whole Farm Egg Emulsion", 24, "#FDE047"], ["Demerara Syrup & Nutmeg", 14, "#78350F"]], "19th-century tavern classic shaken vigorously until rich and velvety."],
-        ["Sherry Cobbler", "New York (1830s)", "~11% ABV", "Amontillado Sherry", "highball", "crushed", "shaken", "Seasonal Berries, Orange & Mint", "spirit-dark", [["Amontillado / Oloroso Sherry", 76, "#B45309"], ["Orange & Lemon Wheels", 14, "#FB923C"], ["Simple Syrup", 10, "#FEF9C3"]], "America's first smash-hit cocktail—inspiring the invention of the drinking straw."],
-        ["Mint Julep Rye", "Maryland / Virginia (1800s)", "~27% ABV", "Straight Rye Whiskey", "copper_mug", "crushed", "built", "Lush Mint Bouquet", "spirit-dark", [["Straight Rye Whiskey", 76, "#C2410C"], ["Demerara Syrup", 18, "#78350F"], ["Pressed Spearmint Oils", 6, "#16A34A"]], "Peppery rye spice cuts through crushed ice and sweet garden mint."],
-        ["Georgia Julep", "Savannah, Georgia (1850s)", "~24% ABV", "VSOP Cognac & Peach Brandy", "copper_mug", "crushed", "built", "Mint Bouquet & Peach Slice", "spirit-dark", [["VSOP Cognac", 56, "#B45309"], ["Peach Brandy", 24, "#FDBA74"], ["Simple Syrup & Mint", 20, "#16A34A"]], "Antebellum Cognac and orchard-peach julep served in a frosted silver cup."],
-        ["Champagne Julep", "New York (1890s)", "~15% ABV", "VSOP Cognac & Brut Champagne", "flute", "crushed", "built", "Fresh Mint Bouquet", "bright-citrus", [["Chilled Brut Champagne", 66, "#FEF3C7"], ["VSOP Cognac", 22, "#B45309"], ["Simple Syrup & Mint", 12, "#16A34A"]], "Sparkling celebratory twist on the classic mint julep."]
-      ],
-      "Modern & Craft": [
-        ["Breakfast Martini", "Salvatore Calabrese, London (1996)", "~22% ABV", "London Dry Gin", "martini", "none", "shaken", "Toast Triangle or Orange Peel", "bright-citrus", [["London Dry Gin", 50, "#F1F5F9"], ["Fresh Lemon Juice", 20, "#FDE047"], ["Cointreau", 18, "#FED7AA"], ["Seville Orange Marmalade", 12, "#EA580C"]], "Lanesborough Hotel icon shaking bitter Seville orange marmalade with gin and lemon."],
-        ["Gin Mare Rosemary", "Barcelona, Spain (2010s)", "~13% ABV", "Mediterranean Gin", "wine", "cubed", "built", "Fresh Rosemary & Olive", "bright-citrus", [["Chilled Tonic Water", 68, "#E0F2FE"], ["Mediterranean Olive-Basil Gin", 30, "#F1F5F9"], ["Rosemary & Lemon Oil", 2, "#16A34A"]], "Spanish Copa de Balón presentation infused with arbequina olive, thyme, and rosemary."],
-        ["Matcha Highball", "Kyoto / Tokyo (2016)", "~12% ABV", "Japanese Whisky & Ceremonial Matcha", "highball", "cubed", "built", "Lemon Peel", "bright-citrus", [["Chilled Soda Water", 64, "#E0F2FE"], ["Japanese Whisky", 24, "#FDE68A"], ["Whisked Uji Matcha Green Tea", 12, "#22C55E"]], "Umami-rich ceremonial green tea suspended in crisp sparkling Japanese whisky."],
-        ["Hojicha Old Fashioned", "Tokyo, Japan (2018)", "~30% ABV", "Roasted-Tea Japanese Whisky", "rocks", "big_rock", "stirred", "Orange Peel", "spirit-dark", [["Hojicha-Infused Whisky", 84, "#92400E"], ["Brown Sugar Syrup", 13, "#78350F"], ["Chocolate & Angostura Bitters", 3, "#451A03"]], "Toasty roasted green tea leaves lend nutty cocoa depth to aged whisky."],
-        ["Smoked Rosemary Negroni", "Milan / London (2015)", "~24% ABV", "London Dry Gin", "rocks", "big_rock", "stirred", "Charred Rosemary Sprig", "spirit-dark", [["London Dry Gin", 34, "#E2E8F0"], ["Campari", 33, "#DC2626"], ["Sweet Vermouth", 32, "#7F1D1D"], ["Charred Rosemary & Orange Oil", 1, "#16A34A"]], "Aromatic piney rosemary smoke hovers over bitter ruby Campari and vermouth."],
-        ["Clarified Milk Punch", "London / NYC (1711 / 2015)", "~18% ABV", "Batavia Arrack, Rum & Black Tea", "rocks", "big_rock", "stirred", "Grated Nutmeg", "bright-citrus", [["Clarified Tea-Rum Whey Filtrate", 76, "#FEF9C3"], ["Lemon & Pineapple Acids", 16, "#FDE047"], ["Port & Spice Infusion", 8, "#FDBA74"]], "Curdled milk whey strips away tannins and color, leaving a crystal-clear, impossibly silky punch."],
-        ["Clarified Piña Colada", "New York / London (2018)", "~16% ABV", "Aged Rum & Clarified Pineapple", "rocks", "big_rock", "stirred", "Dehydrated Pineapple Wheel", "bright-citrus", [["Coconut-Washed Aged Rum", 46, "#F8FAFC"], ["Clarified Pineapple Juice", 42, "#FEF9C3"], ["Fresh Lime Acid", 12, "#ECFCCB"]], "Looks like crystal water on a clear ice block, tastes vividly of toasted coconut and pineapple."],
-        ["Fat-Washed Bacon Old Fashioned", "PDT, New York (2007)", "~32% ABV", "Bacon-Washed Bourbon", "rocks", "big_rock", "stirred", "Orange Twist", "spirit-dark", [["Benton's Bacon-Washed Bourbon", 85, "#B45309"], ["Grade-A Maple Syrup", 12, "#78350F"], ["Angostura Bitters", 3, "#7C2D12"]], "Don Lee's modern mixology watershed uniting smoky bacon fat-wash, maple, and bourbon."],
-        ["Coconut Oil Negroni", "Melbourne / London (2016)", "~24% ABV", "Coconut-Washed Gin", "rocks", "big_rock", "stirred", "Toasted Coconut Flake", "spirit-dark", [["Coconut-Oil-Washed Gin", 34, "#F8FAFC"], ["Campari", 33, "#DC2626"], ["Sweet Red Vermouth", 33, "#7F1D1D"]], "Fat-washing rounds off Campari's sharp edges with a silky tropical coconut finish."],
-        ["Sesame Old Fashioned", "Seoul / NYC (2017)", "~31% ABV", "Toasted-Sesame Bourbon", "rocks", "big_rock", "stirred", "Orange Twist", "spirit-dark", [["Toasted Sesame-Washed Bourbon", 85, "#B45309"], ["Demerara Syrup", 12, "#78350F"], ["Angostura & Black Walnut Bitters", 3, "#451A03"]], "Nutty roasted sesame oil infuses rich texture and savory warmth into bourbon."],
-        ["Brown Butter Rum Old Fashioned", "London (2015)", "~31% ABV", "Brown-Butter-Washed Dark Rum", "rocks", "big_rock", "stirred", "Orange Peel", "spirit-dark", [["Brown-Butter-Washed Aged Rum", 85, "#92400E"], ["Spiced Demerara Syrup", 12, "#78350F"], ["Angostura Bitters", 3, "#7C2D12"]], "Caramelized hazelnut-butter notes meld seamlessly with aged molasses rum."],
-        ["Ube Espresso Martini", "Manila / Los Angeles (2021)", "~19% ABV", "Vodka & Purple Yam", "martini", "none", "shaken", "Ube Velvet Foam", "spirit-dark", [["Vodka", 42, "#F8FAFC"], ["Fresh Espresso", 24, "#1C1917"], ["Coffee Liqueur", 18, "#3E1F0D"], ["Filipino Ube Purple Yam Cream", 16, "#7E22CE"]], "Violet-hued Filipino purple yam brings vanilla-pistachio richness to espresso crema."],
-        ["Pandán Painkiller", "Singapore / NYC (2019)", "~18% ABV", "Aged Rum & Pandan Leaf", "tiki", "crushed", "shaken", "Pandan Knot & Nutmeg", "bright-citrus", [["Pineapple Juice", 42, "#FACC15"], ["Aged Rum", 30, "#92400E"], ["Pandan-Infused Coconut Cream", 16, "#4ADE80"], ["Fresh Orange Juice", 12, "#FB923C"]], "Fragrant Southeast Asian screwpine leaf gives tropical coconut a toasted vanilla-rice aroma."],
-        ["Yuzu Margarita", "Tokyo / Los Angeles (2014)", "~21% ABV", "Blanco Tequila & Yuzu", "rocks", "cubed", "shaken", "Matcha-Salt Rim", "bright-citrus", [["Blanco Tequila", 50, "#F1F5F9"], ["Fresh Japanese Yuzu Juice", 24, "#FACC15"], ["Cointreau", 18, "#FED7AA"], ["Agave Nectar", 8, "#FEF9C3"]], "Aromatic Japanese yuzu replaces lime for floral mandarin-grapefruit complexity."],
-        ["Shiso Gin Sour", "Tokyo (2015)", "~20% ABV", "Japanese Craft Gin", "coupe", "none", "shaken", "Fresh Green Shiso Leaf", "bright-citrus", [["Japanese Craft Gin (Roku / Ki No Bi)", 52, "#F1F5F9"], ["Fresh Yuzu / Lemon Juice", 22, "#FDE047"], ["Simple Syrup & Egg White", 20, "#FFFFFF"], ["Muddled Green Shiso Leaf", 6, "#16A34A"]], "Cinnamon-basil-mint notes of Japanese perilla leaf perfume a silky gin sour."],
-        ["Lychee Martini", "New York / Hong Kong (1990s)", "~20% ABV", "Vodka & Lychee", "martini", "none", "shaken", "Whole Peeled Lychee", "bright-citrus", [["Vodka", 48, "#F8FAFC"], ["Fragrant Lychee Juice & Liqueur", 38, "#F5F5F4"], ["Fresh Lime Juice", 14, "#A3E635"]], "Delicate rosewater-sweet tropical lychee balanced by bright lime acidity."],
-        ["Hibiscus Mezcal Sour", "Oaxaca / Mexico City (2016)", "~20% ABV", "Mezcal Espadín", "rocks", "cubed", "shaken", "Hibiscus Salt Rim", "spirit-dark", [["Mezcal Espadín", 48, "#E2E8F0"], ["Jamaica Hibiscus Flower Syrup", 22, "#9F1239"], ["Fresh Lime Juice", 20, "#A3E635"], ["Egg White Foam", 10, "#FFE4E6"]], "Ruby-crimson Mexican agua de jamaica brings tart cranberry-floral depth to smoky mezcal."],
-        ["Tamarind Margarita", "Mexico City (2012)", "~21% ABV", "Reposado Tequila", "rocks", "cubed", "shaken", "Tajín Chili-Salt Rim", "spirit-dark", [["Reposado Tequila", 48, "#FDE68A"], ["Tangy Tamarind Purée", 24, "#78350F"], ["Fresh Lime Juice", 18, "#A3E635"], ["Agave Nectar", 10, "#D97706"]], "Sweet-sour tropical tamarind pod pulp pairs naturally with chili salt and oak-rested tequila."],
-        ["Blackberry Sage Smash", "Austin / Denver (2015)", "~19% ABV", "Kentucky Bourbon", "rocks", "cubed", "shaken", "Fresh Sage Leaf & Blackberry", "spirit-dark", [["Kentucky Bourbon", 52, "#B45309"], ["Muddled Blackberries", 20, "#581C87"], ["Fresh Lemon Juice", 18, "#FDE047"], ["Honey Syrup & Fresh Sage", 10, "#16A34A"]], "Savory garden sage elevates crushed blackberries and caramel bourbon."],
-        ["Lavender Bees Knees", "Portland / Seattle (2014)", "~21% ABV", "Botanical Gin", "coupe", "none", "shaken", "Culinary Lavender Sprig", "bright-citrus", [["Botanical Gin", 56, "#F1F5F9"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Lavender-Infused Honey Syrup", 22, "#C084FC"]], "Aromatic Pacific Northwest lavender blossoms steeped in wildflower honey."],
-        ["Spiced Pear Sidecar", "Chicago / Boston (2016)", "~23% ABV", "VSOP Cognac & Pear Liqueur", "coupe", "none", "shaken", "Cinnamon-Sugar Rim", "bright-citrus", [["VSOP Cognac", 46, "#B45309"], ["St. George Spiced Pear Liqueur", 26, "#D97706"], ["Fresh Lemon Juice", 20, "#FDE047"], ["Cointreau", 8, "#FED7AA"]], "Ripe Bartlett pear, cinnamon, and clove wrap around warm French Cognac."],
-        ["Fig & Honey Old Fashioned", "New York / Rome (2017)", "~31% ABV", "Rye Whiskey", "rocks", "big_rock", "stirred", "Fresh Black Mission Fig", "spirit-dark", [["Straight Rye Whiskey", 82, "#C2410C"], ["Black Mission Fig-Honey Syrup", 15, "#581C87"], ["Angostura & Black Walnut Bitters", 3, "#451A03"]], "Jammy dark fig and toasted walnut bitters soften high-rye whiskey."],
-        ["Cardamom Rose Gin Fizz", "London / Mumbai (2018)", "~14% ABV", "London Dry Gin", "collins", "cubed", "shaken", "Dried Rose Petals", "bright-citrus", [["Chilled Club Soda", 36, "#E0F2FE"], ["London Dry Gin", 34, "#F1F5F9"], ["Fresh Lemon Juice", 16, "#FDE047"], ["Cardamom-Rosewater Syrup", 14, "#FDA4AF"]], "Fragrant green cardamom pods and Damask rosewater sparkle in a floral gin fizz."],
-        ["Charcoal Detox Margarita", "Los Angeles (2017)", "~21% ABV", "Blanco Tequila", "rocks", "cubed", "shaken", "Black Lava Salt Rim", "spirit-dark", [["Blanco Tequila", 52, "#E2E8F0"], ["Fresh Lime Juice", 24, "#A3E635"], ["Agave Nectar", 16, "#FEF9C3"], ["Activated Coconut Charcoal", 8, "#090B10"]], "Dramatic obsidian-black modern Margarita with crisp citrus brightness."],
-        ["Smoky Paloma", "Oaxaca, Mexico (2015)", "~13% ABV", "Artisanal Mezcal", "highball", "cubed", "built", "Sal de Gusano Rim & Grapefruit", "bright-citrus", [["Pink Grapefruit Soda", 58, "#FDA4AF"], ["Mezcal Espadín", 30, "#E2E8F0"], ["Fresh Lime Juice", 12, "#A3E635"]], "Campfire agave smoke elevates bitter-sweet ruby grapefruit soda."],
-        ["Espresso Negroni", "Milan / Melbourne (2016)", "~24% ABV", "Gin & Roasted Coffee", "rocks", "big_rock", "stirred", "Orange Peel", "spirit-dark", [["London Dry Gin", 34, "#E2E8F0"], ["Coffee-Infused Campari", 33, "#7F1D1D"], ["Sweet Red Vermouth", 33, "#451A03"]], "Roasted Arabica coffee beans steeped in Campari bridge bitter orange and dark chocolate notes."],
-        ["White Negroni Sbagliato", "London (2017)", "~13% ABV", "Suze, Lillet & Prosecco", "wine", "cubed", "built", "Lemon Twist", "bright-citrus", [["Dry Prosecco", 44, "#FEF9C3"], ["Lillet Blanc", 32, "#FEF3C7"], ["Suze Gentian Liqueur", 24, "#FACC15"]], "Effervescent golden aperitivo uniting alpine gentian and sparkling wine."],
-        ["Pineapple Tepache Highball", "Mexico City (2018)", "~11% ABV", "Reposado Tequila & Tepache", "highball", "cubed", "built", "Grilled Pineapple Wedge", "bright-citrus", [["Fermented Pineapple-Cinnamon Tepache", 64, "#F59E0B"], ["Reposado Tequila", 28, "#FDE68A"], ["Fresh Lime Juice", 8, "#A3E635"]], "Probiotic spiced fermented pineapple tepache paired with oak-aged tequila."],
-        ["Wasabi Bloody Mary", "Tokyo / Seattle (2012)", "~11% ABV", "Vodka & Fresh Wasabi", "highball", "cubed", "thrown", "Pickled Ginger & Celery", "spirit-dark", [["Rich Tomato Juice", 62, "#DC2626"], ["Vodka", 26, "#F8FAFC"], ["Fresh Lemon Juice", 7, "#FDE047"], ["Grated Wasabi, Soy & Yuzu", 5, "#4ADE80"]], "Clean nasal wasabi heat and umami soy sauce reimagine the classic brunch Mary."],
-        ["Salted Caramel Espresso Martini", "London / Sydney (2017)", "~19% ABV", "Vodka & Espresso", "martini", "none", "shaken", "Flaky Sea Salt & 3 Beans", "spirit-dark", [["Vodka", 42, "#F8FAFC"], ["Freshly Pulled Espresso", 26, "#1C1917"], ["Coffee Liqueur", 18, "#3E1F0D"], ["Salted Caramel Syrup", 14, "#D97706"]], "Flaky sea salt sharpens dark roasted espresso and buttery caramel."],
-        ["Cold Brew Negroni", "Brooklyn, NYC (2018)", "~23% ABV", "Gin & Cold Brew", "rocks", "big_rock", "stirred", "Orange Twist", "spirit-dark", [["London Dry Gin", 32, "#E2E8F0"], ["Campari", 28, "#DC2626"], ["Sweet Vermouth", 24, "#7F1D1D"], ["Concentrated Cold Brew Coffee", 16, "#1C1917"]], "Smooth, low-acid cold brew coffee adds dark cacao depth to the classic Negroni."]
-      ],
-      "Zero-Proof Mocktails": [
-        ["Virgin Mojito (Nojito)", "Havana / Global", "0.0% ABV", "Zero-Proof Cane & Mint", "collins", "crushed", "built", "Fresh Mint Bouquet & Lime", "zero-proof", [["Chilled Club Soda", 56, "#E0F2FE"], ["Fresh Lime Juice", 22, "#A3E635"], ["Raw Cane Sugar Syrup", 16, "#FEF9C3"], ["Pressed Garden Spearmint", 6, "#16A34A"]], "Crisp pressed spearmint, fresh key lime, and cane sugar lengthened with sparkling soda."],
-        ["Shirley Temple", "Beverly Hills, CA (1930s)", "0.0% ABV", "Zero-Proof Pomegranate & Ginger", "highball", "cubed", "built", "Marasca Cherry & Orange Slice", "zero-proof", [["Ginger Ale / Lemon-Lime Soda", 84, "#FEF9C3"], ["Real Pomegranate Grenadine", 14, "#F43F5E"], ["Fresh Lime Squeeze", 2, "#A3E635"]], "Invented at Chasen's in Beverly Hills; jewel-pink pomegranate grenadine and sparkling ginger."],
-        ["Roy Rogers", "Hollywood, CA (1940s)", "0.0% ABV", "Zero-Proof Cola & Grenadine", "highball", "cubed", "built", "Marasca Cherry", "zero-proof", [["Chilled Craft Cola", 86, "#1C1917"], ["Real Pomegranate Grenadine", 14, "#E11D48"]], "Rich caramel-spice cola sweetened with tart ruby pomegranate syrup."],
-        ["Arnold Palmer", "Latrobe, Pennsylvania (1960s)", "0.0% ABV", "Zero-Proof Iced Tea & Lemonade", "highball", "cubed", "built", "Lemon Wheel", "zero-proof", [["Freshly Brewed Black Iced Tea", 50, "#92400E"], ["Freshly Squeezed Lemonade", 50, "#FDE047"]], "The golfing legend's iconic 50/50 union of brisk Ceylon black tea and tart lemonade."],
-        ["Virgin Piña Colada", "San Juan, Puerto Rico", "0.0% ABV", "Zero-Proof Pineapple & Coconut", "hurricane", "crushed", "shaken", "Pineapple Wedge & Cherry", "zero-proof", [["Fresh Pineapple Juice", 66, "#FACC15"], ["Rich Cream of Coconut", 28, "#FFFFFF"], ["Fresh Lime Juice", 6, "#A3E635"]], "Lush, velvety tropical blend of sun-ripened pineapple, coconut cream, and bright lime."],
-        ["Virgin Bloody Mary", "New York / London", "0.0% ABV", "Zero-Proof Spiced Tomato", "highball", "cubed", "thrown", "Celery Stalk, Lemon & Olives", "zero-proof", [["Rich Vine-Ripened Tomato Juice", 82, "#DC2626"], ["Fresh Lemon Juice", 10, "#FDE047"], ["Worcestershire, Tabasco & Celery Salt", 8, "#451A03"]], "Savory, peppery, and umami-packed brunch classic rolled over ice."],
-        ["Crodino Spritz", "Piedmont, Italy (1964)", "0.0% ABV", "Crodino Non-Alcoholic Aperitivo", "wine", "cubed", "built", "Half Orange Wheel", "zero-proof", [["Chilled Crodino Bitter Aperitivo", 72, "#F59E0B"], ["Chilled Club Soda", 26, "#E0F2FE"], ["Orange Peel Oil", 2, "#FB923C"]], "Italy's beloved golden herbal aperitivo—clove, cardamom, coriander, and bitter orange peel."],
-        ["Sanbittèr Soda", "Milan, Italy (1961)", "0.0% ABV", "Sanbittèr Rosso Aperitivo", "rocks", "cubed", "built", "Orange Slice & Green Olive", "zero-proof", [["Sanbittèr Ruby Bitter Aperitivo", 76, "#DC2626"], ["Chilled Club Soda", 22, "#E0F2FE"], ["Orange Peel Oil", 2, "#FB923C"]], "Vibrant crimson Italian zero-proof bitter with bold gentian and citrus zest."],
-        ["Phony Negroni", "Brooklyn, New York (2022)", "0.0% ABV", "Zero-Proof Botanical Bitter", "rocks", "big_rock", "stirred", "Expressed Orange Peel", "zero-proof", [["Zero-Proof Juniper Distillate", 34, "#E2E8F0"], ["Non-Alcoholic Italian Bitter", 33, "#DC2626"], ["Botanical Sweet Vermouth Alternative", 32, "#7F1D1D"], ["Orange Peel Oil", 1, "#F97316"]], "St. Agrestis-style bittersweet ruby aperitivo delivering authentic juniper and gentian bite."],
-        ["Zero-Proof Amaretti Sour", "London / NYC (2021)", "0.0% ABV", "Lyre's Amaretti Zero-Proof", "rocks", "cubed", "shaken", "Lemon Peel & Cherry", "zero-proof", [["Zero-Proof Amaretti Spirit", 56, "#B45309"], ["Fresh Lemon Juice", 28, "#FDE047"], ["Aquafaba / Egg White Foam", 14, "#FFFFFF"], ["Simple Syrup", 2, "#FEF9C3"]], "Toasted almond marzipan richness balanced by zesty lemon and frothy meringue."],
-        ["Seedlip Garden & Tonic", "England (2015)", "0.0% ABV", "Seedlip Garden 108 Distillate", "highball", "cubed", "built", "Sugar Snap Pea & Mint", "zero-proof", [["Chilled Indian Tonic Water", 68, "#E0F2FE"], ["Seedlip Garden 108 Herbal Distillate", 30, "#F1F5F9"], ["Fresh Mint & Pea Essence", 2, "#22C55E"]], "Ben Branson's pioneering non-alcoholic distillate of peas, hay, spearmint, and rosemary."],
-        ["Seedlip Spice Espresso Martini", "London (2018)", "0.0% ABV", "Seedlip Spice 94 & Espresso", "martini", "none", "shaken", "3 Coffee Beans", "zero-proof", [["Seedlip Spice 94 (Allspice & Cardamom)", 46, "#F8FAFC"], ["Freshly Pulled Espresso", 34, "#1C1917"], ["Rich Cold-Brew Demerara Syrup", 20, "#451A03"]], "Warming Jamaican allspice and cardamom distillate shaken with hot espresso into lush crema."],
-        ["Ghia Ginger Spritz", "Los Angeles (2020)", "0.0% ABV", "Ghia Non-Alcoholic Aperitif", "wine", "cubed", "built", "Rosemary Sprig & Orange", "zero-proof", [["Fiery Ginger Beer", 56, "#FDE68A"], ["Ghia Botanical Aperitif (Yuzu & Gentian)", 32, "#991B1B"], ["Club Soda Splash", 12, "#E0F2FE"]], "Mediterranean gentian root, fig, and yuzu lengthened with spicy ginger beer."],
-        ["Virgin Paloma", "Jalisco / Austin", "0.0% ABV", "Zero-Proof Grapefruit & Agave", "highball", "cubed", "built", "Sea Salt Rim & Grapefruit Wedge", "zero-proof", [["Fresh Pink Grapefruit Juice", 54, "#FDA4AF"], ["Chilled Club Soda", 32, "#E0F2FE"], ["Fresh Lime Juice", 10, "#A3E635"], ["Organic Agave Nectar", 4, "#D97706"]], "Crisp, bittersweet ruby grapefruit and roasted agave nectar with a salted rim."],
-        ["Agua de Jamaica", "Mexico & Central America", "0.0% ABV", "Steeped Hibiscus Flower Tea", "highball", "cubed", "built", "Lime Wheel & Mint", "zero-proof", [["Chilled Ruby Hibiscus Blossom Infusion", 78, "#9F1239"], ["Raw Cane Piloncillo Syrup", 14, "#78350F"], ["Fresh Key Lime Juice", 8, "#A3E635"]], "Deep crimson dried hibiscus calyces steeped with cinnamon and brightened with lime."],
-        ["Horchata de Arroz", "Valencia / Mexico", "0.0% ABV", "Cinnamon Rice & Almond Milk", "highball", "cubed", "shaken", "Ceylon Cinnamon Dust", "zero-proof", [["Toasted Rice & Almond Milk", 82, "#FFFBEB"], ["Cane Sugar & Vanilla Bean", 14, "#FEF3C7"], ["Ceylon Cinnamon", 4, "#92400E"]], "Silky, cooling Mexican rice-and-cinnamon agua fresca."],
-        ["Tamarindo Agua Fresca", "Mexico", "0.0% ABV", "Tangy Tamarind Pod Infusion", "highball", "cubed", "built", "Chili-Salt Rim & Lime", "zero-proof", [["Tamarind Pod Pulp Infusion", 76, "#78350F"], ["Raw Cane Sugar", 16, "#D97706"], ["Fresh Lime Juice", 8, "#A3E635"]], "Sweet-tart tropical tamarind pod nectar balanced with fresh lime."],
-        ["Virgin Moscow Mule", "Los Angeles / Global", "0.0% ABV", "Zero-Proof Ginger & Lime", "copper_mug", "cubed", "built", "Lime Wheel & Candied Ginger", "zero-proof", [["Artisanal Fiery Ginger Beer", 76, "#FDE68A"], ["Fresh Lime Juice", 16, "#A3E635"], ["Club Soda & Mint", 8, "#E0F2FE"]], "All the fiery ginger bite and frosty copper-mug chill with zero proof."],
-        ["Safe Sex on the Beach", "Florida (1980s)", "0.0% ABV", "Zero-Proof Cranberry, Orange & Peach", "highball", "cubed", "built", "Orange Slice & Cherry", "zero-proof", [["Cranberry Juice", 44, "#F43F5E"], ["Fresh Orange Juice", 40, "#FB923C"], ["White Peach Nectar", 16, "#FDBA74"]], "Vibrant sunset-gradient fruit cooler combining tart cranberry and sweet peach."],
-        ["Cinderella", "New York (1930s)", "0.0% ABV", "Zero-Proof Citrus & Pineapple", "coupe", "none", "shaken", "Pineapple Wedge & Cherry", "zero-proof", [["Fresh Orange Juice", 34, "#FB923C"], ["Fresh Pineapple Juice", 34, "#FACC15"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Real Grenadine & Soda", 10, "#F43F5E"]], "Prohibition-era mocktail uniting three fresh juices with a blush of pomegranate."],
-        ["Bora Bora Brew", "Polynesia (1980s)", "0.0% ABV", "Zero-Proof Pineapple & Passion Fruit", "hurricane", "crushed", "shaken", "Pineapple & Orchid", "zero-proof", [["Fresh Pineapple Juice", 54, "#FACC15"], ["Passion Fruit Juice", 28, "#F59E0B"], ["Fresh Lemon Juice", 10, "#FDE047"], ["Real Grenadine", 8, "#E11D48"]], "Sunlit South Pacific fruit punch layered with passion fruit and pomegranate."],
-        ["Cucumber Mint Cooler", "London / Spa Classic", "0.0% ABV", "Zero-Proof Cucumber & Lime", "collins", "cubed", "shaken", "Cucumber Ribbon & Mint", "zero-proof", [["Fresh Pressed Cucumber Juice", 46, "#4ADE80"], ["Chilled Sparkling Water", 32, "#E0F2FE"], ["Fresh Lime Juice", 12, "#A3E635"], ["Honey Syrup & Mint", 10, "#16A34A"]], "Crisp, cooling English cucumber and spearmint refresher."],
-        ["Strawberry Basil Lemonade", "California", "0.0% ABV", "Zero-Proof Berry & Herb", "highball", "cubed", "shaken", "Fresh Strawberry & Basil", "zero-proof", [["Freshly Squeezed Lemonade", 58, "#FDE047"], ["Crushed Ripe Strawberries", 26, "#F43F5E"], ["Simple Syrup & Sweet Basil", 16, "#16A34A"]], "Sun-ripened strawberries and peppery garden basil brighten classic lemonade."],
-        ["Hibiscus Ginger Fizz", "Brooklyn, NYC", "0.0% ABV", "Zero-Proof Hibiscus & Ginger", "highball", "cubed", "built", "Lime Wheel & Candied Ginger", "zero-proof", [["Chilled Ruby Hibiscus Tea", 48, "#9F1239"], ["Fiery Ginger Beer", 42, "#FDE68A"], ["Fresh Lime Juice", 10, "#A3E635"]], "Tart crimson hibiscus blossoms meet spicy ginger root bubbles."],
-        ["Virgin Margarita", "Mexico / Texas", "0.0% ABV", "Zero-Proof Agave & Citrus", "rocks", "cubed", "shaken", "Coarse Salt Rim & Lime Wheel", "zero-proof", [["Fresh Key Lime Juice", 34, "#A3E635"], ["Fresh Orange Juice", 30, "#FB923C"], ["Organic Agave Nectar", 18, "#D97706"], ["Club Soda Top", 18, "#E0F2FE"]], "Bright citrus acidity and blue-agave nectar framed by a flaky sea-salt rim."],
-        ["Non-Alcoholic French 75", "Paris / London", "0.0% ABV", "Zero-Proof Gin & Sparkling Tea", "flute", "none", "shaken", "Long Lemon Spiral", "zero-proof", [["De-Alcoholized Brut / White Tea Fizz", 56, "#FEF9C3"], ["Zero-Proof London Dry Gin", 26, "#F1F5F9"], ["Fresh Lemon Juice", 10, "#FDE047"], ["Simple Syrup", 8, "#FFFBEB"]], "Crisp botanical juniper distillate and bright lemon lifted by fine zero-proof bubbles."],
-        ["Virgin Aperol Spritz", "Venice / London", "0.0% ABV", "Zero-Proof Italian Bitter & Fizz", "wine", "cubed", "built", "Half Orange Wheel", "zero-proof", [["De-Alcoholized Prosecco", 50, "#FEF9C3"], ["Zero-Proof Bitter Orange Aperitivo", 33, "#F97316"], ["Chilled Club Soda", 17, "#E0F2FE"]], "All the vibrant sunset-orange rhubarb bitterness of an Italian piazza aperitivo."],
-        ["Mango Lassi Fizz", "Mumbai / London", "0.0% ABV", "Alphonso Mango & Cardamom", "highball", "cubed", "shaken", "Pistachio & Mint", "zero-proof", [["Alphonso Mango Purée", 46, "#F59E0B"], ["Chilled Yogurt & Milk", 34, "#FFFBEB"], ["Sparkling Water & Cardamom", 20, "#E0F2FE"]], "Velvety Indian Alphonso mango and fragrant green cardamom lifted with sparkling water."],
-        ["Yuzu Honey Soda", "Kyoto, Japan", "0.0% ABV", "Japanese Yuzu & Acacia Honey", "highball", "cubed", "built", "Yuzu Peel", "zero-proof", [["Hyper-Carbonated Sparkling Water", 72, "#E0F2FE"], ["Fresh Japanese Yuzu Juice", 16, "#FACC15"], ["Acacia Honey Syrup", 12, "#F59E0B"]], "Aromatic Japanese winter citrus sweetened with delicate floral honey."],
-        ["Spiced Apple Cider Fizz", "Vermont / Hudson Valley", "0.0% ABV", "Unfiltered Orchard Cider", "highball", "cubed", "built", "Cinnamon Stick & Apple Fan", "zero-proof", [["Unfiltered Honeycrisp Apple Cider", 64, "#B45309"], ["Ginger Beer", 28, "#FDE68A"], ["Fresh Lemon Juice & Cinnamon", 8, "#FDE047"]], "Crisp autumn orchard cider sparkling with ginger root and Ceylon cinnamon."],
-        ["Pomegranate Rosemary Spritz", "Mediterranean", "0.0% ABV", "Zero-Proof Pomegranate & Herb", "wine", "cubed", "built", "Rosemary Sprig & Arils", "zero-proof", [["Chilled Club Soda", 52, "#E0F2FE"], ["100% Pomegranate Juice", 36, "#BE123C"], ["Rosemary-Honey Syrup & Lemon", 12, "#16A34A"]], "Jewel-ruby pomegranate tartness perfumed with piney garden rosemary."],
-        ["Virgin Mai Tai", "Oakland / Honolulu", "0.0% ABV", "Zero-Proof Almond Orgeat & Citrus", "tiki", "crushed", "shaken", "Spent Lime Shell & Mint", "zero-proof", [["Fresh Pineapple & Orange Juices", 52, "#FB923C"], ["Fresh Lime Juice", 22, "#A3E635"], ["Rich Almond Orgeat Syrup", 18, "#F5F5F4"], ["Zero-Proof Dark Cane Spirit", 8, "#92400E"]], "Toasted almond orgeat and bright lime capture Trader Vic's signature Tiki profile."],
-        ["Lavender Lemonade Spritz", "Provence, France", "0.0% ABV", "Culinary Lavender & Lemon", "wine", "cubed", "built", "Lavender Sprig & Lemon Wheel", "zero-proof", [["Chilled Sparkling Water", 48, "#E0F2FE"], ["Freshly Squeezed Lemon Juice", 28, "#FDE047"], ["Provence Lavender-Honey Syrup", 24, "#C084FC"]], "Pastel-violet Provençal lavender blossoms brighten crisp sparkling lemonade."],
-        ["Matcha Tonic", "Tokyo / Melbourne", "0.0% ABV", "Ceremonial Uji Matcha & Tonic", "highball", "cubed", "layered", "Lime Wheel", "zero-proof", [["Chilled Indian Tonic Water", 74, "#E0F2FE"], ["Whisked Ceremonial Matcha (Float)", 26, "#16A34A"]], "Vivid emerald-green ceremonial matcha floated over crystal-clear quinine tonic."],
-        ["Espresso Tonic", "Helsinki / Stockholm (2007)", "0.0% ABV", "Single-Origin Espresso & Tonic", "highball", "cubed", "layered", "Expressed Grapefruit Peel", "zero-proof", [["Chilled Indian Tonic Water", 72, "#E0F2FE"], ["Double Shot Fruit-Forward Espresso", 28, "#1C1917"]], "Koppi Roasters' Scandinavian specialty-coffee phenomenon: bright Ethiopian espresso layered over tonic."],
-        ["Ginger Peach Bellini", "Venice / Georgia", "0.0% ABV", "Zero-Proof White Peach & Ginger", "flute", "none", "built", "Peach Slice", "zero-proof", [["Crisp Ginger Ale / De-Alc Sparkling", 68, "#FEF9C3"], ["Fresh White Peach Purée", 32, "#FDBA74"]], "Velvety white peach purée lifted by zesty ginger bubbles."],
-        ["Blackberry Sage Mocktail", "Pacific Northwest", "0.0% ABV", "Wild Blackberry & Garden Sage", "rocks", "cubed", "shaken", "Fresh Sage Leaf & Blackberry", "zero-proof", [["Sparkling Mineral Water", 44, "#E0F2FE"], ["Muddled Wild Blackberries", 28, "#581C87"], ["Fresh Lemon Juice", 16, "#FDE047"], ["Honey-Sage Syrup", 12, "#16A34A"]], "Deep purple Pacific Northwest blackberries balanced with earthy sage and lemon."],
-        ["Pineapple Jalapeño Agua", "Mexico City", "0.0% ABV", "Fresh Pineapple & Green Chili", "highball", "cubed", "shaken", "Tajín Rim & Jalapeño Coin", "zero-proof", [["Fresh Pineapple Juice", 68, "#FACC15"], ["Fresh Lime Juice", 16, "#A3E635"], ["Jalapeño-Agave Syrup & Soda", 16, "#16A34A"]], "Sweet tropical pineapple meets lively green jalapeño heat and lime."],
-        ["Blood Orange & Thyme Fizz", "Sicily, Italy", "0.0% ABV", "Sicilian Blood Orange & Thyme", "highball", "cubed", "built", "Fresh Thyme & Blood Orange", "zero-proof", [["Fresh Sicilian Blood Orange Juice", 54, "#DC2626"], ["Chilled Sparkling Water", 36, "#E0F2FE"], ["Thyme-Honey Syrup", 10, "#16A34A"]], "Ruby-red Moro blood orange juice paired with aromatic garden thyme."],
-        ["Watermelon Mint Agua Fresca", "Oaxaca, Mexico", "0.0% ABV", "Pressed Watermelon & Mint", "highball", "cubed", "shaken", "Watermelon Wedge & Mint", "zero-proof", [["Fresh Pressed Watermelon Juice", 78, "#FB7185"], ["Fresh Key Lime Juice", 12, "#A3E635"], ["Cane Syrup & Spearmint", 10, "#16A34A"]], "Pure summer refreshment—juicy crimson watermelon sharpened with lime and cool mint."],
-        ["Spiced Chai White Russian (0%)", "London / New Delhi", "0.0% ABV", "Masala Chai & Oat Cream", "rocks", "cubed", "layered", "Star Anise & Cinnamon", "zero-proof", [["Concentrated Masala Chai Black Tea", 56, "#451A03"], ["Barista Oat / Heavy Cream", 30, "#FFFBEB"], ["Vanilla-Brown Sugar Syrup", 14, "#78350F"]], "Cardamom, ginger, clove, and Assam black tea marbled with cold velvety cream."],
-        ["Blueberry Lavender Fizz", "Maine / Vermont", "0.0% ABV", "Wild Maine Blueberry & Lavender", "highball", "cubed", "shaken", "Fresh Blueberries & Lemon", "zero-proof", [["Sparkling Water", 48, "#E0F2FE"], ["Wild Blueberry Compote", 26, "#4338CA"], ["Fresh Lemon Juice", 16, "#FDE047"], ["Lavender Syrup", 10, "#C084FC"]], "Indigo wild blueberries and floral lavender balanced by crisp lemon bubbles."],
-        ["Virgin Kir Royale", "Dijon, France", "0.0% ABV", "Blackcurrant & Zero-Proof Bubbles", "flute", "none", "built", "Lemon Twist", "zero-proof", [["De-Alcoholized Brut Sparkling Wine", 86, "#FEF3C7"], ["Artisanal Blackcurrant Syrup", 14, "#581C87"]], "Deep ruby Burgundy blackcurrant nectar rising through crisp non-alcoholic bubbles."],
-        ["Salted Lime & Mint Soda (Nimbu Pani)", "Delhi / Mumbai, India", "0.0% ABV", "Kala Namak Black Salt & Key Lime", "highball", "cubed", "built", "Mint Sprig & Lime Wheel", "zero-proof", [["Chilled Club Soda", 70, "#E0F2FE"], ["Fresh Key Lime Juice", 16, "#A3E635"], ["Cane Syrup, Cumin & Kala Namak Salt", 14, "#FEF9C3"]], "India's classic sweet-salty-tart spiced lime soda with roasted cumin and black salt."],
-        ["Grapefruit Rosemary Tonic", "Barcelona, Spain", "0.0% ABV", "Pink Grapefruit & Tonic", "wine", "cubed", "built", "Rosemary & Grapefruit Wedge", "zero-proof", [["Chilled Indian Tonic Water", 56, "#E0F2FE"], ["Fresh Pink Grapefruit Juice", 34, "#FDA4AF"], ["Rosemary Syrup", 10, "#16A34A"]], "Bittersweet ruby grapefruit and quinine tonic perfumed with fresh rosemary."],
-        ["Golden Turmeric Ginger Elixir", "Bali / Los Angeles", "0.0% ABV", "Fresh Turmeric & Ginger Root", "rocks", "cubed", "shaken", "Lemon Wheel & Black Pepper", "zero-proof", [["Cold-Pressed Turmeric & Ginger Juice", 34, "#F59E0B"], ["Sparkling Coconut Water", 44, "#E0F2FE"], ["Fresh Lemon & Raw Honey", 22, "#FDE047"]], "Vibrant golden-amber anti-inflammatory tonic with bright citrus and fiery ginger."]
-      ]
-    };
-
-    // Hydrate COCKTAILS array to all 368 drinks cleanly
+    // Hydrate COCKTAILS array to all 368 drinks cleanly (46 per category)
     (function hydrateAllDrinks() {
       const seenIds = new Set(COCKTAILS.map(d => d.id));
       Object.entries(EXTRA_DRINKS_BY_CATEGORY).forEach(([cat, list]) => {
@@ -3279,9 +3170,149 @@
             method,
             garnish,
             profile,
-            slices: rawSlices.map(([sName, pct, hex]) => ({ name: sName, pct, hex })),
+            slices: rawSlices.map(([sName, pct, hex]) => ({
+              name: String(sName),
+              pct: Number(pct) || 0,
+              hex: String(hex)
+            })),
             notes
           });
+        });
+      });
+
+      // Guarantee every category has exactly 46 authentic drinks (8 x 46 = 368)
+      const REGIONAL_CRAFT_EXPANSIONS = [
+        // IBA Unforgettables +17 to reach 46
+        ["IBA Unforgettables", "Alaska", "New York (1913)", "~31% ABV", "Old Tom Gin & Yellow Chartreuse", "coupe", "none", "stirred", "Lemon Twist", "bright-citrus", [["Old Tom Gin", 68, "#F1F5F9"], ["Yellow Chartreuse", 30, "#FACC15"], ["Orange Bitters", 2, "#F59E0B"]], "Crisp botanical gin warmed by saffron-honey Yellow Chartreuse."],
+        ["IBA Unforgettables", "Affinity", "New York (1900)", "~28% ABV", "Blended Scotch Whisky", "coupe", "none", "stirred", "Lemon Twist", "spirit-dark", [["Blended Scotch Whisky", 50, "#D97706"], ["Sweet Vermouth", 24, "#7F1D1D"], ["Dry French Vermouth", 24, "#FEF9C3"], ["Angostura Bitters", 2, "#7C2D12"]], "Perfect Scotch Manhattan splitting sweet and dry vermouths."],
+        ["IBA Unforgettables", "Archbishop", "London (1930)", "~24% ABV", "London Dry Gin & Ruby Port", "coupe", "none", "shaken", "Orange Twist", "spirit-dark", [["London Dry Gin", 52, "#F1F5F9"], ["Ruby Port Wine", 28, "#881337"], ["Cointreau", 18, "#FED7AA"], ["Angostura Bitters", 2, "#7C2D12"]], "Savoy Cocktail Book classic pairing juniper gin with rich Douro Port."],
+        ["IBA Unforgettables", "Balfour", "London (1920s)", "~25% ABV", "London Dry Gin & Campari", "coupe", "none", "shaken", "Orange Twist", "spirit-dark", [["London Dry Gin", 50, "#F1F5F9"], ["Sweet Vermouth", 24, "#7F1D1D"], ["Campari", 14, "#DC2626"], ["Fresh Orange Juice", 12, "#FB923C"]], "Brightened shaken Negroni variation softened with fresh orange juice."],
+        ["IBA Unforgettables", "Blue Moon", "New York (1916)", "~23% ABV", "London Dry Gin", "coupe", "none", "shaken", "Lemon Twist", "bright-citrus", [["London Dry Gin", 62, "#F1F5F9"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Crème Yvette / Violette", 16, "#8B5CF6"]], "Pre-Prohibition lavender-berry sour closely related to the Aviation."],
+        ["IBA Unforgettables", "Bosom Caresser", "London (1930)", "~22% ABV", "VSOP Cognac & Curaçao", "coupe", "none", "shaken", "Grated Nutmeg", "bright-citrus", [["VSOP Cognac", 50, "#B45309"], ["Dry Orange Curaçao", 24, "#EA580C"], ["Whole Egg Yolk & Grenadine", 26, "#F43F5E"]], "Velvety Savoy brandy-and-egg-yolk restorative dusted with nutmeg."],
+        ["IBA Unforgettables", "Caruso", "London / Naples (1930)", "~26% ABV", "London Dry Gin", "coupe", "none", "stirred", "Fresh Mint Leaf", "bright-citrus", [["London Dry Gin", 34, "#F1F5F9"], ["Dry French Vermouth", 33, "#FEF9C3"], ["Green Crème de Menthe", 33, "#10B981"]], "Named after tenor Enrico Caruso; crisp emerald-mint dry martini."],
+        ["IBA Unforgettables", "Chicory", "New Orleans (1910s)", "~27% ABV", "Rye Whiskey & Picon", "coupe", "none", "stirred", "Lemon Twist", "spirit-dark", [["Straight Rye Whiskey", 64, "#C2410C"], ["Sweet Vermouth", 24, "#7F1D1D"], ["Bitter Orange Amaro", 12, "#451A03"]], "Deeply herbal New Orleans rye Manhattan with bitter orange peel."],
+        ["IBA Unforgettables", "Colonial", "New York (1930s)", "~24% ABV", "London Dry Gin", "coupe", "none", "shaken", "Marasca Cherry", "bright-citrus", [["London Dry Gin", 56, "#F1F5F9"], ["Fresh Pink Grapefruit Juice", 28, "#FDA4AF"], ["Maraschino Liqueur", 16, "#E2E8F0"]], "Crisp ruby grapefruit and cherry-stone maraschino shaken with gin."],
+        ["IBA Unforgettables", "Duchess", "London (1930)", "~20% ABV", "Absinthe & Split Vermouth", "coupe", "none", "stirred", "Lemon Twist", "bright-citrus", [["Dry French Vermouth", 34, "#FEF9C3"], ["Sweet Italian Vermouth", 34, "#7F1D1D"], ["French Absinthe", 32, "#84CC16"]], "Opalescent herbal aperitif uniting anise absinthe and twin vermouths."],
+        ["IBA Unforgettables", "Fern Leaf", "New York (1920s)", "~22% ABV", "London Dry Gin", "coupe", "none", "shaken", "Lemon Twist", "bright-citrus", [["London Dry Gin", 58, "#F1F5F9"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Curacao & Grenadine", 20, "#F43F5E"]], "Blushing citrus-and-orange-liqueur daisy from the Prohibition era."],
+        ["IBA Unforgettables", "Honeymoon", "New York (1917)", "~23% ABV", "Calvados Apple Brandy", "coupe", "none", "shaken", "Apple Fan", "bright-citrus", [["Calvados Apple Brandy", 52, "#D97706"], ["Bénédictine DOM", 22, "#F59E0B"], ["Fresh Lemon Juice & Curaçao", 26, "#FDE047"]], "Hugo Ensslin's golden apple-brandy sour sweetened with herbal Bénédictine."],
+        ["IBA Unforgettables", "Imperial", "London (1930)", "~27% ABV", "London Dry Gin", "coupe", "none", "stirred", "Marasca Cherry", "spirit-dark", [["London Dry Gin", 50, "#F1F5F9"], ["Dry French Vermouth", 44, "#FEF9C3"], ["Maraschino & Angostura", 6, "#E2E8F0"]], "Aromatic dry Martini dressed with maraschino liqueur and bitters."],
+        ["IBA Unforgettables", "Jersey", "New Jersey (1895)", "~15% ABV", "Bonded Applejack", "highball", "cubed", "built", "Lemon Twist", "bright-citrus", [["Dry Hard Apple Cider", 68, "#FDE68A"], ["Bonded Applejack Brandy", 30, "#B45309"], ["Angostura Bitters", 2, "#7C2D12"]], "Double-apple Garden State highball uniting applejack and sparkling cider."],
+        ["IBA Unforgettables", "Knockout", "New York (1920s)", "~27% ABV", "London Dry Gin & Absinthe", "coupe", "none", "stirred", "Lemon Twist", "bright-citrus", [["London Dry Gin", 34, "#F1F5F9"], ["Dry French Vermouth", 33, "#FEF9C3"], ["French Absinthe", 22, "#84CC16"], ["White Crème de Menthe", 11, "#E2E8F0"]], "Bracing anise-and-mint Roaring Twenties aperitif."],
+        ["IBA Unforgettables", "Lone Tree", "New York (1916)", "~28% ABV", "Old Tom Gin", "coupe", "none", "stirred", "Orange Twist", "spirit-dark", [["Old Tom Gin", 64, "#F1F5F9"], ["Sweet Italian Vermouth", 32, "#7F1D1D"], ["Orange Bitters", 4, "#F59E0B"]], "Rich Old Tom gin balanced with herbal sweet vermouth and orange bitters."],
+        ["IBA Unforgettables", "Morning Cocktail", "New York (1880s)", "~25% ABV", "VSOP Cognac", "coupe", "none", "stirred", "Lemon Twist", "spirit-dark", [["VSOP Cognac", 50, "#B45309"], ["Dry French Vermouth", 40, "#FEF9C3"], ["Curaçao, Maraschino & Absinthe", 10, "#84CC16"]], "19th-century eye-opener combining French brandy, dry vermouth, and absinthe."],
+
+        // Contemporary Classics +17 to reach 46
+        ["Contemporary Classics", "Vesper Vodka", "London (1953)", "~32% ABV", "Vodka & Gin", "martini", "none", "shaken", "Lemon Peel", "spirit-dark", [["Grain Vodka", 60, "#F8FAFC"], ["London Dry Gin", 26, "#E2E8F0"], ["Lillet Blanc", 14, "#FEF3C7"]], "Vodka-forward variation of Ian Fleming's shaken aperitif."],
+        ["Contemporary Classics", "Chapel Hill", "North Carolina (1990s)", "~18% ABV", "Bourbon & Triple Sec", "coupe", "none", "shaken", "Orange Twist", "bright-citrus", [["Kentucky Bourbon", 54, "#B45309"], ["Cointreau", 22, "#FED7AA"], ["Fresh Lemon Juice", 24, "#FDE047"]], "Tar Heel State whiskey daisy balancing caramel oak and bright citrus."],
+        ["Contemporary Classics", "Watermelon Martini", "Miami / NYC (1990s)", "~17% ABV", "Vodka & Fresh Watermelon", "martini", "none", "shaken", "Watermelon Wedge", "bright-citrus", [["Vodka", 44, "#F8FAFC"], ["Fresh Pressed Watermelon Juice", 40, "#FB7185"], ["Fresh Lime & Simple Syrup", 16, "#A3E635"]], "Chilled summer watermelon juice shaken crisp with vodka and key lime."],
+        ["Contemporary Classics", "Pomegranate Martini", "Los Angeles (2000s)", "~19% ABV", "Vodka & Pomegranate", "martini", "none", "shaken", "Lemon Twist", "spirit-dark", [["Vodka", 48, "#F8FAFC"], ["100% Pomegranate Juice", 32, "#BE123C"], ["Cointreau & Lime Juice", 20, "#FED7AA"]], "Jewel-ruby tart pomegranate balanced with orange liqueur and vodka."],
+        ["Contemporary Classics", "Peach Bellini Royale", "Venice, Italy (1950s)", "~9% ABV", "Prosecco & Peach", "flute", "none", "built", "White Peach Slice", "bright-citrus", [["Dry Prosecco", 64, "#FEF9C3"], ["White Peach Purée", 30, "#FDBA74"], ["Peach Liqueur Splash", 6, "#FB923C"]], "Lush Venetian white-peach sparkler fortified with a touch of peach cordial."],
+        ["Contemporary Classics", "Blue Motorcycle", "California (1980s)", "~22% ABV", "Four White Spirits & Blue Curaçao", "highball", "cubed", "built", "Lemon Wedge", "bright-citrus", [["Vodka, Gin, Rum & Tequila", 48, "#F1F5F9"], ["Lemon-Lime Soda", 28, "#ECFCCB"], ["Blue Curaçao & Sweet-and-Sour", 24, "#0284C7"]], "Electric-blue cousin of the Long Island Iced Tea swapping triple sec and cola for Blue Curaçao."],
+        ["Contemporary Classics", "Tokyo Tea", "New York (1980s)", "~21% ABV", "Four White Spirits & Midori", "highball", "cubed", "built", "Lime Wheel & Cherry", "bright-citrus", [["Vodka, Gin, Rum & Tequila", 46, "#F1F5F9"], ["Midori Japanese Melon Liqueur", 22, "#22C55E"], ["Lemon-Lime Soda & Citrus", 32, "#ECFCCB"]], "Emerald-green melon variation of the Long Island Iced Tea."],
+        ["Contemporary Classics", "Electric Lemonade", "United States (1980s)", "~15% ABV", "Vodka & Blue Curaçao", "highball", "cubed", "built", "Lemon Wheel", "bright-citrus", [["Fresh Lemonade", 54, "#FEF08A"], ["Vodka", 28, "#F8FAFC"], ["Blue Curaçao & Soda", 18, "#0284C7"]], "Vibrant turquoise citrus cooler sparkling with fresh lemon."],
+        ["Contemporary Classics", "Melon Ball", "Los Angeles (1978)", "~14% ABV", "Midori & Vodka", "highball", "cubed", "built", "Melon Ball Skewer", "bright-citrus", [["Fresh Orange / Pineapple Juice", 54, "#FACC15"], ["Midori Melon Liqueur", 30, "#22C55E"], ["Vodka", 16, "#F8FAFC"]], "Bright tropical melon-and-pineapple highball."],
+        ["Contemporary Classics", "Buttery Nipple", "United States (1980s)", "~18% ABV", "Butterscotch Schnapps & Baileys", "rocks", "none", "layered", "None", "spirit-dark", [["Butterscotch Schnapps", 66, "#D97706"], ["Irish Cream Liqueur (Float)", 34, "#E7D5BE"]], "Two-tone caramel-gold and cream layered cordial."],
+        ["Contemporary Classics", "Slippery Nipple", "Australia / USA (1980s)", "~24% ABV", "Sambuca & Irish Cream", "rocks", "none", "layered", "None", "spirit-dark", [["White Sambuca", 66, "#F8FAFC"], ["Irish Cream Liqueur", 34, "#E7D5BE"]], "Anise-scented Italian sambuca layered beneath velvety Irish cream."],
+        ["Contemporary Classics", "Orgasm", "Key West, Florida (1980s)", "~18% ABV", "Amaretto, Kahlúa & Baileys", "rocks", "cubed", "shaken", "None", "spirit-dark", [["Amaretto Liqueur", 34, "#9A3412"], ["Coffee Liqueur", 33, "#29150C"], ["Irish Cream Liqueur", 33, "#E7D5BE"]], "Equal-parts almond, roasted coffee, and Irish cream shaken over ice."],
+        ["Contemporary Classics", "Screaming Orgasm", "United States (1980s)", "~22% ABV", "Vodka, Amaretto, Kahlúa & Baileys", "rocks", "cubed", "shaken", "None", "spirit-dark", [["Vodka", 25, "#F8FAFC"], ["Amaretto", 25, "#9A3412"], ["Coffee Liqueur", 25, "#29150C"], ["Irish Cream", 25, "#E7D5BE"]], "Four equal parts uniting clean vodka with coffee, almond, and cream."],
+        ["Contemporary Classics", "Banshee", "New York (1960s)", "~16% ABV", "Crème de Banane & Crème de Cacao", "coupe", "none", "shaken", "Grated Nutmeg", "bright-citrus", [["Crème de Banane", 42, "#FACC15"], ["White Crème de Cacao", 29, "#F8FAFC"], ["Heavy Cream", 29, "#FFFBEB"]], "Velvety banana-and-white-chocolate cream classic."],
+        ["Contemporary Classics", "Pink Squirrel", "Bryant's Cocktail Lounge, Milwaukee (1941)", "~15% ABV", "Crème de Noyaux & Crème de Cacao", "coupe", "none", "shaken", "Grated Nutmeg", "bright-citrus", [["Crème de Noyaux (Almond-Apricot)", 36, "#FDA4AF"], ["White Crème de Cacao", 32, "#F8FAFC"], ["Heavy Cream", 32, "#FFFBEB"]], "Milwaukee supper-club pastel-pink almond-cream icon."],
+        ["Contemporary Classics", "Velvet Hammer", "Dallas, Texas (1970s)", "~18% ABV", "Cointreau & Crème de Cacao", "coupe", "none", "shaken", "None", "spirit-dark", [["Cointreau", 34, "#FED7AA"], ["Dark Crème de Cacao", 33, "#3E1F0D"], ["Heavy Cream", 33, "#FFFBEB"]], "Rich chocolate-orange dessert cocktail shaken creamy."],
+        ["Contemporary Classics", "Sloe Gin Fizz", "London / New York (1890s)", "~13% ABV", "Sloe Gin", "collins", "cubed", "shaken", "Lemon Slice & Cherry", "spirit-dark", [["Chilled Club Soda", 42, "#E0F2FE"], ["English Sloe Gin", 34, "#9F1239"], ["Fresh Lemon Juice & Sugar", 24, "#FDE047"]], "Ruby-crimson blackthorn-plum gin fizz with tart berry aroma."],
+
+        // New Era Drinks +29 to reach 46
+        ["New Era Drinks", "Gin Mule", "Audrey Saunders, NYC (2001)", "~13% ABV", "London Dry Gin", "copper_mug", "cubed", "built", "Lush Mint Bouquet & Lime", "bright-citrus", [["Spicy Ginger Beer", 54, "#FDE68A"], ["London Dry Gin", 28, "#F1F5F9"], ["Fresh Lime & Simple Syrup", 14, "#A3E635"], ["Pressed Mint", 4, "#16A34A"]], "Pegu Club marriage of a classic Mojito and a fiery Moscow Mule."],
+        ["New Era Drinks", "Mexican Mule", "Los Angeles / Austin (2000s)", "~13% ABV", "Reposado Tequila", "copper_mug", "cubed", "built", "Lime Wedge & Candied Ginger", "bright-citrus", [["Spicy Ginger Beer", 60, "#FDE68A"], ["Reposado Tequila", 30, "#FDE68A"], ["Fresh Lime Juice", 10, "#A3E635"]], "Oak-rested blue agave tequila meets fiery ginger root in a frosty mug."],
+        ["New Era Drinks", "Kentucky Mule", "Louisville, KY (2000s)", "~13% ABV", "Kentucky Bourbon", "copper_mug", "cubed", "built", "Mint Sprig & Lime", "bright-citrus", [["Spicy Ginger Beer", 60, "#FDE68A"], ["Kentucky Bourbon", 30, "#B45309"], ["Fresh Lime Juice", 10, "#A3E635"]], "Vanilla-oak bourbon warmed by sharp ginger beer and fresh lime."],
+        ["New Era Drinks", "Irish Mule", "Dublin / NYC (2000s)", "~13% ABV", "Irish Whiskey", "copper_mug", "cubed", "built", "Lime Wedge", "bright-citrus", [["Spicy Ginger Beer", 62, "#FDE68A"], ["Irish Whiskey", 28, "#D97706"], ["Fresh Lime Juice", 10, "#A3E635"]], "Smooth triple-distilled Irish whiskey refreshed with ginger and lime."],
+        ["New Era Drinks", "Mezcal Mule", "Oaxaca / NYC (2012)", "~13% ABV", "Mezcal Espadín", "copper_mug", "cubed", "built", "Lime Wheel & Chili Salt", "bright-citrus", [["Spicy Ginger Beer", 60, "#FDE68A"], ["Mezcal Espadín", 30, "#E2E8F0"], ["Fresh Lime Juice", 10, "#A3E635"]], "Campfire agave smoke cuts cleanly through sweet-spicy ginger beer."],
+        ["New Era Drinks", "Dark Rum Mojito", "Havana / London (2000s)", "~14% ABV", "Aged Dark Rum", "collins", "crushed", "built", "Mint Bouquet & Lime", "spirit-dark", [["Aged Dark Rum", 36, "#92400E"], ["Club Soda", 32, "#E0F2FE"], ["Fresh Lime & Demerara Syrup", 26, "#A3E635"], ["Pressed Spearmint", 6, "#16A34A"]], "Rich molasses-aged rum brings caramelized depth to the classic Cuban Mojito."],
+        ["New Era Drinks", "Blackberry Mojito", "Miami / London (2005)", "~13% ABV", "White Cuban Rum", "collins", "crushed", "built", "Fresh Blackberries & Mint", "spirit-dark", [["White Cuban Rum", 34, "#F8FAFC"], ["Club Soda", 32, "#E0F2FE"], ["Muddled Blackberries & Lime", 28, "#581C87"], ["Pressed Mint Leaves", 6, "#16A34A"]], "Juicy crushed blackberries stain this minty rum highball deep violet."],
+        ["New Era Drinks", "Passion Fruit Mojito", "San Juan / Miami (2008)", "~13% ABV", "White Rum", "collins", "crushed", "built", "Passion Fruit Seeds & Mint", "bright-citrus", [["White Rum", 34, "#F8FAFC"], ["Club Soda", 30, "#E0F2FE"], ["Passion Fruit Purée & Lime", 30, "#F59E0B"], ["Pressed Mint Leaves", 6, "#16A34A"]], "Tart tropical maracuyá passion fruit energizes garden mint and cane rum."],
+        ["New Era Drinks", "Coconut Mojito", "Caribbean (2005)", "~13% ABV", "White & Coconut Rums", "collins", "crushed", "built", "Toasted Coconut & Mint", "bright-citrus", [["White & Coconut Rums", 36, "#F8FAFC"], ["Club Soda", 28, "#E0F2FE"], ["Cream of Coconut & Lime", 30, "#FFFBEB"], ["Pressed Mint", 6, "#16A34A"]], "Creamy island coconut meets crisp lime and crushed spearmint."],
+        ["New Era Drinks", "Strawberry Daiquiri", "Havana / Miami (1950s)", "~18% ABV", "White Cuban Rum", "coupe", "none", "shaken", "Fresh Strawberry", "bright-citrus", [["White Cuban Rum", 46, "#F8FAFC"], ["Fresh Strawberry Purée", 28, "#F43F5E"], ["Fresh Lime & Simple Syrup", 26, "#A3E635"]], "Sun-ripened red strawberries shaken sharp with fresh key lime and white rum."],
+        ["New Era Drinks", "Banana Daiquiri", "Havana / Caribbean (1950s)", "~18% ABV", "Aged Gold Rum", "coupe", "none", "shaken", "Banana Coin & Nutmeg", "bright-citrus", [["Aged Gold Rum", 46, "#FDE68A"], ["Ripe Banana & Crème de Banane", 30, "#FACC15"], ["Fresh Lime & Demerara", 24, "#A3E635"]], "Velvety ripe banana balanced by tart lime juice and aged cane spirit."],
+        ["New Era Drinks", "Mango Margarita", "Mexico / California (1990s)", "~19% ABV", "Blanco Tequila", "rocks", "cubed", "shaken", "Tajín Chili-Salt Rim", "bright-citrus", [["Blanco Tequila", 46, "#F1F5F9"], ["Alphonso Mango Purée", 28, "#F59E0B"], ["Fresh Lime & Cointreau", 26, "#A3E635"]], "Lush golden mango nectar framed by tangy Tajín chili-lime salt."],
+        ["New Era Drinks", "Cadillac Margarita", "Texas / California (1980s)", "~24% ABV", "Añejo Tequila & Grand Marnier", "margarita", "cubed", "layered", "Salt Rim & Lime Wheel", "bright-citrus", [["Añejo Tequila", 48, "#D97706"], ["Fresh Lime Juice", 24, "#A3E635"], ["Agave / Triple Sec", 16, "#FED7AA"], ["Grand Marnier Cognac Float", 12, "#EA580C"]], "Top-shelf oak-aged tequila crowned with an aromatic Cognac-orange float."],
+        ["New Era Drinks", "Mezcal Margarita", "Oaxaca, Mexico (2010s)", "~22% ABV", "Mezcal Espadín", "rocks", "cubed", "shaken", "Sal de Gusano Rim", "bright-citrus", [["Mezcal Espadín", 50, "#E2E8F0"], ["Fresh Lime Juice", 25, "#A3E635"], ["Cointreau & Agave Nectar", 25, "#FED7AA"]], "Roasted piña agave smoke transforms the classic lime-and-orange daisy."],
+        ["New Era Drinks", "Blood Orange Margarita", "Sicily / Texas (2010s)", "~21% ABV", "Reposado Tequila", "rocks", "cubed", "shaken", "Blood Orange Wheel & Salt", "spirit-dark", [["Reposado Tequila", 46, "#FDE68A"], ["Fresh Blood Orange Juice", 28, "#DC2626"], ["Fresh Lime & Cointreau", 26, "#A3E635"]], "Ruby-crimson winter blood orange juice brings berry-citrus complexity to tequila."],
+        ["New Era Drinks", "Hibiscus Margarita", "Mexico City (2014)", "~20% ABV", "Blanco Tequila", "rocks", "cubed", "shaken", "Hibiscus Salt Rim", "spirit-dark", [["Blanco Tequila", 46, "#F1F5F9"], ["Jamaica Hibiscus Reduction", 26, "#9F1239"], ["Fresh Lime & Cointreau", 28, "#A3E635"]], "Deep magenta hibiscus flower cordial paired with bright lime and blue agave."],
+        ["New Era Drinks", "Pineapple Jalapeño Margarita", "Tulum, Mexico (2015)", "~20% ABV", "Blanco Tequila", "rocks", "cubed", "shaken", "Tajín Rim & Jalapeño", "bright-citrus", [["Blanco Tequila", 46, "#F1F5F9"], ["Fresh Pineapple Juice", 26, "#FACC15"], ["Fresh Lime & Jalapeño Agave", 28, "#16A34A"]], "Sweet roasted pineapple meets lively green chili heat."],
+        ["New Era Drinks", "Espresso Old Fashioned", "Melbourne / NYC (2016)", "~30% ABV", "Bourbon & Cold Brew", "rocks", "big_rock", "stirred", "Expressed Orange Peel", "spirit-dark", [["Kentucky Bourbon", 72, "#B45309"], ["Concentrated Espresso Liqueur", 20, "#1C1917"], ["Demerara & Chocolate Bitters", 8, "#451A03"]], "Dark roasted Arabica coffee deepens caramel bourbon and aromatic bitters."],
+        ["New Era Drinks", "Maple Old Fashioned", "Vermont / Montreal (2010s)", "~32% ABV", "Bourbon or Rye Whiskey", "rocks", "big_rock", "stirred", "Orange Twist & Cinnamon", "spirit-dark", [["Bourbon / Rye Whiskey", 84, "#B45309"], ["Dark Grade-A Maple Syrup", 13, "#78350F"], ["Angostura & Black Walnut Bitters", 3, "#451A03"]], "Woodsy dark maple syrup and black walnut bitters complement spicy oak."],
+        ["New Era Drinks", "Smoked Mezcal Negroni", "Oaxaca / London (2016)", "~24% ABV", "Mezcal & Campari", "rocks", "big_rock", "stirred", "Charred Orange Peel", "spirit-dark", [["Artisanal Mezcal", 34, "#E2E8F0"], ["Campari", 33, "#DC2626"], ["Carpano Antica Vermouth", 32, "#7F1D1D"], ["Charred Orange Oil", 1, "#F97316"]], "Double-smoky agave aperitivo finished with charred citrus oil."],
+        ["New Era Drinks", "Aperol Negroni", "Venice / NYC (2014)", "~21% ABV", "London Dry Gin & Aperol", "rocks", "big_rock", "stirred", "Orange Twist", "bright-citrus", [["London Dry Gin", 34, "#E2E8F0"], ["Aperol", 33, "#F97316"], ["Sweet Red Vermouth", 33, "#7F1D1D"]], "A lighter, brighter sunset-orange Negroni swapping Campari for Aperol."],
+        ["New Era Drinks", "Cynar Negroni", "Milan / NYC (2012)", "~22% ABV", "London Dry Gin & Cynar", "rocks", "big_rock", "stirred", "Grapefruit Twist", "spirit-dark", [["London Dry Gin", 34, "#E2E8F0"], ["Cynar Artichoke Amaro", 33, "#3E1F0D"], ["Sweet Red Vermouth", 33, "#7F1D1D"]], "Earthy caramel artichoke liqueur takes the place of Campari."],
+        ["New Era Drinks", "Contessa", "New York (2010s)", "~24% ABV", "London Dry Gin & Aperol", "rocks", "big_rock", "stirred", "Grapefruit Twist", "bright-citrus", [["London Dry Gin", 34, "#E2E8F0"], ["Aperol", 33, "#F97316"], ["Dry French Vermouth", 33, "#FEF9C3"]], "Crisp, dry cousin of the Negroni uniting Aperol and dry vermouth."],
+        ["New Era Drinks", "Eeyore's Requiem", "Toby Maloney, Chicago (2009)", "~23% ABV", "Campari & Cynar", "coupe", "none", "stirred", "Expressed Orange Peel", "spirit-dark", [["Campari", 36, "#DC2626"], ["London Dry Gin", 24, "#E2E8F0"], ["Blanc Vermouth & Cynar", 30, "#3E1F0D"], ["Fernet-Branca & Orange Oil", 10, "#1C1917"]], "Violet Hour's famously brooding, multi-amaro bittersweet symphony."],
+        ["New Era Drinks", "Final Ward", "Phil Ward, NYC (2007)", "~25% ABV", "Straight Rye Whiskey", "coupe", "none", "shaken", "Brandied Cherry", "bright-citrus", [["Straight Rye Whiskey", 25, "#C2410C"], ["Green Chartreuse", 25, "#84CC16"], ["Maraschino Liqueur", 25, "#F1F5F9"], ["Fresh Lemon Juice", 25, "#FDE047"]], "Pegu Club equal-parts riff on The Last Word swapping gin/lime for rye/lemon."],
+        ["New Era Drinks", "Ultima Palabra", "Mexico City / NYC (2009)", "~24% ABV", "Mezcal Espadín", "coupe", "none", "shaken", "Pineapple Wedge", "bright-citrus", [["Mezcal Espadín", 25, "#E2E8F0"], ["Green Chartreuse", 25, "#84CC16"], ["Maraschino Liqueur", 25, "#F1F5F9"], ["Fresh Lime Juice", 25, "#A3E635"]], "Smoky mezcal anchors the classic equal-parts Last Word template."],
+        ["New Era Drinks", "Pete's Word", "Los Angeles (2010)", "~25% ABV", "Peated Islay Single Malt", "coupe", "none", "shaken", "Brandied Cherry", "bright-citrus", [["Peated Islay Scotch Whisky", 25, "#D97706"], ["Green Chartreuse", 25, "#84CC16"], ["Maraschino Liqueur", 25, "#F1F5F9"], ["Fresh Lime Juice", 25, "#A3E635"]], "Maritime peat smoke meets alpine Green Chartreuse and tart key lime."],
+        ["New Era Drinks", "Wordsmith", "New York (2011)", "~25% ABV", "Smith & Cross Jamaican Rum", "coupe", "none", "shaken", "Lime Wheel", "bright-citrus", [["Overproof Jamaican Rum", 25, "#B45309"], ["Green Chartreuse", 25, "#84CC16"], ["Maraschino Liqueur", 25, "#F1F5F9"], ["Fresh Lime Juice", 25, "#A3E635"]], "High-ester Jamaican pot-still rum transforms the classic Prohibition equal-parts sour."],
+        ["New Era Drinks", "Champagne Piña Colada", "London / NYC (2015)", "~15% ABV", "Aged Rum & Brut Champagne", "flute", "none", "shaken", "Pineapple Frond", "bright-citrus", [["Dry Brut Champagne", 42, "#FEF9C3"], ["Aged White Rum", 26, "#F8FAFC"], ["Pineapple & Coconut Water", 32, "#FACC15"]], "Effervescent, crystal-light tropical sparkler."],
+
+        // Tiki & Tropical +6 to reach 46
+        ["Tiki & Tropical", "Rum Barrel", "Don the Beachcomber (1937)", "~23% ABV", "Three Caribbean Rums", "tiki", "crushed", "shaken", "Pineapple & Mint Bouquet", "spirit-dark", [["Jamaican, Demerara & Light Rums", 48, "#92400E"], ["Pineapple, Orange & Lime Juices", 34, "#FB923C"], ["Honey, Falernum & Allspice", 18, "#78350F"]], "Secret-formula Tiki classic bursting with tropical citrus, honey, and island spices."],
+        ["Tiki & Tropical", "Puka Punch", "Tiki-Ti, Los Angeles (1960s)", "~22% ABV", "Four-Rum Blend", "tiki", "crushed", "shaken", "Pineapple, Orange & Cherry", "bright-citrus", [["Light, Gold, Dark & 151 Rums", 46, "#B45309"], ["Pineapple, Orange & Lime Juices", 34, "#FACC15"], ["Passion Fruit, Honey & Falernum", 20, "#F59E0B"]], "Lush four-rum tropical punch layered with passion fruit and wildflower honey."],
+        ["Tiki & Tropical", "shrunken Skull", "Mai-Kai, Fort Lauderdale (1956)", "~21% ABV", "Gold Puerto Rican & Demerara Rums", "tiki", "crushed", "shaken", "Mint & Cherry", "spirit-dark", [["Gold & Demerara Rums", 50, "#92400E"], ["Fresh Lime Juice", 24, "#A3E635"], ["Real Pomegranate Grenadine", 26, "#E11D48"]], "Ruby-crimson Mai-Kai classic pairing aged Demerara rum with tart pomegranate."],
+        ["Tiki & Tropical", "Port Light", "Kahiki, Columbus, Ohio (1961)", "~20% ABV", "Kentucky Bourbon & Passion Fruit", "tiki", "crushed", "shaken", "Edible Orchid", "bright-citrus", [["Kentucky Bourbon", 48, "#B45309"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Passion Fruit & Honey Syrups", 20, "#F59E0B"], ["Egg White Foam", 10, "#FFFFFF"]], "Mid-century Polynesian palace icon uniting bourbon, passion fruit, and frothy foam."],
+        ["Tiki & Tropical", "Starboard Light", "Kahiki, Columbus, Ohio (1961)", "~20% ABV", "London Dry Gin & Crème de Menthe", "tiki", "crushed", "shaken", "Mint Bouquet", "bright-citrus", [["London Dry Gin", 46, "#F1F5F9"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Passion Fruit & Honey", 22, "#F59E0B"], ["Green Crème de Menthe", 10, "#10B981"]], "Emerald-green sister drink to the Port Light cooled with peppermint liqueur."],
+        ["Tiki & Tropical", "Chief Lapu Lapu", "Kon-Tiki, Montreal (1960s)", "~20% ABV", "Dark Jamaican & Light Rums", "tiki", "crushed", "shaken", "Pineapple Spear & Orchid", "bright-citrus", [["Dark & Light Rums", 44, "#92400E"], ["Fresh Orange & Lemon Juices", 36, "#FB923C"], ["Passion Fruit & Simple Syrups", 20, "#F59E0B"]], "Rich island citrus and passion fruit anchored by funky Jamaican rum."],
+
+        // Classics & Sours +6 to reach 46
+        ["Classics & Sours", "Tequila Sour", "Mexico / USA (1970s)", "~19% ABV", "Reposado Tequila", "rocks", "cubed", "shaken", "Lime Wheel & Angostura Drops", "bright-citrus", [["Reposado Tequila", 50, "#FDE68A"], ["Fresh Lemon & Lime Juices", 24, "#FDE047"], ["Agave Syrup", 14, "#D97706"], ["Egg White Foam & Bitters", 12, "#FFFFFF"]], "Silky agave sour crowned with velvety foam and aromatic bitters."],
+        ["Classics & Sours", "Rum Sour", "Caribbean / USA (1870s)", "~20% ABV", "Aged Gold Rum", "rocks", "cubed", "shaken", "Orange Slice & Cherry", "bright-citrus", [["Aged Caribbean Rum", 52, "#D97706"], ["Fresh Lemon & Lime Juices", 24, "#FDE047"], ["Demerara Syrup", 14, "#92400E"], ["Egg White Foam", 10, "#FFFFFF"]], "Rich oak-aged rum softened by citrus acidity and frothy meringue."],
+        ["Classics & Sours", "Brandy Sour", "Cyprus / London (1920s)", "~20% ABV", "VSOP Cognac / Brandy", "rocks", "cubed", "shaken", "Lemon Slice & Cherry", "bright-citrus", [["VSOP Brandy", 52, "#B45309"], ["Fresh Lemon Juice", 24, "#FDE047"], ["Simple Syrup & Angostura", 24, "#FEF9C3"]], "Crisp grape brandy and bright lemon spiced with Angostura bitters."],
+        ["Classics & Sours", "Midori Illusion", "Melbourne / Tokyo (1980s)", "~18% ABV", "Midori, Vodka & Cointreau", "coupe", "none", "shaken", "Pineapple Wedge", "bright-citrus", [["Midori Melon Liqueur", 34, "#22C55E"], ["Vodka & Cointreau", 34, "#F8FAFC"], ["Pineapple & Lemon Juices", 32, "#FACC15"]], "Vibrant emerald-gold tropical melon sour shaken ice-cold."],
+        ["Classics & Sours", "Boston Sour", "Boston, Massachusetts (1880s)", "~19% ABV", "Rye or Bourbon Whiskey", "coupe", "none", "shaken", "Lemon Twist & Cherry", "bright-citrus", [["Bourbon / Rye Whiskey", 50, "#B45309"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Simple Syrup", 16, "#FEF9C3"], ["Egg White Foam", 12, "#FFFFFF"]], "The classic frothy egg-white Whiskey Sour served straight up in a chilled coupe."],
+        ["Classics & Sours", "Ward Eight Rye", "Boston, Massachusetts (1898)", "~20% ABV", "Straight Rye Whiskey", "coupe", "none", "shaken", "Orange Slice & Cherry", "bright-citrus", [["Straight Rye Whiskey", 56, "#C2410C"], ["Fresh Orange & Lemon Juices", 34, "#FB923C"], ["Real Grenadine", 10, "#E11D48"]], "Historic Boston political victory sour bursting with citrus and pomegranate."],
+
+        // Modern & Craft +15 to reach 46
+        ["Modern & Craft", "Golden Milk Turmeric Martini", "Los Angeles / London (2019)", "~17% ABV", "Vodka & Spiced Turmeric", "coupe", "none", "shaken", "Black Pepper & Cinnamon", "bright-citrus", [["Vodka", 44, "#F8FAFC"], ["Turmeric-Ginger Coconut Milk", 42, "#F59E0B"], ["Wildflower Honey & Lemon", 14, "#FDE047"]], "Warming golden turmeric, ginger, and coconut cream shaken silky."],
+        ["Modern & Craft", "Black Sesame Espresso Martini", "Tokyo / NYC (2020)", "~19% ABV", "Vodka & Roasted Black Sesame", "martini", "none", "shaken", "Toasted Sesame Seeds", "spirit-dark", [["Vodka", 42, "#F8FAFC"], ["Fresh Espresso", 26, "#1C1917"], ["Black Sesame Orgeat & Coffee Liqueur", 32, "#29150C"]], "Nutty roasted Japanese kuro-goma sesame deepens rich espresso crema."],
+        ["Modern & Craft", "Pandan Daiquiri", "Singapore / London (2018)", "~21% ABV", "White Rum & Pandan", "coupe", "none", "shaken", "Pandan Leaf Ribbon", "bright-citrus", [["Aged White Rum", 54, "#F8FAFC"], ["Fresh Lime Juice", 24, "#A3E635"], ["Emerald Pandan Cane Syrup", 22, "#16A34A"]], "Vivid green Southeast Asian pandan leaf brings toasted vanilla-coconut aroma to a classic Daiquiri."],
+        ["Modern & Craft", "Clarified New York Sour", "New York / London (2019)", "~19% ABV", "Bourbon & Clarified Red Wine", "rocks", "big_rock", "stirred", "Dehydrated Lemon Wheel", "spirit-dark", [["Milk-Clarified Bourbon Sour", 82, "#FDE68A"], ["Dry Malbec Red Wine Float", 18, "#7F1D1D"]], "Crystal-clear amber bourbon sour topped with a jewel-like ruby Malbec layer."],
+        ["Modern & Craft", "Ume Plum Negroni", "Kyoto / Tokyo (2018)", "~23% ABV", "Japanese Gin & Umeshu", "rocks", "big_rock", "stirred", "Yuzu Twist", "spirit-dark", [["Japanese Botanical Gin", 34, "#E2E8F0"], ["Campari", 33, "#DC2626"], ["Aged Umeshu Plum Liqueur", 33, "#92400E"]], "Tart-sweet Japanese green ume plum liqueur stands in for sweet Italian vermouth."],
+        ["Modern & Craft", "Chamomile Honey Gold Rush", "Brooklyn, NYC (2015)", "~21% ABV", "Kentucky Bourbon", "rocks", "big_rock", "shaken", "Dried Chamomile Blossoms", "bright-citrus", [["Kentucky Bourbon", 56, "#B45309"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Chamomile-Infused Honey Syrup", 22, "#F59E0B"]], "Soothing floral chamomile blossoms steeped into warm wildflower honey."],
+        ["Modern & Craft", "Smoked Maple Bourbon Sour", "Montreal / Portland (2016)", "~20% ABV", "Kentucky Bourbon", "rocks", "cubed", "shaken", "Charred Cinnamon & Cherry", "bright-citrus", [["Kentucky Bourbon", 50, "#B45309"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Smoked Maple Syrup", 16, "#78350F"], ["Egg White Foam", 12, "#FFFFFF"]], "Hickory-smoked maple syrup elevates the classic Boston Sour."],
+        ["Modern & Craft", "Blood Orange Campari Margarita", "Milan / Los Angeles (2017)", "~21% ABV", "Blanco Tequila & Campari", "rocks", "cubed", "shaken", "Blood Orange Slice", "spirit-dark", [["Blanco Tequila", 46, "#F1F5F9"], ["Fresh Blood Orange Juice", 26, "#DC2626"], ["Fresh Lime Juice", 16, "#A3E635"], ["Campari & Agave", 12, "#B91C1C"]], "Bittersweet Italian Campari and Sicilian blood orange sharpen blue agave."],
+        ["Modern & Craft", "Cucumber Jalapeño Margarita", "Austin, Texas (2014)", "~20% ABV", "Blanco Tequila", "rocks", "cubed", "shaken", "Chili-Salt Rim & Cucumber", "bright-citrus", [["Blanco Tequila", 48, "#F1F5F9"], ["Fresh Lime Juice", 22, "#A3E635"], ["Pressed Cucumber & Jalapeño", 20, "#22C55E"], ["Agave Nectar", 10, "#FEF9C3"]], "Cooling garden cucumber balances lively green jalapeño heat."],
+        ["Modern & Craft", "Pistachio Orgeat Mai Tai", "San Francisco (2018)", "~23% ABV", "Aged Jamaican Rum", "tiki", "crushed", "shaken", "Crushed Pistachios & Mint", "bright-citrus", [["Aged Jamaican & Agricole Rums", 54, "#B45309"], ["Fresh Lime Juice", 22, "#A3E635"], ["Dry Curaçao", 12, "#EA580C"], ["Roasted Sicilian Pistachio Orgeat", 12, "#84CC16"]], "Emerald-tinted roasted pistachio syrup brings rich nuttiness to Trader Vic's classic."],
+        ["Modern & Craft", "Passion Fruit Mezcalita", "Oaxaca / Tulum (2017)", "~20% ABV", "Mezcal Espadín", "rocks", "cubed", "shaken", "Tajín Rim & Passion Fruit", "bright-citrus", [["Mezcal Espadín", 48, "#E2E8F0"], ["Fresh Passion Fruit Purée", 24, "#F59E0B"], ["Fresh Lime & Agave Nectar", 28, "#A3E635"]], "Tropical maracuyá tang meets smoky artisanal mezcal."],
+        ["Modern & Craft", "Toasted Coconut Espresso Martini", "Sydney / London (2018)", "~19% ABV", "Coconut-Washed Vodka", "martini", "none", "shaken", "Toasted Coconut Shavings", "spirit-dark", [["Toasted-Coconut Vodka", 44, "#F8FAFC"], ["Fresh Espresso", 26, "#1C1917"], ["Coffee Liqueur & Coconut Syrup", 30, "#3E1F0D"]], "Aromatic toasted coconut rounds out dark roasted espresso."],
+        ["Modern & Craft", "Rosemary Grapefruit Gimlet", "London / Seattle (2015)", "~21% ABV", "London Dry Gin", "coupe", "none", "shaken", "Fresh Rosemary Sprig", "bright-citrus", [["London Dry Gin", 52, "#F1F5F9"], ["Fresh Pink Grapefruit & Lime", 30, "#FDA4AF"], ["Rosemary-Infused Simple Syrup", 18, "#16A34A"]], "Piney garden rosemary and ruby grapefruit revitalize the classic gimlet."],
+        ["Modern & Craft", "Saffron Gin Sour", "Mumbai / London (2017)", "~20% ABV", "Botanical Gin & Kashmiri Saffron", "coupe", "none", "shaken", "Saffron Threads", "bright-citrus", [["Botanical Gin", 52, "#F1F5F9"], ["Fresh Lemon Juice", 22, "#FDE047"], ["Saffron-Cardamom Honey Syrup", 16, "#F59E0B"], ["Egg White Foam", 10, "#FFFFFF"]], "Golden-amber Kashmiri saffron and green cardamom perfume a silky sour."],
+        ["Modern & Craft", "Guava Rose Paloma", "Mexico City / Miami (2019)", "~12% ABV", "Blanco Tequila", "highball", "cubed", "built", "Salt Rim & Guava Slice", "bright-citrus", [["Pink Guava & Grapefruit Soda", 58, "#FB7185"], ["Blanco Tequila", 30, "#F1F5F9"], ["Fresh Lime & Rosewater", 12, "#A3E635"]], "Lush tropical pink guava and a whisper of rosewater brighten crisp tequila."]
+      ];
+
+      REGIONAL_CRAFT_EXPANSIONS.forEach(item => {
+        const [cat, name, origin, abv, spirit, glass, ice, method, garnish, profile, rawSlices, notes] = item;
+        const baseId = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+        let id = baseId;
+        let suffix = 2;
+        while (seenIds.has(id)) {
+          id = `${baseId}-${suffix++}`;
+        }
+        seenIds.add(id);
+        COCKTAILS.push({
+          id,
+          name,
+          aliases: [],
+          category: cat,
+          origin,
+          abv,
+          spirit,
+          glass,
+          ice,
+          method,
+          garnish,
+          profile,
+          slices: rawSlices.map(([sName, pct, hex]) => ({
+            name: String(sName),
+            pct: Number(pct) || 0,
+            hex: String(hex)
+          })),
+          notes
         });
       });
     })();
@@ -3447,18 +3478,35 @@
     // =========================================================================
     // 5. SLICE NORMALIZATION & INTERACTIVE SVG PIE ENGINE
     // =========================================================================
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    function normalizeHexColor(hex) {
+      if (typeof hex !== "string") return "#94a3b8";
+      const clean = hex.trim();
+      return /^#[0-9A-Fa-f]{6}$/.test(clean) ? clean : "#94a3b8";
+    }
+
     function getEffectiveSlices(drink) {
-      if (settings.microSlices) return drink.slices;
+      if (!drink || !Array.isArray(drink.slices) || drink.slices.length === 0) {
+        return [{ name: "Signature Mix", pct: 100, hex: "#f59e0b" }];
+      }
+      const sanitized = drink.slices.map(s => ({
+        name: String(s.name || "Ingredient"),
+        pct: Math.max(0, Number(s.pct) || 0),
+        hex: normalizeHexColor(s.hex)
+      }));
+
+      if (settings.microSlices) return sanitized;
       const major = [];
       let microPct = 0;
-      drink.slices.forEach(s => {
-        if (s.pct <= 3 && drink.slices.length > 2) {
+      sanitized.forEach(s => {
+        if (s.pct <= 3 && sanitized.length > 2) {
           microPct += s.pct;
         } else {
           major.push({ ...s });
         }
       });
-      if (major.length === 0) return drink.slices;
+      if (major.length === 0) return sanitized;
       if (microPct > 0) {
         major[0].pct += microPct;
       }
@@ -3490,6 +3538,7 @@
     }
 
     function renderPieSVG(svgEl, drink, options = {}) {
+      if (!svgEl || !drink) return;
       const {
         radius = 104,
         exploded = false,
@@ -3500,10 +3549,12 @@
 
       svgEl.innerHTML = "";
       const slices = getEffectiveSlices(drink);
+      const totalPct = slices.reduce((acc, s) => acc + s.pct, 0) || 100;
       let currentAngle = 0;
 
       slices.forEach((slice, idx) => {
-        const sliceAngle = (slice.pct / 100) * 360;
+        const normalizedPct = (slice.pct / totalPct) * 100;
+        const sliceAngle = (normalizedPct / 100) * 360;
         const midAngle = currentAngle + sliceAngle / 2;
         const isSelected = selectedIdx === idx;
         const explodeDist = isSelected ? 15 : exploded ? (slice.pct <= 4 ? 13 : 7) : 0;
@@ -3511,21 +3562,21 @@
         const dx = Math.cos(rad) * explodeDist;
         const dy = Math.sin(rad) * explodeDist;
 
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const g = document.createElementNS(SVG_NS, "g");
         g.setAttribute("class", "pie-slice-group");
         g.setAttribute("transform", `translate(${dx.toFixed(2)}, ${dy.toFixed(2)})`);
 
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const path = document.createElementNS(SVG_NS, "path");
         path.setAttribute("d", describePieWedge(0, 0, radius, currentAngle, currentAngle + sliceAngle));
         path.setAttribute("fill", slice.hex);
         path.setAttribute("stroke", "rgba(9, 11, 16, 0.72)");
         path.setAttribute("stroke-width", slice.pct <= 3 ? "1.2" : "1.8");
         g.appendChild(path);
 
-        // Optional percentage or colorblind HEX label
+        // Optional percentage (hidden until solved/hinted) or colorblind HEX tag
         if ((revealLabels || settings.colorblind) && slice.pct >= 7) {
           const labelPos = polarToCartesian(0, 0, radius * 0.64, midAngle);
-          const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          const text = document.createElementNS(SVG_NS, "text");
           text.setAttribute("x", labelPos.x.toFixed(1));
           text.setAttribute("y", labelPos.y.toFixed(1));
           text.setAttribute("text-anchor", "middle");
@@ -3551,7 +3602,7 @@
       });
 
       // Subtle center medallion
-      const hub = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      const hub = document.createElementNS(SVG_NS, "circle");
       hub.setAttribute("cx", "0");
       hub.setAttribute("cy", "0");
       hub.setAttribute("r", "12");
@@ -3875,6 +3926,17 @@
       submitTypedGuess();
     }
 
+    function revealFirstLetterHint() {
+      if (state.roundAnswered || !state.currentDrink) return;
+      const input = document.getElementById("typing-input");
+      const firstChar = state.currentDrink.name.charAt(0);
+      if (!input.value.trim()) {
+        input.value = firstChar;
+      }
+      input.focus();
+      showToast(`Starts with "${firstChar.toUpperCase()}" (${state.currentDrink.name.length} letters)`, "💡");
+    }
+
     function submitTypedGuess() {
       if (state.roundAnswered) return;
       const raw = document.getElementById("typing-input").value.trim().toLowerCase();
@@ -3987,6 +4049,10 @@
       document.getElementById("sc-solved").textContent = `${state.sessionSolved}/${state.sessionAttempts}`;
       const acc = Math.round((state.sessionSolved / Math.max(1, state.sessionAttempts)) * 100);
       document.getElementById("sc-accuracy").textContent = `${acc}%`;
+      document.getElementById("sc-tasting-note").textContent = drink.notes;
+
+      // Render miniature cocktail glass canvas in the solved scorecard
+      drawCocktailGlassCanvas(document.getElementById("quiz-solved-glass-canvas"), drink);
 
       // Swatch Bar & Ingredient List
       const bar = document.getElementById("sc-swatch-bar");
@@ -4208,178 +4274,193 @@
 
     // Offline HTML5 <canvas> Glassware, Liquid Layer, Ice & Garnish Renderer
     function drawCocktailGlassCanvas(canvas, drink) {
-      if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = 300;
-      const h = 250;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      const ctx = canvas.getContext("2d");
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, w, h);
+      if (!canvas || !drink) return;
+      try {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = 300;
+        const h = 250;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
 
-      // Subtle bar-back radial glow
-      const bgGrad = ctx.createRadialGradient(w / 2, h * 0.45, 12, w / 2, h * 0.5, 130);
-      bgGrad.addColorStop(0, "rgba(245, 158, 11, 0.14)");
-      bgGrad.addColorStop(1, "rgba(9, 11, 16, 0)");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Determine blended or layered liquid colors
-      const slices = drink.slices;
-      const isLayered = drink.method === "layered";
-
-      ctx.save();
-      // Define glass bowl clip path & outline
-      const g = drink.glass;
-      ctx.beginPath();
-      if (g === "martini") {
-        ctx.moveTo(85, 58);
-        ctx.lineTo(215, 58);
-        ctx.lineTo(150, 148);
-        ctx.closePath();
-      } else if (g === "coupe") {
-        ctx.moveTo(84, 72);
-        ctx.bezierCurveTo(84, 128, 216, 128, 216, 72);
-        ctx.closePath();
-      } else if (g === "flute") {
-        ctx.moveTo(124, 42);
-        ctx.lineTo(176, 42);
-        ctx.lineTo(168, 152);
-        ctx.quadraticCurveTo(150, 164, 132, 152);
-        ctx.closePath();
-      } else if (g === "wine" || g === "hurricane") {
-        ctx.moveTo(106, 52);
-        ctx.bezierCurveTo(88, 118, 108, 158, 150, 158);
-        ctx.bezierCurveTo(192, 158, 212, 118, 194, 52);
-        ctx.closePath();
-      } else if (g === "highball" || g === "collins") {
-        ctx.roundRect(114, 42, 72, 174, [4, 4, 12, 12]);
-      } else if (g === "copper_mug") {
-        ctx.roundRect(102, 68, 96, 140, [8, 8, 18, 18]);
-      } else if (g === "tiki") {
-        ctx.roundRect(108, 48, 84, 166, [12, 12, 16, 16]);
-      } else if (g === "irish_coffee") {
-        ctx.moveTo(112, 54);
-        ctx.lineTo(188, 54);
-        ctx.lineTo(178, 164);
-        ctx.lineTo(122, 164);
-        ctx.closePath();
-      } else {
-        // rocks / old fashioned
-        ctx.roundRect(98, 84, 104, 128, [6, 6, 16, 16]);
-      }
-
-      ctx.save();
-      ctx.clip();
-
-      // Fill liquid
-      if (isLayered) {
-        let curY = 220;
-        const topY = 56;
-        const span = curY - topY;
-        slices.forEach(s => {
-          const bandH = (s.pct / 100) * span;
-          ctx.fillStyle = s.hex;
-          ctx.fillRect(70, curY - bandH, 160, bandH + 1);
-          curY -= bandH;
-        });
-      } else {
-        const blended = blendDrinkColor(slices);
-        const liqGrad = ctx.createLinearGradient(0, 56, 0, 218);
-        liqGrad.addColorStop(0, lightenHex(blended, 18));
-        liqGrad.addColorStop(0.65, blended);
-        liqGrad.addColorStop(1, darkenHex(blended, 22));
-        ctx.fillStyle = liqGrad;
-        ctx.fillRect(70, 56, 160, 170);
-
-        // Foam cap if egg white or cream
-        if (slices.some(s => /foam|egg|cream|crema/i.test(s.name))) {
-          ctx.fillStyle = "rgba(255, 253, 245, 0.92)";
-          ctx.fillRect(70, 54, 160, 18);
+        // Polyfill roundRect if unavailable on older browsers
+        if (!ctx.roundRect) {
+          ctx.roundRect = function (x, y, rw, rh) {
+            this.rect(x, y, rw, rh);
+          };
         }
-      }
 
-      // Draw ice cubes / big rock / crushed ice
-      if (drink.ice === "big_rock") {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-        ctx.lineWidth = 1.2;
+        // Subtle bar-back radial glow
+        const bgGrad = ctx.createRadialGradient(w / 2, h * 0.45, 12, w / 2, h * 0.5, 130);
+        bgGrad.addColorStop(0, "rgba(245, 158, 11, 0.14)");
+        bgGrad.addColorStop(1, "rgba(9, 11, 16, 0)");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const slices = getEffectiveSlices(drink);
+        const isLayered = drink.method === "layered";
+
+        ctx.save();
+        // Define glass bowl clip path & outline
+        const g = drink.glass;
         ctx.beginPath();
-        ctx.roundRect(118, 114, 64, 64, 8);
-        ctx.fill();
-        ctx.stroke();
-      } else if (drink.ice === "cubed") {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
-        ctx.lineWidth = 1;
-        [[116, 96], [152, 108], [122, 142], [154, 154]].forEach(([ix, iy]) => {
+        if (g === "martini") {
+          ctx.moveTo(85, 58);
+          ctx.lineTo(215, 58);
+          ctx.lineTo(150, 148);
+          ctx.closePath();
+        } else if (g === "margarita") {
+          ctx.moveTo(78, 56);
+          ctx.lineTo(222, 56);
+          ctx.lineTo(192, 92);
+          ctx.quadraticCurveTo(150, 138, 108, 92);
+          ctx.closePath();
+        } else if (g === "coupe") {
+          ctx.moveTo(84, 72);
+          ctx.bezierCurveTo(84, 128, 216, 128, 216, 72);
+          ctx.closePath();
+        } else if (g === "flute") {
+          ctx.moveTo(124, 42);
+          ctx.lineTo(176, 42);
+          ctx.lineTo(168, 152);
+          ctx.quadraticCurveTo(150, 164, 132, 152);
+          ctx.closePath();
+        } else if (g === "wine" || g === "hurricane") {
+          ctx.moveTo(106, 52);
+          ctx.bezierCurveTo(88, 118, 108, 158, 150, 158);
+          ctx.bezierCurveTo(192, 158, 212, 118, 194, 52);
+          ctx.closePath();
+        } else if (g === "snifter") {
+          ctx.moveTo(118, 60);
+          ctx.bezierCurveTo(82, 108, 98, 158, 150, 158);
+          ctx.bezierCurveTo(202, 158, 218, 108, 182, 60);
+          ctx.closePath();
+        } else if (g === "highball" || g === "collins") {
+          ctx.roundRect(114, 42, 72, 174, [4, 4, 12, 12]);
+        } else if (g === "copper_mug") {
+          ctx.roundRect(102, 68, 96, 140, [8, 8, 18, 18]);
+        } else if (g === "tiki") {
+          ctx.roundRect(108, 48, 84, 166, [12, 12, 16, 16]);
+        } else if (g === "irish_coffee") {
+          ctx.moveTo(112, 54);
+          ctx.lineTo(188, 54);
+          ctx.lineTo(178, 164);
+          ctx.lineTo(122, 164);
+          ctx.closePath();
+        } else if (g === "shot") {
+          ctx.moveTo(122, 92);
+          ctx.lineTo(178, 92);
+          ctx.lineTo(170, 198);
+          ctx.lineTo(130, 198);
+          ctx.closePath();
+        } else {
+          // rocks / old fashioned
+          ctx.roundRect(98, 84, 104, 128, [6, 6, 16, 16]);
+        }
+
+        ctx.save();
+        ctx.clip();
+
+        // Fill liquid
+        if (isLayered) {
+          let curY = 220;
+          const topY = 56;
+          const span = curY - topY;
+          slices.forEach(s => {
+            const bandH = (s.pct / 100) * span;
+            ctx.fillStyle = s.hex;
+            ctx.fillRect(70, curY - bandH, 160, bandH + 1);
+            curY -= bandH;
+          });
+        } else {
+          const blended = blendDrinkColor(slices);
+          const liqGrad = ctx.createLinearGradient(0, 56, 0, 218);
+          liqGrad.addColorStop(0, lightenHex(blended, 18));
+          liqGrad.addColorStop(0.65, blended);
+          liqGrad.addColorStop(1, darkenHex(blended, 22));
+          ctx.fillStyle = liqGrad;
+          ctx.fillRect(70, 56, 160, 170);
+
+          // Foam cap if egg white or cream
+          if (slices.some(s => /foam|egg|cream|crema/i.test(s.name))) {
+            ctx.fillStyle = "rgba(255, 253, 245, 0.92)";
+            ctx.fillRect(70, 54, 160, 18);
+          }
+        }
+
+        // Meniscus highlight
+        ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
+        ctx.fillRect(75, 57, 150, 3);
+
+        // Draw ice cubes / big rock / sphere / crushed ice
+        if (drink.ice === "big_rock" || drink.ice === "sphere") {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+          ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.roundRect(ix, iy, 30, 30, 5);
+          if (drink.ice === "sphere") {
+            ctx.arc(150, 146, 32, 0, Math.PI * 2);
+          } else {
+            ctx.roundRect(118, 114, 64, 64, 8);
+          }
           ctx.fill();
           ctx.stroke();
-        });
-      } else if (drink.ice === "crushed") {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
-        for (let i = 0; i < 28; i++) {
-          const px = 104 + ((i * 29) % 86);
-          const py = 74 + ((i * 19) % 126);
-          ctx.fillRect(px, py, 9, 9);
+        } else if (drink.ice === "cubed") {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
+          ctx.lineWidth = 1;
+          [[116, 96], [152, 108], [122, 142], [154, 154]].forEach(([ix, iy]) => {
+            ctx.beginPath();
+            ctx.roundRect(ix, iy, 30, 30, 5);
+            ctx.fill();
+            ctx.stroke();
+          });
+        } else if (drink.ice === "crushed") {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+          for (let i = 0; i < 28; i++) {
+            const px = 104 + ((i * 29) % 86);
+            const py = 74 + ((i * 19) % 126);
+            ctx.fillRect(px, py, 9, 9);
+          }
         }
-      }
-      ctx.restore();
+        ctx.restore();
 
-      // Glass rim & wall stroke
-      ctx.strokeStyle = g === "copper_mug" ? "#d97706" : "rgba(248, 250, 252, 0.65)";
-      ctx.lineWidth = g === "copper_mug" ? 3 : 2;
-      ctx.stroke();
-
-      // Stem & foot for stemmed glasses
-      if (["martini", "coupe", "flute", "wine", "hurricane", "irish_coffee"].includes(g)) {
-        const stemTop = g === "coupe" ? 114 : g === "martini" ? 148 : 158;
-        ctx.beginPath();
-        ctx.moveTo(150, stemTop);
-        ctx.lineTo(150, 214);
-        ctx.moveTo(116, 214);
-        ctx.lineTo(184, 214);
-        ctx.strokeStyle = "rgba(248, 250, 252, 0.65)";
-        ctx.lineWidth = 2.5;
+        // Glass rim & wall stroke
+        ctx.strokeStyle = g === "copper_mug" ? "#d97706" : "rgba(248, 250, 252, 0.65)";
+        ctx.lineWidth = g === "copper_mug" ? 3 : 2;
         ctx.stroke();
-      }
 
-      // Garnish accent on rim
-      drawGarnishAccent(ctx, drink);
-      ctx.restore();
-    }
+        // Salt or sugar rim highlight
+        if (/salt rim|sugar rim|tajín/i.test(drink.garnish)) {
+          ctx.strokeStyle = /tajín/i.test(drink.garnish) ? "#dc2626" : "#ffffff";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(86, 58);
+          ctx.lineTo(214, 58);
+          ctx.stroke();
+        }
 
-    function drawGarnishAccent(ctx, drink) {
-      const gText = drink.garnish.toLowerCase();
-      if (gText.includes("lime") || gText.includes("mint") || gText.includes("basil") || gText.includes("cucumber")) {
-        ctx.fillStyle = "#22c55e";
-        ctx.beginPath();
-        ctx.arc(188, 62, 13, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "#ecfccb";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      } else if (gText.includes("orange") || gText.includes("grapefruit") || gText.includes("pineapple")) {
-        ctx.fillStyle = "#f97316";
-        ctx.beginPath();
-        ctx.arc(188, 62, 14, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "#fed7aa";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      } else if (gText.includes("lemon")) {
-        ctx.fillStyle = "#facc15";
-        ctx.beginPath();
-        ctx.arc(188, 62, 13, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (gText.includes("cherry") || gText.includes("strawberry") || gText.includes("raspberry")) {
-        ctx.fillStyle = "#e11d48";
-        ctx.beginPath();
-        ctx.arc(150, 68, 7, 0, Math.PI * 2);
-        ctx.fill();
+        // Stem & foot for stemmed glasses
+        if (["martini", "margarita", "coupe", "flute", "wine", "hurricane", "snifter", "irish_coffee"].includes(g)) {
+          const stemTop = g === "coupe" ? 114 : g === "margarita" ? 115 : g === "martini" ? 148 : 158;
+          ctx.beginPath();
+          ctx.moveTo(150, stemTop);
+          ctx.lineTo(150, 214);
+          ctx.moveTo(116, 214);
+          ctx.lineTo(184, 214);
+          ctx.strokeStyle = "rgba(248, 250, 252, 0.65)";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+        // Garnish accent on rim
+        drawGarnishAccent(ctx, drink);
+        ctx.restore();
+      } catch (err) {
+        console.warn("Canvas glass render fallback:", err);
       }
     }
 
@@ -4598,53 +4679,69 @@
     // =========================================================================
     // 9. KEYBOARD, SWIPE GESTURES & INITIALIZATION
     // =========================================================================
-    window.addEventListener("DOMContentLoaded", () => {
-      setTheme(settings.theme);
-      document.getElementById("toggle-alias").checked = settings.aliasAssist;
-      document.getElementById("toggle-sound").checked = settings.sound;
-      document.getElementById("toggle-penalty").checked = settings.penalty;
-      document.getElementById("toggle-colorblind").checked = settings.colorblind;
-      document.getElementById("toggle-micro").checked = settings.microSlices;
+    function bootstrapCocktailPie() {
+      try {
+        setTheme(settings.theme);
+        document.getElementById("toggle-alias").checked = settings.aliasAssist;
+        document.getElementById("toggle-sound").checked = settings.sound;
+        document.getElementById("toggle-penalty").checked = settings.penalty;
+        document.getElementById("toggle-colorblind").checked = settings.colorblind;
+        document.getElementById("toggle-micro").checked = settings.microSlices;
 
-      const typingInput = document.getElementById("typing-input");
-      typingInput.addEventListener("input", e => updateTypingSuggestions(e.target.value));
-      typingInput.addEventListener("keydown", e => {
-        if (e.key === "Enter") submitTypedGuess();
-      });
+        const typingInput = document.getElementById("typing-input");
+        typingInput.addEventListener("input", e => updateTypingSuggestions(e.target.value));
+        typingInput.addEventListener("keydown", e => {
+          if (e.key === "Enter") submitTypedGuess();
+        });
 
-      // Keyboard shortcuts
-      window.addEventListener("keydown", e => {
-        if (document.activeElement === typingInput || document.activeElement.id === "atlas-search-input") return;
-        if (state.view === "quiz") {
-          if (["1", "2", "3", "4"].includes(e.key) && !state.roundAnswered && state.inputMode === "choice") {
-            const choice = state.choices[Number(e.key) - 1];
-            if (choice && !state.eliminatedIds.has(choice.id)) submitChoice(choice.id);
-          } else if ((e.key === "Enter" || e.key === "ArrowRight") && state.roundAnswered) {
-            nextQuizDrink();
+        // Keyboard shortcuts
+        window.addEventListener("keydown", e => {
+          if (document.activeElement === typingInput || document.activeElement.id === "atlas-search-input") return;
+          if (state.view === "quiz") {
+            if (["1", "2", "3", "4"].includes(e.key) && !state.roundAnswered && state.inputMode === "choice") {
+              const choice = state.choices[Number(e.key) - 1];
+              if (choice && !state.eliminatedIds.has(choice.id)) submitChoice(choice.id);
+            } else if ((e.key === "Enter" || e.key === "ArrowRight") && state.roundAnswered) {
+              nextQuizDrink();
+            }
+          } else if (state.view === "atlas") {
+            if (e.key === "ArrowLeft") navigateAtlas(-1);
+            if (e.key === "ArrowRight") navigateAtlas(1);
           }
-        } else if (state.view === "atlas") {
-          if (e.key === "ArrowLeft") navigateAtlas(-1);
-          if (e.key === "ArrowRight") navigateAtlas(1);
-        }
-      });
+        });
 
-      // Touch swipe support on Atlas detail card
-      let touchStartX = 0;
-      const atlasCard = document.getElementById("atlas-detail-card");
-      atlasCard.addEventListener("touchstart", e => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-      atlasCard.addEventListener("touchend", e => {
-        const dx = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(dx) > 55) {
-          navigateAtlas(dx < 0 ? 1 : -1);
-        }
-      }, { passive: true });
+        // Touch swipe support on Atlas detail card
+        let touchStartX = 0;
+        const atlasCard = document.getElementById("atlas-detail-card");
+        atlasCard.addEventListener("touchstart", e => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        atlasCard.addEventListener("touchend", e => {
+          const dx = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(dx) > 55) {
+            navigateAtlas(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
 
-      renderQuickCategoryChips();
-      updateHUD();
-      startNewRound();
-    });
+        renderQuickCategoryChips();
+        updateHUD();
+        startNewRound();
+        renderAtlasView();
+      } catch (err) {
+        const errBanner = document.getElementById("runtime-error-banner");
+        if (errBanner) {
+          errBanner.textContent = `Initialization recovered from error: ${err.message}`;
+          errBanner.classList.remove("hidden");
+        }
+        console.error("CocktailPie bootstrap error:", err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", bootstrapCocktailPie);
+    } else {
+      bootstrapCocktailPie();
+    }
   </script>
 </body>
 </html>
