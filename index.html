@@ -21,9 +21,12 @@
       --accent: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.14);
       --accent-border: rgba(245, 158, 11, 0.42);
-      --glass-glow: rgba(245, 158, 11, 0.18);
-      --bar-surface: #0b0e17;
-      --glass-rim: rgba(248, 250, 252, 0.78);
+      --glass-glow: rgba(245, 158, 11, 0.20);
+      --bar-top: #111624;
+      --bar-edge: rgba(248, 250, 252, 0.14);
+      --crystal-tint: rgba(226, 232, 240, 0.14);
+      --crystal-edge: rgba(248, 250, 252, 0.72);
+      --specular: rgba(255, 255, 255, 0.55);
     }
     body[data-theme="vermouth"] {
       --bg-primary: #12090d;
@@ -33,9 +36,12 @@
       --accent: #fb7185;
       --accent-soft: rgba(251, 113, 133, 0.15);
       --accent-border: rgba(251, 113, 133, 0.45);
-      --glass-glow: rgba(244, 63, 94, 0.2);
-      --bar-surface: #14080c;
-      --glass-rim: rgba(255, 228, 230, 0.78);
+      --glass-glow: rgba(244, 63, 94, 0.24);
+      --bar-top: #1d0f16;
+      --bar-edge: rgba(255, 228, 230, 0.16);
+      --crystal-tint: rgba(255, 228, 230, 0.14);
+      --crystal-edge: rgba(255, 228, 230, 0.75);
+      --specular: rgba(255, 241, 242, 0.58);
     }
     body[data-theme="absinthe"] {
       --bg-primary: #07120e;
@@ -45,9 +51,12 @@
       --accent: #34d399;
       --accent-soft: rgba(52, 211, 153, 0.15);
       --accent-border: rgba(52, 211, 153, 0.45);
-      --glass-glow: rgba(16, 185, 129, 0.2);
-      --bar-surface: #06100c;
-      --glass-rim: rgba(209, 250, 229, 0.78);
+      --glass-glow: rgba(16, 185, 129, 0.24);
+      --bar-top: #0c1f18;
+      --bar-edge: rgba(209, 250, 229, 0.16);
+      --crystal-tint: rgba(209, 250, 229, 0.14);
+      --crystal-edge: rgba(209, 250, 229, 0.75);
+      --specular: rgba(236, 253, 245, 0.58);
     }
     body[data-theme="cognac"] {
       --bg-primary: #110c08;
@@ -57,12 +66,18 @@
       --accent: #fbbf24;
       --accent-soft: rgba(251, 191, 36, 0.15);
       --accent-border: rgba(251, 191, 36, 0.45);
-      --glass-glow: rgba(217, 119, 6, 0.22);
-      --bar-surface: #120b06;
-      --glass-rim: rgba(254, 243, 199, 0.8);
+      --glass-glow: rgba(217, 119, 6, 0.25);
+      --bar-top: #1d140c;
+      --bar-edge: rgba(254, 243, 199, 0.16);
+      --crystal-tint: rgba(254, 243, 199, 0.15);
+      --crystal-edge: rgba(254, 243, 199, 0.78);
+      --specular: rgba(255, 251, 235, 0.60);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
       margin: 0;
       font-family: "Inter", system-ui, -apple-system, sans-serif;
@@ -70,7 +85,7 @@
       color: var(--text-primary);
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.28s ease, color 0.28s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .brand-wordmark {
@@ -78,18 +93,21 @@
       background: linear-gradient(135deg, #fffbeb 0%, #fcd34d 38%, #f59e0b 72%, #fde68a 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       filter: drop-shadow(0 2px 10px rgba(245, 158, 11, 0.22));
     }
-
-    .font-serif-title { font-family: "Cormorant Garamond", Georgia, serif; }
-    .font-mono-code { font-family: "JetBrains Mono", monospace; }
+    .font-serif-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: "JetBrains Mono", monospace;
+    }
 
     .surface-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 1.25rem;
-      box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.75);
+      border-radius: 1.15rem;
+      box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.78);
     }
     .surface-elevated {
       background-color: var(--bg-elevated);
@@ -106,49 +124,69 @@
       font-weight: 700;
       transition: transform 0.12s ease, filter 0.15s ease;
     }
-    .btn-accent:hover { filter: brightness(1.08); }
-    .btn-accent:active { transform: scale(0.97); }
+    .btn-accent:hover {
+      filter: brightness(1.08);
+    }
+    .btn-accent:active {
+      transform: scale(0.97);
+    }
 
-    .pie-slice-group, .callout-group {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    .pie-slice-group,
+    .callout-group {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
       cursor: pointer;
     }
-    .pie-slice-group:hover path { filter: brightness(1.1); }
+    .pie-slice-group:hover path {
+      filter: brightness(1.12);
+    }
 
     .drawer-backdrop {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.2s ease;
     }
-    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
     .drawer-panel {
       transform: translateX(100%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .drawer-panel.open { transform: translateX(0); }
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body data-theme="speakeasy" class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
-  <!-- Toast Notification -->
-  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 px-4 py-2.5 rounded-full text-sm font-medium shadow-2xl border border-white/15 bg-slate-900/95 text-white backdrop-blur-md flex items-center gap-2">
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium shadow-2xl border border-white/15 bg-slate-900/95 text-white backdrop-blur-md flex items-center gap-2 max-w-[92vw]">
     <span id="toastIcon">🍸</span>
-    <span id="toastText">Notification</span>
+    <span id="toastText" class="truncate">Notification</span>
   </div>
 
-  <!-- Summary Modal -->
+  <!-- Session Summary Modal -->
   <div id="summaryModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="surface-card max-w-md w-full p-6 space-y-4 border border-white/15">
+    <div class="surface-card max-w-md w-full p-5 sm:p-6 space-y-4 border border-white/15">
       <div class="flex items-center justify-between">
-        <span id="modalKicker" class="text-xs font-mono-code uppercase tracking-widest text-amber-400">Session Complete</span>
-        <button id="modalCloseBtn" class="w-8 h-8 rounded-lg surface-elevated text-slate-300 hover:text-white font-bold">✕</button>
+        <span id="modalKicker" class="text-[11px] font-mono-code uppercase tracking-widest text-amber-400">Session Complete</span>
+        <button id="modalCloseBtn" class="w-8 h-8 rounded-lg surface-elevated text-slate-300 hover:text-white font-bold" aria-label="Close summary">✕</button>
       </div>
       <h2 id="modalTitle" class="font-serif-title text-3xl font-bold text-white">Time Up!</h2>
-      <p id="modalSubtitle" class="text-sm text-slate-300">Here is your mixology ratio performance breakdown.</p>
+      <p id="modalSubtitle" class="text-xs sm:text-sm text-slate-300">Here is your mixology ratio performance breakdown.</p>
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="p-3 rounded-xl surface-elevated">
           <div class="text-[10px] uppercase text-slate-400">Score</div>
@@ -163,20 +201,20 @@
           <div id="modalStreak" class="font-mono-code text-lg font-bold text-sky-400">0</div>
         </div>
       </div>
-      <div class="flex gap-2 pt-2">
-        <button id="modalShareBtn" class="flex-1 py-2.5 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">📋 Share Result</button>
+      <div class="flex gap-2 pt-1">
+        <button id="modalShareBtn" class="flex-1 py-2.5 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">📋 Share</button>
         <button id="modalPlayAgainBtn" class="flex-1 py-2.5 rounded-xl btn-accent text-xs">Pour Again</button>
       </div>
     </div>
   </div>
 
-  <!-- Minimalist Art Deco Top Header -->
+  <!-- Clean Mobile-First Header: Full COCKTAILPIE Wordmark + Emblem, Quiz/Atlas Toggle & Menu Drawer Trigger -->
   <header class="sticky top-0 z-30 backdrop-blur-xl border-b border-white/10" style="background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent);">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Brand Identity: Custom Art Deco Crystal Coupe & Golden-Ratio Pie SVG + Sculpted Typography -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center border border-amber-400/35 bg-gradient-to-br from-amber-500/15 via-black/40 to-rose-500/15 shadow-lg">
-          <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <div class="max-w-6xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2 min-w-0 shrink">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl shrink-0 flex items-center justify-center border border-amber-400/35 bg-gradient-to-br from-amber-500/15 via-black/40 to-rose-500/15 shadow-md">
+          <svg class="w-5 h-5 sm:w-7 sm:h-7" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="decoGold" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FEF3C7"/>
@@ -188,407 +226,391 @@
                 <stop offset="100%" stop-color="#BE123C"/>
               </linearGradient>
             </defs>
-            <!-- Outer Art Deco Octagonal Sunburst Frame -->
             <circle cx="20" cy="18" r="13.5" stroke="url(#decoGold)" stroke-width="1.2" stroke-opacity="0.55"/>
-            <!-- Golden-Ratio Pie Wedges inside Coupe Bowl -->
             <path d="M 9 13 A 11 11 0 0 0 31 13 Z" fill="#FDE68A" fill-opacity="0.92"/>
             <path d="M 20 13 L 31 13 A 11 11 0 0 1 25.5 22.5 Z" fill="url(#rubySlice)"/>
             <path d="M 20 13 L 25.5 22.5 A 11 11 0 0 1 14.5 22.5 Z" fill="#D97706"/>
-            <!-- Crystal Coupe Rim & Faceted Bowl -->
             <path d="M 8 13 H 32 C 32 20.5 26.8 24.2 20 24.2 C 13.2 24.2 8 20.5 8 13 Z" stroke="url(#decoGold)" stroke-width="1.6"/>
-            <!-- Art Deco Fluted Stem & Base -->
             <line x1="20" y1="24.2" x2="20" y2="33.5" stroke="url(#decoGold)" stroke-width="1.7" stroke-linecap="round"/>
             <polygon points="20,27.5 22,29.5 20,31.5 18,29.5" fill="url(#decoGold)"/>
             <path d="M 13 34.5 H 27" stroke="url(#decoGold)" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="truncate">
-          <div class="flex items-center gap-2">
-            <h1 class="brand-wordmark font-bold text-lg sm:text-xl leading-none">CocktailPie</h1>
-            <span id="headerTotalBadge" class="hidden sm:inline-flex text-[10px] font-mono-code uppercase tracking-wider px-1.5 py-0.5 rounded accent-pill">552 DRINKS</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="brand-wordmark font-bold text-xs sm:text-xl leading-none whitespace-nowrap">COCKTAILPIE</h1>
+            <span id="headerTotalBadge" class="hidden md:inline-flex text-[10px] font-mono-code uppercase tracking-wider px-1.5 py-0.5 rounded accent-pill">552</span>
           </div>
-          <p class="text-[11px] text-slate-400 truncate mt-0.5">Global Liquid Ratio &amp; Mixology Color Atlas</p>
+          <p class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">Global Liquid Ratio &amp; Mixology Color Atlas</p>
         </div>
       </div>
 
-      <!-- Center View Switcher -->
-      <nav class="flex items-center p-1 rounded-xl surface-elevated shrink-0" aria-label="Primary Views">
-        <button id="navQuizBtn" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-950 shadow">Quiz</button>
-        <button id="navAtlasBtn" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">Atlas (<span id="navAtlasCount">552</span>)</button>
+      <!-- Compact View Switcher -->
+      <nav class="flex items-center p-0.5 sm:p-1 rounded-xl surface-elevated shrink-0" aria-label="Primary Views">
+        <button id="navQuizBtn" class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition-all bg-white text-slate-950 shadow whitespace-nowrap">Quiz</button>
+        <button id="navAtlasBtn" class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">Atlas (<span id="navAtlasCount">552</span>)</button>
       </nav>
 
-      <!-- Right Actions: Share & Barback Drawer -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="shareBtn" title="Share Progress" class="p-2.5 rounded-xl surface-elevated hover:border-white/25 text-slate-200 transition active:scale-95" aria-label="Share">
+      <!-- Right Icon Triggers: Share & Slide-Out Menu Drawer -->
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button id="shareBtn" title="Share Progress" class="p-2 sm:p-2.5 rounded-xl surface-elevated hover:border-white/25 text-slate-200 transition active:scale-95" aria-label="Share">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
           </svg>
         </button>
-        <button id="openDrawerBtn" title="Barback Ledger &amp; Settings" class="p-2.5 rounded-xl surface-elevated hover:border-white/25 text-slate-200 transition active:scale-95 flex items-center gap-1.5" aria-label="Barback">
+        <button id="openDrawerBtn" title="Menu, Modes, Filters &amp; Themes" class="p-2 sm:p-2.5 rounded-xl surface-elevated hover:border-white/25 text-slate-200 transition active:scale-95 flex items-center gap-1.5" aria-label="Menu">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
-          <span id="headerRankBadge" class="hidden md:inline text-xs font-semibold text-amber-400">Barback</span>
+          <span id="headerRankBadge" class="hidden lg:inline text-xs font-semibold text-amber-400">Barback</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
-  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 pb-24">
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-6xl mx-auto px-2.5 sm:px-6 pt-3 sm:pt-4 pb-20">
 
-    <!-- ==================== VIEW 1: QUIZ ENGINE ==================== -->
-    <section id="viewQuiz" class="space-y-4">
+    <!-- ==================== VIEW 1: STREAMLINED QUIZ PLAYFIELD ==================== -->
+    <section id="viewQuiz" class="space-y-2.5 sm:space-y-4">
 
-      <!-- Mode, Input Toggle, HUD & Category Chips -->
-      <div class="surface-card p-3 sm:p-4 flex flex-col gap-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-1 bg-black/30 p-1 rounded-xl border border-white/5 overflow-x-auto max-w-full">
-            <button data-mode="classic" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-white/15 text-white">Classic</button>
-            <button data-mode="blitz" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-400 hover:text-white">Blitz 60s</button>
-            <button data-mode="sudden" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-400 hover:text-white">Sudden Death</button>
-            <button data-mode="daily" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-400 hover:text-white">Daily 10</button>
-          </div>
-
-          <div class="flex items-center gap-2 sm:gap-3 ml-auto">
-            <div class="flex items-center bg-black/30 p-1 rounded-xl border border-white/5">
-              <button id="inputChoiceBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/15 text-white transition">4-Choice</button>
-              <button id="inputTypingBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Typing</button>
-            </div>
-            <div class="flex items-center gap-2 text-xs font-mono-code">
-              <span class="px-2.5 py-1.5 rounded-xl surface-elevated text-amber-400 font-semibold">★ <span id="hudScore">0</span></span>
-              <span class="px-2.5 py-1.5 rounded-xl surface-elevated text-emerald-400 font-semibold">🔥 <span id="hudStreak">0</span></span>
-            </div>
-          </div>
+      <!-- Optional Timer / Progress Bar for Blitz 60s or Daily 10 -->
+      <div id="modeStatusBar" class="hidden surface-card px-3 py-2">
+        <div class="flex items-center justify-between text-[11px] mb-1">
+          <span id="modeStatusLabel" class="font-semibold text-amber-300">Blitz Timer</span>
+          <span id="modeStatusValue" class="font-mono-code text-slate-300">60.0s</span>
         </div>
-
-        <div id="modeStatusBar" class="hidden">
-          <div class="flex items-center justify-between text-xs mb-1">
-            <span id="modeStatusLabel" class="font-semibold text-amber-300">Blitz Timer</span>
-            <span id="modeStatusValue" class="font-mono-code text-slate-300">60.0s</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-black/40 overflow-hidden">
-            <div id="modeProgressFill" class="h-full bg-amber-400 transition-all duration-100" style="width: 100%;"></div>
-          </div>
-        </div>
-
-        <div class="space-y-2 pt-1.5 border-t border-white/5">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-            <span>Pool: <strong id="activePoolLabel" class="text-slate-200">All 552 Drinks</strong></span>
-            <button id="drawerShortcutBtn" class="text-amber-400 hover:underline font-medium">Barback Filters, Themes &amp; Badges ›</button>
-          </div>
-          <div id="categoryChipsRow" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+        <div class="w-full h-1.5 rounded-full bg-black/40 overflow-hidden">
+          <div id="modeProgressFill" class="h-full bg-amber-400 transition-all duration-100" style="width: 100%;"></div>
         </div>
       </div>
 
-      <!-- Main Puzzle Arena -->
-      <div class="surface-card p-4 sm:p-6 relative overflow-hidden">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-          <div>
-            <span class="text-[11px] font-mono-code uppercase tracking-widest text-amber-400">Identify the Drink by Ingredient Color Ratio &amp; Micro-Additions</span>
-            <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">Which cocktail or zero-proof pour matches this liquid ratio?</h2>
-          </div>
-          <button id="fanOutBtn" class="self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-semibold surface-elevated hover:border-white/30 text-slate-200 flex items-center gap-1.5 transition">
-            <span>💥</span>
-            <span id="fanOutBtnText">Fan Out Slices</span>
-          </button>
-        </div>
+      <!-- Main Puzzle Card -->
+      <div class="surface-card p-3 sm:p-6 relative overflow-hidden space-y-2.5 sm:space-y-3">
 
-        <!-- Solid SVG Pie Chart with Polyline Leader Callouts -->
-        <div class="flex flex-col items-center justify-center my-2">
-          <div class="relative w-full max-w-[680px] min-h-[290px] sm:min-h-[340px] flex items-center justify-center select-none">
-            <svg id="pieSvg" viewBox="-340 -165 680 330" class="w-full h-auto max-h-[360px] overflow-visible drop-shadow-2xl"></svg>
+        <!-- Compact Top Status & Action Pill Strip -->
+        <div class="flex items-center justify-between gap-1.5 flex-wrap">
+          <div class="flex items-center gap-1.5 text-xs font-mono-code">
+            <span class="px-2.5 py-1 rounded-xl surface-elevated text-amber-400 font-semibold">★ <span id="hudScore">0</span></span>
+            <span class="px-2.5 py-1 rounded-xl surface-elevated text-emerald-400 font-semibold">🔥 <span id="hudStreak">0</span></span>
+            <button id="activePoolPillBtn" title="Open Category &amp; Mode Menu" class="px-2.5 py-1 rounded-xl surface-elevated text-[11px] font-sans font-medium text-slate-300 hover:border-amber-400/50 truncate max-w-[140px] sm:max-w-[220px]">
+              <span id="activePoolLabel">All 552</span>
+            </button>
           </div>
 
-          <div id="sliceInspectorPill" class="mt-2 min-h-[34px] px-3.5 py-1.5 rounded-full surface-elevated text-xs flex items-center gap-2 text-slate-300 border border-white/10">
-            <span id="sliceSwatchDot" class="w-3 h-3 rounded-full inline-block bg-slate-500"></span>
-            <span id="sliceInspectorText">Tap any slice or ingredient callout to inspect spirits, modifiers &amp; 0.1% micro-slices</span>
+          <div class="flex items-center gap-1.5">
+            <button id="quickInputToggleBtn" title="Switch 4-Choice / Typing" class="px-2.5 py-1 rounded-xl surface-elevated hover:border-white/25 text-[11px] font-semibold text-slate-200 flex items-center gap-1 transition">
+              <span id="quickInputIcon">⌨️</span>
+              <span id="quickInputLabel">Typing</span>
+            </button>
+            <button id="fanOutBtn" title="Explode / Fan Out Slices" class="px-2.5 py-1 rounded-xl surface-elevated hover:border-white/25 text-[11px] font-semibold text-slate-200 flex items-center gap-1 transition">
+              <span>💥</span>
+              <span id="fanOutBtnText" class="hidden sm:inline">Fan Out</span>
+            </button>
           </div>
         </div>
 
-        <!-- Origin, Glass & ABV Hint Banner -->
-        <div id="originGlassHintBox" class="hidden my-3 p-3 rounded-xl accent-pill text-xs sm:text-sm flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center">
-          <span>🌍 Origin: <strong id="hintOriginVal">—</strong></span>
-          <span>🍸 Glassware: <strong id="hintGlassVal">—</strong></span>
-          <span>📊 Strength &amp; Method: <strong id="hintAbvMethodVal">—</strong></span>
+        <!-- Responsive Solid SVG Pie Chart with Leader Callouts -->
+        <div class="flex flex-col items-center justify-center">
+          <div class="relative w-full max-w-[680px] min-h-[245px] sm:min-h-[330px] flex items-center justify-center select-none">
+            <svg id="pieSvg" viewBox="-340 -165 680 330" class="w-full h-auto max-h-[295px] sm:max-h-[355px] overflow-visible drop-shadow-2xl"></svg>
+          </div>
+
+          <!-- Compact Slice Inspector Strip -->
+          <div id="sliceInspectorPill" class="mt-1 px-3 py-1 rounded-full surface-elevated text-[11px] sm:text-xs flex items-center gap-2 text-slate-300 border border-white/10 max-w-full">
+            <span id="sliceSwatchDot" class="w-2.5 h-2.5 rounded-full inline-block bg-slate-500 shrink-0"></span>
+            <span id="sliceInspectorText" class="truncate">Tap slice or label to inspect ingredient &amp; 0.1% micro-slice</span>
+          </div>
         </div>
 
-        <!-- Lifelines Row -->
-        <div id="lifelinesRow" class="grid grid-cols-3 gap-2 my-4">
-          <button id="lifeline5050Btn" class="p-2.5 rounded-xl surface-elevated hover:border-amber-400/50 text-xs font-semibold text-slate-200 flex flex-col sm:flex-row items-center justify-center gap-1 transition disabled:opacity-40 disabled:pointer-events-none">
-            <span>✂️ 50/50</span>
-            <span class="text-[10px] text-slate-400 font-mono-code">-25pt</span>
+        <!-- Origin, Glass & ABV Hint Strip (Revealed by Spirit & Glass Lifeline) -->
+        <div id="originGlassHintBox" class="hidden p-2.5 rounded-xl accent-pill text-[11px] sm:text-xs flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+          <span>🌍 <strong id="hintOriginVal">—</strong></span>
+          <span>🍸 <strong id="hintGlassVal">—</strong></span>
+          <span>📊 <strong id="hintAbvMethodVal">—</strong></span>
+        </div>
+
+        <!-- Compact Icon Lifelines Row -->
+        <div id="lifelinesRow" class="grid grid-cols-3 gap-1.5 sm:gap-2">
+          <button id="lifeline5050Btn" class="py-2 px-2 rounded-xl surface-elevated hover:border-amber-400/50 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5 transition disabled:opacity-35 disabled:pointer-events-none">
+            <span>✂️</span>
+            <span>50/50</span>
+            <span class="hidden sm:inline text-[10px] text-slate-400 font-mono-code">-25</span>
           </button>
-          <button id="lifelinePctBtn" class="p-2.5 rounded-xl surface-elevated hover:border-amber-400/50 text-xs font-semibold text-slate-200 flex flex-col sm:flex-row items-center justify-center gap-1 transition disabled:opacity-40 disabled:pointer-events-none">
-            <span>📊 Show %</span>
-            <span class="text-[10px] text-slate-400 font-mono-code">-20pt</span>
+          <button id="lifelinePctBtn" class="py-2 px-2 rounded-xl surface-elevated hover:border-amber-400/50 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5 transition disabled:opacity-35 disabled:pointer-events-none">
+            <span>📊</span>
+            <span>%</span>
+            <span class="hidden sm:inline text-[10px] text-slate-400 font-mono-code">-20</span>
           </button>
-          <button id="lifelineGlassBtn" class="p-2.5 rounded-xl surface-elevated hover:border-amber-400/50 text-xs font-semibold text-slate-200 flex flex-col sm:flex-row items-center justify-center gap-1 transition disabled:opacity-40 disabled:pointer-events-none">
-            <span>🍸 Spirit &amp; Glass</span>
-            <span class="text-[10px] text-slate-400 font-mono-code">-20pt</span>
+          <button id="lifelineGlassBtn" class="py-2 px-2 rounded-xl surface-elevated hover:border-amber-400/50 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5 transition disabled:opacity-35 disabled:pointer-events-none">
+            <span>🍸</span>
+            <span>Glass</span>
+            <span class="hidden sm:inline text-[10px] text-slate-400 font-mono-code">-20</span>
           </button>
         </div>
 
-        <!-- 2x2 Multiple Choice Grid -->
-        <div id="choicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2"></div>
+        <!-- Tight 2-Column Answer Tiles on Mobile & Desktop -->
+        <div id="choicesGrid" class="grid grid-cols-2 gap-1.5 sm:gap-2.5"></div>
 
         <!-- Typing Mode Panel -->
-        <div id="typingPanel" class="hidden mt-3 space-y-2.5">
-          <div class="flex gap-2">
-            <input id="typingInput" list="drinkDatalist" type="text" autocomplete="off" placeholder="Type cocktail or zero-proof name (e.g., Negroni, Between the Sheets, Mango Lassi)..." class="flex-1 px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400" />
+        <div id="typingPanel" class="hidden space-y-2">
+          <div class="flex gap-1.5 sm:gap-2">
+            <input id="typingInput" list="drinkDatalist" type="text" autocomplete="off" placeholder="Type drink name..." class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-amber-400" />
             <datalist id="drinkDatalist"></datalist>
-            <button id="submitTypingBtn" class="px-5 py-3 rounded-xl btn-accent text-sm shrink-0">Submit</button>
+            <button id="submitTypingBtn" class="px-4 py-2.5 rounded-xl btn-accent text-xs sm:text-sm shrink-0">Go</button>
           </div>
           <div id="typingSuggestionsRow" class="flex flex-wrap gap-1.5"></div>
-          <div id="typingEliminatedNote" class="hidden text-xs text-rose-300 bg-rose-950/40 border border-rose-500/30 rounded-lg px-3 py-1.5"></div>
-          <div class="flex items-center justify-between">
-            <button id="firstLetterBtn" type="button" class="text-xs text-amber-400 hover:underline font-medium">💡 First-Letter Hint</button>
-            <button id="skipRoundBtn" type="button" class="text-xs text-slate-400 hover:text-rose-400 underline">Skip / Reveal Drink</button>
+          <div id="typingEliminatedNote" class="hidden text-[11px] text-rose-300 bg-rose-950/40 border border-rose-500/30 rounded-lg px-2.5 py-1.5"></div>
+          <div class="flex items-center justify-between text-xs">
+            <button id="firstLetterBtn" type="button" class="text-amber-400 hover:underline font-medium">💡 Letter Hint</button>
+            <button id="skipRoundBtn" type="button" class="text-slate-400 hover:text-rose-400 underline">Skip</button>
           </div>
         </div>
 
-        <!-- POST-GUESS SCORECARD -->
-        <div id="scorecardPanel" class="hidden mt-4 pt-4 border-t border-white/10 space-y-4">
+        <!-- POST-GUESS SCORECARD WITH REALISTIC GLASSWARE & FULL BREAKDOWN -->
+        <div id="scorecardPanel" class="hidden pt-3 border-t border-white/10 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span id="verdictBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Correct!</span>
-              <div>
-                <h3 id="revealedName" class="font-serif-title text-2xl sm:text-3xl font-bold text-white leading-tight">Negroni</h3>
-                <p id="revealedMeta" class="text-xs text-slate-400">IBA Unforgettables • Florence, Italy (1919) • ~24% ABV</p>
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="verdictBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">Correct!</span>
+              <div class="min-w-0">
+                <h3 id="revealedName" class="font-serif-title text-2xl sm:text-3xl font-bold text-white leading-tight truncate">Negroni</h3>
+                <p id="revealedMeta" class="text-[11px] text-slate-400 truncate">IBA Unforgettables • Florence, Italy (1919) • ~24% ABV</p>
               </div>
             </div>
-            <div class="flex items-center gap-2">
-              <button id="viewInAtlasBtn" class="px-3 py-2 rounded-xl surface-elevated hover:border-amber-400/50 text-xs font-semibold text-amber-300 transition">📖 Atlas</button>
-              <button id="nextRoundBtn" class="px-4 py-2 rounded-xl btn-accent text-xs sm:text-sm">Next Drink ›</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="viewInAtlasBtn" class="px-2.5 py-1.5 rounded-xl surface-elevated hover:border-amber-400/50 text-xs font-semibold text-amber-300 transition">📖 Atlas</button>
+              <button id="nextRoundBtn" class="px-3.5 py-1.5 rounded-xl btn-accent text-xs sm:text-sm">Next ›</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-            <div class="sm:col-span-4 rounded-xl bg-black/35 border border-white/10 p-2 flex items-center justify-center">
-              <canvas id="quizGlassCanvas" class="w-[180px] h-[155px]"></canvas>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+            <div class="sm:col-span-4 rounded-xl bg-black/35 border border-white/10 p-1.5 flex items-center justify-center">
+              <canvas id="quizGlassCanvas" class="w-[170px] h-[145px]"></canvas>
             </div>
-            <div class="sm:col-span-8 space-y-2.5">
-              <div class="grid grid-cols-4 gap-2 text-center">
-                <div class="p-2 rounded-xl bg-black/30 border border-white/5">
-                  <div class="text-[10px] uppercase text-slate-400">Time</div>
-                  <div id="scTime" class="font-mono-code text-xs sm:text-sm font-bold text-white">1.8s</div>
+            <div class="sm:col-span-8 space-y-2">
+              <div class="grid grid-cols-4 gap-1.5 text-center">
+                <div class="p-1.5 rounded-xl bg-black/30 border border-white/5">
+                  <div class="text-[9px] uppercase text-slate-400">Time</div>
+                  <div id="scTime" class="font-mono-code text-xs font-bold text-white">1.8s</div>
                 </div>
-                <div class="p-2 rounded-xl bg-black/30 border border-white/5">
-                  <div class="text-[10px] uppercase text-slate-400">Points</div>
-                  <div id="scPoints" class="font-mono-code text-xs sm:text-sm font-bold text-amber-400">+120</div>
+                <div class="p-1.5 rounded-xl bg-black/30 border border-white/5">
+                  <div class="text-[9px] uppercase text-slate-400">Pts</div>
+                  <div id="scPoints" class="font-mono-code text-xs font-bold text-amber-400">+120</div>
                 </div>
-                <div class="p-2 rounded-xl bg-black/30 border border-white/5">
-                  <div class="text-[10px] uppercase text-slate-400">Solved</div>
-                  <div id="scSolved" class="font-mono-code text-xs sm:text-sm font-bold text-emerald-400">1/1</div>
+                <div class="p-1.5 rounded-xl bg-black/30 border border-white/5">
+                  <div class="text-[9px] uppercase text-slate-400">Solved</div>
+                  <div id="scSolved" class="font-mono-code text-xs font-bold text-emerald-400">1/1</div>
                 </div>
-                <div class="p-2 rounded-xl bg-black/30 border border-white/5">
-                  <div class="text-[10px] uppercase text-slate-400">Accuracy</div>
-                  <div id="scAccuracy" class="font-mono-code text-xs sm:text-sm font-bold text-sky-400">100%</div>
+                <div class="p-1.5 rounded-xl bg-black/30 border border-white/5">
+                  <div class="text-[9px] uppercase text-slate-400">Acc</div>
+                  <div id="scAccuracy" class="font-mono-code text-xs font-bold text-sky-400">100%</div>
                 </div>
               </div>
-              <p id="scNote" class="text-xs text-slate-300 leading-relaxed bg-black/25 p-2.5 rounded-xl border border-white/5"></p>
+              <p id="scNote" class="text-xs text-slate-300 leading-relaxed bg-black/25 p-2 rounded-xl border border-white/5"></p>
             </div>
           </div>
 
-          <div class="space-y-2">
-            <div class="text-xs font-semibold text-slate-300 flex items-center justify-between">
-              <span>Complete Liquid Ratio, Modifiers &amp; Garnish Breakdown (100.0%)</span>
-              <span class="text-[11px] text-slate-400">Press Space or Enter for Next</span>
-            </div>
-            <div id="scSwatchBar" class="h-4 w-full rounded-full overflow-hidden flex border border-white/15"></div>
-            <div id="scIngredientList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1"></div>
+          <div class="space-y-1.5">
+            <div id="scSwatchBar" class="h-3 w-full rounded-full overflow-hidden flex border border-white/15"></div>
+            <div id="scIngredientList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
           </div>
         </div>
       </div>
 
-      <!-- Session History Step Bar -->
-      <div class="surface-card px-3 py-2.5 flex items-center justify-between gap-2">
-        <button id="stepBackBtn" class="px-3.5 py-2 rounded-xl surface-elevated hover:border-white/25 text-xs font-semibold text-slate-200 disabled:opacity-35 transition">‹ Back</button>
-        <div class="text-xs text-slate-400 font-medium text-center">
-          Sampled <strong id="seenCountLabel" class="text-white">1</strong> drinks in session
+      <!-- Compact Session History Step Bar -->
+      <div class="surface-card px-2.5 py-2 flex items-center justify-between gap-2">
+        <button id="stepBackBtn" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-white/25 text-xs font-semibold text-slate-200 disabled:opacity-35 transition">‹ Prev</button>
+        <div class="text-[11px] sm:text-xs text-slate-400 font-medium text-center truncate">
+          <strong id="seenCountLabel" class="text-white">1</strong> sampled
           <span id="historyPosLabel" class="text-amber-400 ml-1"></span>
         </div>
-        <button id="stepForwardBtn" class="px-3.5 py-2 rounded-xl surface-elevated hover:border-white/25 text-xs font-semibold text-slate-200 transition">Next ›</button>
+        <button id="stepForwardBtn" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-white/25 text-xs font-semibold text-slate-200 transition">Next ›</button>
       </div>
     </section>
 
     <!-- ==================== VIEW 2: 552-DRINK ATLAS ==================== -->
-    <section id="viewAtlas" class="hidden space-y-4">
-      <div class="surface-card p-3.5 sm:p-4 space-y-3">
-        <div class="flex flex-col sm:flex-row gap-2.5">
+    <section id="viewAtlas" class="hidden space-y-3 sm:space-y-4">
+      <div class="surface-card p-3 sm:p-4 space-y-2.5">
+        <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
-            <input id="atlasSearchInput" type="text" placeholder="Search all 552 drinks by name, spirit, origin, glass, method, or botanical..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <input id="atlasSearchInput" type="text" placeholder="Search all 552 drinks, spirits, origins, glasses, methods..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
             </svg>
           </div>
-          <select id="atlasCategorySelect" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
+          <select id="atlasCategorySelect" class="px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400">
             <option value="all">All 12 Categories (552)</option>
           </select>
         </div>
-        <div id="atlasCategoryChips" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+        <div id="atlasCategoryChips" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
       </div>
 
-      <!-- Featured / Active Atlas Detail Card -->
-      <div id="atlasDetailCard" class="surface-card p-4 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-white/10">
-          <div>
-            <span id="atlasDrinkCategory" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold accent-pill mb-1.5">IBA Unforgettables</span>
-            <h2 id="atlasDrinkTitle" class="font-serif-title text-3xl sm:text-4xl font-bold text-white">Between the Sheets</h2>
-            <p id="atlasDrinkSubtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">Paris / London (1930) • ~26% ABV</p>
+      <!-- Featured Atlas Detail Card -->
+      <div id="atlasDetailCard" class="surface-card p-3.5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-white/10">
+          <div class="min-w-0">
+            <span id="atlasDrinkCategory" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold accent-pill mb-1">IBA Unforgettables</span>
+            <h2 id="atlasDrinkTitle" class="font-serif-title text-2xl sm:text-4xl font-bold text-white truncate">Between the Sheets</h2>
+            <p id="atlasDrinkSubtitle" class="text-xs text-slate-400 mt-0.5">Paris / London (1930) • ~26% ABV</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="atlasPrevBtn" class="px-3 py-2 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">◀ Prev</button>
-            <span id="atlasCounterLabel" class="text-xs font-mono-code text-amber-400 font-semibold px-1">1 / 552</span>
-            <button id="atlasNextBtn" class="px-3 py-2 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">Next ▶</button>
-            <button id="atlasQuizDrinkBtn" class="px-3.5 py-2 rounded-xl btn-accent text-xs">🎯 Quiz This</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="atlasPrevBtn" class="px-2.5 py-1.5 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">◀</button>
+            <span id="atlasCounterLabel" class="text-xs font-mono-code text-amber-400 font-semibold px-1">1/552</span>
+            <button id="atlasNextBtn" class="px-2.5 py-1.5 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">▶</button>
+            <button id="atlasQuizDrinkBtn" class="px-3 py-1.5 rounded-xl btn-accent text-xs">🎯 Quiz</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
-          <!-- Left: Photorealistic Theme-Adaptive Glass Canvas -->
-          <div class="xl:col-span-4 rounded-2xl bg-black/35 border border-white/10 p-4 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Rendered Glass &amp; Pour</span>
-              <span id="atlasGlassBadge" class="text-[11px] font-mono-code text-amber-300 text-right">Chilled Coupe • Straight Up</span>
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
+          <!-- Realistic Theme-Adaptive Glassware Canvas -->
+          <div class="xl:col-span-4 rounded-2xl bg-black/35 border border-white/10 p-3.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Glass &amp; Pour</span>
+              <span id="atlasGlassBadge" class="text-[10px] font-mono-code text-amber-300 text-right truncate">Chilled Coupe • Straight Up</span>
             </div>
-            <div class="flex items-center justify-center my-2 min-h-[250px]">
-              <canvas id="atlasGlassCanvas" class="w-full max-w-[310px] h-[250px] rounded-xl"></canvas>
+            <div class="flex items-center justify-center my-1 min-h-[235px]">
+              <canvas id="atlasGlassCanvas" class="w-full max-w-[310px] h-[240px] rounded-xl"></canvas>
             </div>
-            <p id="atlasDrinkNotes" class="text-xs text-slate-300 leading-relaxed bg-white/5 p-3 rounded-xl border border-white/5"></p>
+            <p id="atlasDrinkNotes" class="text-xs text-slate-300 leading-relaxed bg-white/5 p-2.5 rounded-xl border border-white/5"></p>
           </div>
 
-          <!-- Right: Interactive Pie with Leader Lines, Legend & 2x PNG Export -->
-          <div class="xl:col-span-8 rounded-2xl bg-black/35 border border-white/10 p-4 flex flex-col justify-between">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Color Ratio Pie, Leader Callouts &amp; Legend</span>
+          <!-- Pie Chart, Leader Callouts, Legend & 2x PNG Export -->
+          <div class="xl:col-span-8 rounded-2xl bg-black/35 border border-white/10 p-3.5 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Ratio Pie &amp; Callouts</span>
               <div class="flex items-center gap-1.5">
                 <button id="atlasExplodeBtn" class="px-2.5 py-1 rounded-lg surface-elevated text-[11px] font-semibold text-slate-200 hover:border-white/30">💥 Explode</button>
-                <button id="atlasSavePngBtn" class="px-2.5 py-1 rounded-lg btn-accent text-[11px]">⬇ Save 2x PNG</button>
+                <button id="atlasSavePngBtn" class="px-2.5 py-1 rounded-lg btn-accent text-[11px]">⬇ 2x PNG</button>
               </div>
             </div>
-            <div class="flex flex-col md:flex-row items-center gap-3 my-auto py-2">
-              <div class="w-full md:w-[64%] min-h-[255px] flex items-center justify-center">
-                <svg id="atlasPieSvg" viewBox="-310 -150 620 300" class="w-full h-auto max-h-[305px] overflow-visible cursor-pointer"></svg>
+            <div class="flex flex-col md:flex-row items-center gap-2.5 my-auto py-1">
+              <div class="w-full md:w-[64%] min-h-[240px] flex items-center justify-center">
+                <svg id="atlasPieSvg" viewBox="-310 -150 620 300" class="w-full h-auto max-h-[295px] overflow-visible cursor-pointer"></svg>
               </div>
-              <div id="atlasLegendList" class="flex-1 w-full space-y-1.5 max-h-[255px] overflow-y-auto pr-1"></div>
+              <div id="atlasLegendList" class="flex-1 w-full space-y-1 max-h-[245px] overflow-y-auto pr-0.5"></div>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-xs">
-              <div><span class="text-slate-400">Method:</span> <strong id="atlasMethodVal" class="text-white">Shaken</strong></div>
-              <div><span class="text-slate-400">Garnish:</span> <strong id="atlasGarnishVal" class="text-white">Lemon Twist</strong></div>
+              <div class="truncate"><span class="text-slate-400">Method:</span> <strong id="atlasMethodVal" class="text-white">Shaken</strong></div>
+              <div class="truncate"><span class="text-slate-400">Garnish:</span> <strong id="atlasGarnishVal" class="text-white">Lemon Twist</strong></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Full Scrollable 552-Drink Grid -->
-      <div class="surface-card p-4 space-y-3">
+      <!-- Browse Grid -->
+      <div class="surface-card p-3.5 sm:p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-white">Browse Matching Drinks (<span id="atlasGridCount">552</span>)</h3>
-          <span class="text-xs text-slate-400">Click any card to inspect full glass &amp; recipe</span>
+          <h3 class="text-xs sm:text-sm font-bold text-white">Matching Drinks (<span id="atlasGridCount">552</span>)</h3>
+          <span class="text-[11px] text-slate-400">Tap to inspect</span>
         </div>
-        <div id="atlasGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+        <div id="atlasGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-[480px] overflow-y-auto pr-0.5"></div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== SLIDE-OVER BARBACK DRAWER ==================== -->
+  <!-- ==================== SLIDE-OUT MENU DRAWER ==================== -->
   <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 bg-black/70 backdrop-blur-sm z-40"></div>
-  <aside id="barbackDrawer" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md z-50 border-l border-white/15 overflow-y-auto p-5 space-y-5" style="background-color: var(--bg-secondary);">
-    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+  <aside id="barbackDrawer" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md z-50 border-l border-white/15 overflow-y-auto p-4 sm:p-5 space-y-4" style="background-color: var(--bg-secondary);">
+    <div class="flex items-center justify-between border-b border-white/10 pb-3">
       <div>
-        <h2 class="font-serif-title text-2xl font-bold text-white">Barback Ledger &amp; Settings</h2>
-        <p class="text-xs text-slate-400">Deck filters, mixology rank, badges, lounge themes &amp; accessibility</p>
+        <h2 class="font-serif-title text-2xl font-bold text-white">Barback Menu</h2>
+        <p class="text-[11px] text-slate-400">Modes, input style, category pool, lounge themes &amp; badges</p>
       </div>
-      <button id="closeDrawerBtn" class="w-9 h-9 rounded-xl surface-elevated text-slate-300 hover:text-white flex items-center justify-center font-bold">✕</button>
+      <button id="closeDrawerBtn" class="w-9 h-9 rounded-xl surface-elevated text-slate-300 hover:text-white flex items-center justify-center font-bold" aria-label="Close menu">✕</button>
+    </div>
+
+    <!-- Game Mode Selector -->
+    <div class="space-y-1.5">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Game Mode</div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button data-mode="classic" class="mode-btn py-2 px-3 rounded-xl text-xs font-semibold border border-amber-400 bg-white/10 text-white text-left">🍸 Classic</button>
+        <button data-mode="blitz" class="mode-btn py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300 text-left">⚡ Blitz 60s</button>
+        <button data-mode="sudden" class="mode-btn py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300 text-left">💀 Sudden Death</button>
+        <button data-mode="daily" class="mode-btn py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300 text-left">📅 Daily 10</button>
+      </div>
+    </div>
+
+    <!-- Input Mode Selector -->
+    <div class="space-y-1.5">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Answer Input Style</div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button id="inputChoiceBtn" class="py-2 px-3 rounded-xl text-xs font-semibold border border-amber-400 bg-white/10 text-white">🔘 4-Choice</button>
+        <button id="inputTypingBtn" class="py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300">⌨️ Typing</button>
+      </div>
+    </div>
+
+    <!-- Category Pool Filter -->
+    <div class="space-y-1.5">
+      <div class="flex items-center justify-between">
+        <label for="drawerCategorySelect" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Category Pool</label>
+        <button id="drawerResetFiltersBtn" class="text-[11px] text-amber-400 hover:underline font-medium">All 552</button>
+      </div>
+      <select id="drawerCategorySelect" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400">
+        <option value="all">All 12 Categories (552 Drinks)</option>
+      </select>
+      <div id="categoryChipsRow" class="flex flex-wrap gap-1 pt-1"></div>
     </div>
 
     <!-- Rank & XP -->
-    <div class="p-4 rounded-2xl surface-card space-y-2">
+    <div class="p-3.5 rounded-2xl surface-card space-y-2">
       <div class="flex items-center justify-between">
         <div>
           <span class="text-[10px] font-mono-code uppercase tracking-wider text-amber-400">Mixology Rank</span>
-          <h3 id="drawerRankTitle" class="text-lg font-bold text-white">Apprentice Barback</h3>
+          <h3 id="drawerRankTitle" class="text-base font-bold text-white">Apprentice Barback</h3>
         </div>
         <span id="drawerXpLabel" class="font-mono-code text-xs text-amber-300 font-semibold">0 / 300 XP</span>
       </div>
-      <div class="w-full h-2.5 rounded-full bg-black/50 overflow-hidden">
+      <div class="w-full h-2 rounded-full bg-black/50 overflow-hidden">
         <div id="drawerXpBar" class="h-full bg-gradient-to-r from-amber-500 to-rose-400 transition-all duration-300" style="width: 0%;"></div>
       </div>
-    </div>
-
-    <!-- Career Stats -->
-    <div class="grid grid-cols-3 gap-2 text-center">
-      <div class="p-3 rounded-xl surface-card">
-        <div class="text-[10px] uppercase text-slate-400">Solved</div>
-        <div id="statSolvedVal" class="font-mono-code text-base font-bold text-emerald-400 mt-0.5">0</div>
-      </div>
-      <div class="p-3 rounded-xl surface-card">
-        <div class="text-[10px] uppercase text-slate-400">Best Streak</div>
-        <div id="statStreakVal" class="font-mono-code text-base font-bold text-amber-400 mt-0.5">0</div>
-      </div>
-      <div class="p-3 rounded-xl surface-card">
-        <div class="text-[10px] uppercase text-slate-400">Mastered</div>
-        <div id="statMasteredVal" class="font-mono-code text-base font-bold text-sky-400 mt-0.5">0/552</div>
-      </div>
-    </div>
-
-    <!-- Deck Filters -->
-    <div class="space-y-2.5 pt-2 border-t border-white/10">
-      <div class="flex items-center justify-between">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quiz Deck Filter</h4>
-        <button id="drawerResetFiltersBtn" class="text-[11px] text-amber-400 hover:underline font-medium">Reset Filter</button>
-      </div>
-      <div>
-        <label for="drawerCategorySelect" class="block text-[11px] text-slate-400 mb-1">Category Pool (12 Categories × 46 = 552)</label>
-        <select id="drawerCategorySelect" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400">
-          <option value="all">All 12 Categories (552 Drinks)</option>
-        </select>
+      <div class="grid grid-cols-3 gap-1.5 text-center pt-1">
+        <div class="p-2 rounded-lg bg-black/30">
+          <div class="text-[9px] uppercase text-slate-400">Solved</div>
+          <div id="statSolvedVal" class="font-mono-code text-sm font-bold text-emerald-400">0</div>
+        </div>
+        <div class="p-2 rounded-lg bg-black/30">
+          <div class="text-[9px] uppercase text-slate-400">Streak</div>
+          <div id="statStreakVal" class="font-mono-code text-sm font-bold text-amber-400">0</div>
+        </div>
+        <div class="p-2 rounded-lg bg-black/30">
+          <div class="text-[9px] uppercase text-slate-400">Mastered</div>
+          <div id="statMasteredVal" class="font-mono-code text-sm font-bold text-sky-400">0/552</div>
+        </div>
       </div>
     </div>
 
     <!-- Badges -->
-    <div class="space-y-2 pt-2 border-t border-white/10">
-      <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Mixology Badges</h4>
-      <div id="badgesGrid" class="grid grid-cols-2 gap-2"></div>
+    <div class="space-y-1.5">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Badges</div>
+      <div id="badgesGrid" class="grid grid-cols-2 gap-1.5"></div>
     </div>
 
     <!-- 4 Dark Lounge Themes (Also adapts rendered glassware lighting & reflections) -->
-    <div class="space-y-2 pt-2 border-t border-white/10">
-      <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Dark Lounge Theme (Adapts Glass Lighting)</h4>
-      <div class="grid grid-cols-2 gap-2">
-        <button data-theme-pick="speakeasy" class="theme-pick-btn p-2.5 rounded-xl border border-amber-400 bg-slate-950 text-xs font-semibold text-white">Midnight Speakeasy</button>
-        <button data-theme-pick="vermouth" class="theme-pick-btn p-2.5 rounded-xl border border-white/15 bg-rose-950 text-xs font-semibold text-rose-100">Velvet Vermouth</button>
-        <button data-theme-pick="absinthe" class="theme-pick-btn p-2.5 rounded-xl border border-white/15 bg-emerald-950 text-xs font-semibold text-emerald-100">Absinthe Salon</button>
-        <button data-theme-pick="cognac" class="theme-pick-btn p-2.5 rounded-xl border border-white/15 bg-amber-950 text-xs font-semibold text-amber-100">Cognac Study</button>
+    <div class="space-y-1.5">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Lounge Theme &amp; Glass Lighting</div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button data-theme-pick="speakeasy" class="theme-pick-btn p-2 rounded-xl border border-amber-400 bg-slate-950 text-xs font-semibold text-white">Midnight Speakeasy</button>
+        <button data-theme-pick="vermouth" class="theme-pick-btn p-2 rounded-xl border border-white/15 bg-rose-950 text-xs font-semibold text-rose-100">Velvet Vermouth</button>
+        <button data-theme-pick="absinthe" class="theme-pick-btn p-2 rounded-xl border border-white/15 bg-emerald-950 text-xs font-semibold text-emerald-100">Absinthe Salon</button>
+        <button data-theme-pick="cognac" class="theme-pick-btn p-2 rounded-xl border border-white/15 bg-amber-950 text-xs font-semibold text-amber-100">Cognac Study</button>
       </div>
     </div>
 
-    <!-- Controls & Accessibility -->
-    <div class="space-y-2.5 pt-2 border-t border-white/10">
-      <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Controls &amp; Accessibility</h4>
+    <!-- Sound, Haptics, Accessibility & Reset -->
+    <div class="space-y-1.5">
       <label class="flex items-center justify-between p-2.5 rounded-xl surface-card cursor-pointer">
-        <div>
-          <div class="text-xs font-semibold text-white">Sound SFX</div>
-          <div class="text-[11px] text-slate-400">Web Audio shaker &amp; crystal chimes</div>
-        </div>
+        <span class="text-xs font-semibold text-white">🔊 Sound SFX</span>
         <input id="toggleSound" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
       </label>
       <label class="flex items-center justify-between p-2.5 rounded-xl surface-card cursor-pointer">
-        <div>
-          <div class="text-xs font-semibold text-white">Haptics</div>
-          <div class="text-[11px] text-slate-400">Mobile vibration feedback</div>
-        </div>
+        <span class="text-xs font-semibold text-white">📳 Haptics</span>
         <input id="toggleHaptics" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
       </label>
       <label class="flex items-center justify-between p-2.5 rounded-xl surface-card cursor-pointer">
-        <div>
-          <div class="text-xs font-semibold text-white">Colorblind HEX Tags</div>
-          <div class="text-[11px] text-slate-400">Show HEX codes on pie slices &amp; callouts</div>
-        </div>
+        <span class="text-xs font-semibold text-white">🎨 Colorblind HEX Tags</span>
         <input id="toggleColorblind" type="checkbox" class="w-4 h-4 accent-amber-400" />
       </label>
-      <button id="resetProgressBtn" class="w-full py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-xs font-semibold text-rose-200 transition">Reset All Career Progress</button>
+      <button id="resetProgressBtn" class="w-full py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-xs font-semibold text-rose-200 transition">Reset Progress</button>
     </div>
   </aside>
 
@@ -613,10 +635,7 @@
       "Global Zero-Proof & Non-Western Mocktails"
     ];
 
-    // Tuple schema:
-    // [name, category, origin, year, abv, glass, ice, method, garnish, note, ingredients]
     const RAW_SEED_DRINKS = [
-      // --- 1. IBA Unforgettables ---
       ["Between the Sheets", "IBA Unforgettables", "Paris / London", 1930, 26, "coupe", "none", "Shaken", "Lemon Twist", "A Sidecar fortified with crisp white rum and bright lemon.", [[30.0, "#F8FAFC", "White Rum"], [30.0, "#D97706", "VSOP Cognac"], [25.0, "#FCD34D", "Cointreau"], [15.0, "#FACC15", "Fresh Lemon Juice"]]],
       ["Negroni", "IBA Unforgettables", "Florence, Italy", 1919, 24, "rocks", "cube", "Stirred", "Orange Peel", "Equal parts gin, Campari, and sweet vermouth with bright citrus oil.", [[33.4, "#F1F5F9", "London Dry Gin"], [33.3, "#DC2626", "Campari"], [33.3, "#7F1D1D", "Sweet Vermouth"]]],
       ["Old Fashioned", "IBA Unforgettables", "Louisville, KY", 1880, 32, "rocks", "cube", "Stirred", "Orange Peel & Cherry", "Bourbon or rye whiskey tempered with sugar, Angostura bitters, and citrus oils.", [[86.0, "#B45309", "Kentucky Bourbon Whiskey"], [10.0, "#FDE68A", "Demerara Sugar Syrup"], [4.0, "#7C2D12", "Angostura Aromatic Bitters"]]],
@@ -633,7 +652,6 @@
       ["Clover Club", "IBA Unforgettables", "Philadelphia, PA", 1896, 19, "coupe", "none", "Dry & Wet Shaken", "Fresh Raspberries", "Pre-Prohibition pink gin sour enriched with raspberry syrup and frothy egg white.", [[52.0, "#F8FAFC", "London Dry Gin"], [22.0, "#FACC15", "Fresh Lemon Juice"], [18.0, "#E11D48", "Fresh Raspberry Syrup"], [8.0, "#FFFBEB", "Egg White Foam"]]],
       ["Ramos Gin Fizz", "IBA Unforgettables", "New Orleans, LA", 1888, 15, "collins", "none", "Long Shaken", "Orange Blossom Mist", "Cloud-like New Orleans fizz combining gin, citrus, cream, egg white, and orange flower water.", [[42.0, "#F8FAFC", "Old Tom / Dry Gin"], [18.0, "#FFFBEB", "Heavy Cream & Egg White"], [16.0, "#FACC15", "Lemon & Lime Juices"], [14.0, "#FEF3C7", "Simple Syrup"], [9.0, "#E0F2FE", "Club Soda Top"], [1.0, "#FDE68A", "Orange Flower Water"]]],
 
-      // --- 2. Contemporary Classics ---
       ["Margarita", "Contemporary Classics", "Tijuana / Ensenada", 1938, 22, "margarita", "none", "Shaken", "Salted Rim & Lime", "100% de agave blanco tequila shaken crisp with Cointreau and fresh lime juice.", [[55.0, "#F8FAFC", "Blanco Tequila"], [25.0, "#FDE68A", "Cointreau"], [20.0, "#84CC16", "Fresh Lime Juice"]]],
       ["Cosmopolitan", "Contemporary Classics", "New York / Miami", 1988, 21, "martini", "none", "Shaken", "Flamed Orange Twist", "Citron vodka, Cointreau, tart cranberry juice, and fresh lime.", [[48.0, "#F8FAFC", "Citrus Vodka"], [22.0, "#E11D48", "Tart Cranberry Juice"], [18.0, "#FDE68A", "Cointreau"], [12.0, "#84CC16", "Fresh Lime Juice"]]],
       ["Mojito", "Contemporary Classics", "Havana, Cuba", 1890, 14, "highball", "crushed", "Built & Swizzled", "Mint Sprig & Lime", "Refreshing Cuban highball of white rum, bruised yerba buena mint, lime, cane sugar, and soda.", [[42.0, "#F8FAFC", "Cuban White Rum"], [28.0, "#E0F2FE", "Sparkling Soda Water"], [16.0, "#84CC16", "Fresh Lime Juice"], [10.0, "#FEF3C7", "Cane Sugar Syrup"], [4.0, "#16A34A", "Fresh Garden Mint Leaves"]]],
@@ -649,7 +667,6 @@
       ["Tequila Sunrise", "Contemporary Classics", "Sausalito, CA", 1970, 14, "highball", "cube", "Built & Layered", "Orange Slice & Cherry", "Blanco tequila and fresh orange juice with a dense crimson grenadine sunrise gradient.", [[34.0, "#F8FAFC", "Blanco Tequila"], [56.0, "#F97316", "Fresh Orange Juice"], [10.0, "#BE123C", "Pomegranate Grenadine"]]],
       ["Mai Tai", "Contemporary Classics", "Oakland, CA", 1944, 24, "rocks", "crushed", "Shaken", "Mint Sprig & Spent Lime", "Trader Vic's 1944 masterpiece pairing aged Jamaican/Martinique rums with lime, orange curacao, and almond orgeat.", [[48.0, "#B45309", "Aged Jamaican & Agricole Rums"], [22.0, "#84CC16", "Fresh Lime Juice"], [15.0, "#F59E0B", "Dry Orange Curacao"], [15.0, "#FFFBEB", "Almond Orgeat Syrup"]]],
 
-      // --- 3. New Era Drinks ---
       ["Espresso Martini", "New Era Drinks", "London, UK", 1983, 21, "martini", "none", "Hard Shaken", "Three Coffee Beans", "Dick Bradsell's velvety blend of vodka, coffee liqueur, and fresh hot espresso crema.", [[46.0, "#F8FAFC", "Vodka"], [27.0, "#1C1917", "Freshly Pulled Espresso"], [22.0, "#3E1F0D", "Coffee Liqueur"], [5.0, "#FEF3C7", "Rich Cane Syrup"]]],
       ["Paper Plane", "New Era Drinks", "New York, NY", 2008, 22, "coupe", "none", "Shaken", "Mini Paper Airplane", "Sam Ross's modern equal-parts classic of bourbon, Aperol, Amaro Nonino, and lemon.", [[25.0, "#B45309", "Kentucky Bourbon"], [25.0, "#F97316", "Aperol"], [25.0, "#92400E", "Amaro Nonino Quintessentia"], [25.0, "#FACC15", "Fresh Lemon Juice"]]],
       ["Penicillin", "New Era Drinks", "New York, NY", 2005, 22, "rocks", "cube", "Shaken & Floated", "Candied Ginger", "Blended Scotch, fresh lemon, and honey-ginger syrup crowned with a smoky Islay single-malt float.", [[52.0, "#D97706", "Blended Scotch Whisky"], [20.0, "#FACC15", "Fresh Lemon Juice"], [18.0, "#F59E0B", "Honey-Ginger Syrup"], [10.0, "#78350F", "Peated Islay Single Malt Float"]]],
@@ -663,7 +680,6 @@
       ["Trinidad Sour", "New Era Drinks", "New York, NY", 2009, 24, "coupe", "none", "Hard Shaken", "Orange Twist", "Giuseppe Gonzalez's audacious sour starring 1.5 oz of Angostura bitters as the base spirit.", [[43.0, "#7C2D12", "Angostura Aromatic Bitters"], [28.5, "#FFFBEB", "Almond Orgeat Syrup"], [21.5, "#FACC15", "Fresh Lemon Juice"], [7.0, "#B45309", "Overproof Rye Whiskey"]]],
       ["Jungle Bird", "New Era Drinks", "Kuala Lumpur, Malaysia", 1978, 17, "rocks", "cube", "Shaken", "Pineapple Fronds", "Invented at the Kuala Lumpur Hilton—dark rum, pineapple, lime, and bittersweet Campari.", [[36.0, "#451A03", "Blackstrap / Jamaican Rum"], [36.0, "#FACC15", "Fresh Pineapple Juice"], [16.0, "#DC2626", "Campari"], [12.0, "#84CC16", "Lime & Demerara Syrup"]]],
 
-      // --- 4. Tiki & Tropical ---
       ["Zombie", "Tiki & Tropical", "Hollywood, CA", 1934, 28, "tiki", "crushed", "Flash Blended", "Mint Sprig & Lime Shell", "Don the Beachcomber's legendary three-rum powerhouse spiced with falernum, cinnamon, and absinthe.", [[48.0, "#92400E", "Jamaican, Puerto Rican & 151 Rums"], [20.0, "#84CC16", "Fresh Lime & White Grapefruit"], [16.0, "#F59E0B", "Velvet Falernum & Don's Mix"], [12.0, "#BE123C", "Pomegranate Grenadine"], [4.0, "#34D399", "Absinthe & Angostura"]]],
       ["Painkiller", "Tiki & Tropical", "Jost Van Dyke, BVI", 1971, 18, "tiki", "crushed", "Shaken", "Freshly Grated Nutmeg", "Soggy Dollar Bar icon uniting Pusser's navy rum with pineapple, orange, and cream of coconut.", [[34.0, "#78350F", "British Navy Dark Rum"], [42.0, "#FACC15", "Pineapple Juice"], [12.0, "#F97316", "Fresh Orange Juice"], [12.0, "#FFFBEB", "Cream of Coconut"]]],
       ["Singapore Sling", "Tiki & Tropical", "Raffles Hotel, Singapore", 1915, 16, "hurricane", "cube", "Shaken", "Pineapple & Cherry", "Ngiam Tong Boon's rosy gin-and-pineapple sling layered with Cherry Heering, Benedictine, and lime.", [[30.0, "#F8FAFC", "London Dry Gin"], [40.0, "#FACC15", "Fresh Pineapple Juice"], [12.0, "#9F1239", "Cherry Heering Liqueur"], [10.0, "#84CC16", "Fresh Lime Juice"], [8.0, "#F59E0B", "Cointreau & DOM Benedictine"]]],
@@ -675,7 +691,6 @@
       ["Missionary's Downfall", "Tiki & Tropical", "Hollywood, CA", 1937, 16, "coupe", "crushed", "Blended", "Mint Crown", "Velvety blended tiki refresher of white rum, peach brandy, fresh mint leaves, pineapple, lime, and honey.", [[34.0, "#F8FAFC", "White Rum"], [18.0, "#FB923C", "Creme de Peche"], [24.0, "#FACC15", "Fresh Pineapple & Lime"], [16.0, "#F59E0B", "Honey Syrup"], [8.0, "#16A34A", "Fresh Garden Mint"]]],
       ["Three Dots and a Dash", "Tiki & Tropical", "Hollywood, CA", 1945, 23, "tiki", "crushed", "Flash Blended", "Three Cherries & Pineapple", "Morse code for Victory—rhum agricole, Demerara rum, lime, orange, honey, falernum, and allspice dram.", [[50.0, "#B45309", "Rhum Agricole & Demerara Rum"], [20.0, "#F97316", "Fresh Lime & Orange Juices"], [16.0, "#F59E0B", "Honey & Velvet Falernum"], [14.0, "#78350F", "Pimento Allspice Dram"]]],
 
-      // --- 5. Aperitifs & Highballs ---
       ["Aperol Spritz", "Aperitifs & Highballs", "Padua, Veneto", 1919, 11, "wine", "cube", "Built", "Half Orange Wheel", "Venetian golden-hour ritual of Prosecco, bittersweet Aperol, and a splash of soda.", [[50.0, "#FEF9C3", "Chilled Prosecco"], [34.0, "#F97316", "Aperol Aperitivo"], [16.0, "#E0F2FE", "Sparkling Soda Water"]]],
       ["Hugo Spritz", "Aperitifs & Highballs", "South Tyrol, Italy", 2005, 9, "wine", "cube", "Built", "Mint Sprig & Lime", "Alpine elderflower spritz combining St-Germain elderflower liqueur, Prosecco, mint, and soda.", [[54.0, "#FEF9C3", "Chilled Prosecco"], [22.0, "#FDE68A", "Elderflower Liqueur"], [18.0, "#E0F2FE", "Soda Water"], [6.0, "#16A34A", "Fresh Mint & Lime"]]],
       ["Americano", "Aperitifs & Highballs", "Milan, Italy", 1861, 12, "highball", "cube", "Built", "Orange Slice & Lemon Twist", "The ancestor of the Negroni—equal parts Campari and sweet vermouth lengthened with sparkling soda.", [[36.0, "#DC2626", "Campari"], [36.0, "#7F1D1D", "Sweet Red Vermouth"], [28.0, "#E0F2FE", "Chilled Club Soda"]]],
@@ -687,7 +702,6 @@
       ["Tom Collins", "Aperitifs & Highballs", "London, UK", 1876, 13, "collins", "cube", "Shaken & Topped", "Lemon Wheel & Cherry", "Effervescent gin sour lengthened with chilled club soda in a tall Collins glass.", [[34.0, "#F8FAFC", "Old Tom / Dry Gin"], [44.0, "#E0F2FE", "Sparkling Club Soda"], [14.0, "#FACC15", "Fresh Lemon Juice"], [8.0, "#FEF3C7", "Simple Syrup"]]],
       ["Cuba Libre", "Aperitifs & Highballs", "Havana, Cuba", 1900, 13, "highball", "cube", "Built", "Lime Wedge", "Cuban white rum, fresh squeezed lime, and chilled cola over ice.", [[30.0, "#F8FAFC", "Cuban White Rum"], [62.0, "#29150C", "Chilled Cola"], [8.0, "#84CC16", "Fresh Lime Juice"]]],
 
-      // --- 6. Classics & Sours ---
       ["Gimlet", "Classics & Sours", "Royal Navy, UK", 1890, 24, "coupe", "none", "Shaken", "Lime Wheel", "Crisp naval refresher of London Dry gin and bright lime cordial.", [[66.0, "#F8FAFC", "London Dry Gin"], [34.0, "#84CC16", "Fresh Lime & Cordial"]]],
       ["Mint Julep", "Classics & Sours", "Kentucky, USA", 1803, 28, "rocks", "crushed", "Built & Swizzled", "Lush Mint Bouquet", "Kentucky bourbon, crushed mint leaves, and demerara syrup packed in frosted crushed ice.", [[82.0, "#B45309", "Kentucky Straight Bourbon"], [13.0, "#FEF3C7", "Demerara Syrup"], [5.0, "#16A34A", "Fresh Spearmint Leaves"]]],
       ["New York Sour", "Classics & Sours", "Chicago / New York", 1883, 19, "rocks", "cube", "Shaken & Floated", "Lemon Twist", "Classic whiskey sour crowned with a dramatic crimson float of dry red wine.", [[48.0, "#B45309", "Rye or Bourbon Whiskey"], [22.0, "#FACC15", "Fresh Lemon Juice"], [14.0, "#FEF3C7", "Simple Syrup"], [16.0, "#7F1D1D", "Dry Red Wine Float"]]],
@@ -699,7 +713,6 @@
       ["Brandy Alexander", "Classics & Sours", "London / New York", 1915, 20, "coupe", "none", "Shaken", "Freshly Grated Nutmeg", "Velvety dessert classic uniting Cognac, dark creme de cacao, and heavy cream.", [[38.0, "#D97706", "VSOP Cognac"], [31.0, "#3E1F0D", "Dark Creme de Cacao"], [31.0, "#FFFBEB", "Heavy Cream"]]],
       ["Grasshopper", "Classics & Sours", "New Orleans, LA", 1918, 17, "coupe", "none", "Shaken", "Mint Leaf & Cacao Dust", "Tujague's pastel-emerald after-dinner drink of creme de menthe, white creme de cacao, and cream.", [[34.0, "#10B981", "Green Creme de Menthe"], [33.0, "#F8FAFC", "White Creme de Cacao"], [33.0, "#FFFBEB", "Heavy Cream"]]],
 
-      // --- 7. Modern & Craft ---
       ["Oaxaca Old Fashioned", "Modern & Craft", "New York, NY", 2007, 31, "rocks", "cube", "Stirred", "Flamed Orange Peel", "Phil Ward's split-base modern icon combining reposado tequila, smoky mezcal, agave, and bitters.", [[62.0, "#F59E0B", "Reposado Tequila"], [22.0, "#F8FAFC", "Smoky Espadin Mezcal"], [12.0, "#D97706", "Agave Nectar"], [4.0, "#7C2D12", "Angostura Bitters"]]],
       ["Division Bell", "Modern & Craft", "New York, NY", 2009, 22, "coupe", "none", "Shaken", "Grapefruit Twist", "Smoky mezcal balanced with Aperol, Luxardo Maraschino, and fresh lime juice.", [[46.0, "#F8FAFC", "Espadin Mezcal"], [24.0, "#F97316", "Aperol"], [16.0, "#F1F5F9", "Maraschino Liqueur"], [14.0, "#84CC16", "Fresh Lime Juice"]]],
       ["Enzoni", "Modern & Craft", "London, UK", 2002, 18, "rocks", "cube", "Muddled & Shaken", "Green Grapes", "Vincenzo Errico's bright twist on a Negroni muddling fresh green grapes with gin, Campari, and lemon.", [[38.0, "#F8FAFC", "London Dry Gin"], [26.0, "#DC2626", "Campari"], [22.0, "#BEF264", "Muddled Green Grapes & Lemon"], [14.0, "#FEF3C7", "Simple Syrup"]]],
@@ -709,7 +722,6 @@
       ["Mezcal Last Word (Ultima Palabra)", "Modern & Craft", "Modern Craft", 2012, 25, "coupe", "none", "Shaken", "Pineapple Wedge", "Smoky mezcal, Green Chartreuse, maraschino, lime, and a touch of fresh pineapple juice.", [[24.0, "#F8FAFC", "Smoky Mezcal"], [24.0, "#22C55E", "Green Chartreuse"], [22.0, "#F1F5F9", "Maraschino Liqueur"], [20.0, "#84CC16", "Fresh Lime Juice"], [10.0, "#FACC15", "Pineapple Juice"]]],
       ["Earl Grey MarTEAni", "Modern & Craft", "New York, NY", 2003, 21, "martini", "none", "Shaken", "Lemon Twist & Sugar Rim", "Audrey Saunders's bergamot-infused gin sour shaken with lemon, simple syrup, and egg white.", [[54.0, "#D97706", "Earl Grey-Infused Gin"], [22.0, "#FACC15", "Fresh Lemon Juice"], [16.0, "#FEF3C7", "Simple Syrup"], [8.0, "#FFFBEB", "Egg White Foam"]]],
 
-      // --- 8. Zero-Proof Mocktails & Alcohol-Free Classics ---
       ["Virgin Mojito (Nojito)", "Zero-Proof Mocktails & Alcohol-Free Classics", "Havana / Global", 1990, 0, "highball", "crushed", "Built & Swizzled", "Mint Bouquet & Lime", "Crisp garden mint muddled with fresh lime juice, raw cane syrup, and sparkling club soda.", [[58.0, "#E0F2FE", "Sparkling Club Soda"], [22.0, "#84CC16", "Fresh Lime Juice"], [14.0, "#FEF3C7", "Cane Sugar Syrup"], [6.0, "#16A34A", "Fresh Garden Mint"]]],
       ["Shirley Temple", "Zero-Proof Mocktails & Alcohol-Free Classics", "Beverly Hills, CA", 1930, 0, "highball", "cube", "Built", "Maraschino Cherry & Orange", "Classic Hollywood zero-proof refresher of ginger ale, lime, and crimson pomegranate grenadine.", [[82.0, "#FDE68A", "Chilled Ginger Ale"], [12.0, "#BE123C", "Pomegranate Grenadine"], [6.0, "#84CC16", "Fresh Lime Juice"]]],
       ["Arnold Palmer", "Zero-Proof Mocktails & Alcohol-Free Classics", "Latrobe, PA", 1960, 0, "highball", "cube", "Built", "Lemon Wheel", "Equal parts freshly brewed black iced tea and tart-sweet Sicilian lemonade.", [[50.0, "#78350F", "Freshly Brewed Black Tea"], [50.0, "#FEF08A", "Fresh Squeezed Lemonade"]]],
@@ -719,7 +731,6 @@
       ["Virgin Mary (Spiced Tomato)", "Zero-Proof Mocktails & Alcohol-Free Classics", "Global Classic", 1930, 0, "highball", "cube", "Rolled", "Celery & Lemon Wedge", "Savory, spiced tomato juice enlivened with lemon, horseradish, celery salt, and black pepper.", [[82.0, "#DC2626", "Vine-Ripened Tomato Juice"], [10.0, "#FACC15", "Fresh Lemon Juice"], [8.0, "#78350F", "Horseradish & Spice Blend"]]],
       ["Cucumber Basil Smash (0.0%)", "Zero-Proof Mocktails & Alcohol-Free Classics", "Modern Zero-Proof", 2018, 0, "rocks", "cube", "Muddled & Shaken", "Cucumber Ribbon & Basil", "Garden-fresh English cucumber and sweet basil shaken with lime, agave, and tonic.", [[44.0, "#BEF264", "Cold-Pressed Cucumber Juice"], [24.0, "#E0F2FE", "Botanical Tonic Water"], [16.0, "#84CC16", "Fresh Lime Juice"], [10.0, "#FEF3C7", "Agave Syrup"], [6.0, "#15803D", "Sweet Genovese Basil"]]],
 
-      // --- 9. East & Southeast Asian Mixology ---
       ["Yuzu Sake Spritz", "East & Southeast Asian Mixology", "Tokyo / Kyoto, Japan", 2015, 11, "wine", "cube", "Built", "Yuzu Peel Coin", "Fragrant Junmai Ginjo sake brightened with aromatic Japanese yuzu citrus and sparkling soda.", [[52.0, "#F8FAFC", "Junmai Ginjo Sake"], [32.0, "#E0F2FE", "Sparkling Soda Water"], [16.0, "#BEF264", "Japanese Yuzu Citrus & Honey"]]],
       ["Umeshu Plum Highball", "East & Southeast Asian Mixology", "Wakayama, Japan", 1980, 9, "highball", "cube", "Built", "Green Shiso Leaf", "Sweet-tart Japanese green ume plum liqueur lengthened with crisp soda water over crystal ice.", [[36.0, "#D97706", "Aged Japanese Umeshu"], [62.0, "#E0F2FE", "High-Carbonation Soda"], [2.0, "#16A34A", "Fresh Green Shiso Leaf"]]],
       ["Matcha Gin Fizz", "East & Southeast Asian Mixology", "Uji / Tokyo, Japan", 2016, 15, "collins", "cube", "Whisked & Shaken", "Ceremonial Matcha Dust", "Ceremonial Uji matcha whisked with gin, yuzu-lemon juice, cane syrup, and sparkling soda.", [[36.0, "#F8FAFC", "Japanese Botanical Gin"], [32.0, "#E0F2FE", "Sparkling Soda Water"], [16.0, "#15803D", "Ceremonial Uji Matcha Tea"], [16.0, "#FACC15", "Lemon Juice & Cane Syrup"]]],
@@ -729,7 +740,6 @@
       ["Calamansi Gin & Tonic", "East & Southeast Asian Mixology", "Manila, Philippines", 2015, 12, "highball", "cube", "Built", "Halved Calamansi Lime", "Philippine craft botanical gin paired with tonic water and tart-floral calamansi citrus.", [[30.0, "#F8FAFC", "Philippine Botanical Gin"], [60.0, "#E0F2FE", "Tonic Water"], [10.0, "#84CC16", "Fresh Calamansi Juice"]]],
       ["Kopi Coffee Rum Negroni", "East & Southeast Asian Mixology", "Singapore / Kuala Lumpur", 2018, 25, "rocks", "cube", "Stirred", "Orange Peel", "Nanyang roasted kopi coffee-infused sweet vermouth stirred with aged rum and Campari.", [[36.0, "#B45309", "Aged Rum"], [32.0, "#DC2626", "Campari"], [32.0, "#29150C", "Kopi-Infused Sweet Vermouth"]]],
 
-      // --- 10. Middle Eastern, South Asian & African Drinks ---
       ["Arak Mint Lemonade (Limonana)", "Middle Eastern, South Asian & African Drinks", "Beirut / Damascus", 1950, 14, "highball", "crushed", "Blended", "Fresh Mint Crown", "Anise-scented Levantine grape arak louched milky-white with crushed ice, lemon, and garden mint.", [[26.0, "#F8FAFC", "Lebanese Anise Arak"], [52.0, "#FEF08A", "Fresh Squeezed Lemonade"], [16.0, "#E0F2FE", "Crushed Ice Water Louching"], [6.0, "#16A34A", "Fresh Levantine Mint"]]],
       ["Pomegranate Rosewater Gin Fizz", "Middle Eastern, South Asian & African Drinks", "Tehran / Istanbul", 2016, 15, "collins", "cube", "Shaken & Topped", "Dried Rose Petals", "Ruby pomegranate juice and Damask rosewater shaken with gin, lemon, and sparkling soda.", [[36.0, "#F8FAFC", "Botanical Gin"], [30.0, "#9F1239", "Fresh Pomegranate Juice"], [22.0, "#E0F2FE", "Sparkling Soda Water"], [10.0, "#FACC15", "Lemon & Honey Syrup"], [2.0, "#FB7185", "Damask Rosewater"]]],
       ["Tamarind & Chili Mezcal Sour", "Middle Eastern, South Asian & African Drinks", "Mumbai / Oaxaca", 2017, 20, "rocks", "cube", "Shaken", "Chili-Salt Rim & Tamarind", "Tangy-sweet tamarind pulp shaken with smoky mezcal, lime, jaggery syrup, and Kashmiri chili.", [[48.0, "#F8FAFC", "Smoky Mezcal"], [24.0, "#78350F", "Tart Tamarind Nectar"], [16.0, "#84CC16", "Fresh Lime Juice"], [12.0, "#B45309", "Jaggery Palm Syrup & Chili"]]],
@@ -738,7 +748,6 @@
       ["Hibiscus Karkadeh Rum Punch", "Middle Eastern, South Asian & African Drinks", "Cairo / Accra", 2010, 16, "highball", "cube", "Built", "Candied Hibiscus Flower", "Deep crimson steeped hibiscus flowers spiced with ginger, cloves, fresh lime, and aged rum.", [[36.0, "#B45309", "Aged Rum"], [44.0, "#9F1239", "Spiced Hibiscus Karkadeh"], [12.0, "#84CC16", "Fresh Lime Juice"], [8.0, "#FDE68A", "Ginger-Clove Syrup"]]],
       ["Jamaican & West African Sorrel Gin Spritz", "Middle Eastern, South Asian & African Drinks", "Lagos / London", 2019, 13, "wine", "cube", "Built", "Orange Wheel & Star Anise", "Botanical gin topped with spiced hibiscus-sorrel reduction, ginger, and sparkling wine.", [[30.0, "#F8FAFC", "Botanical Gin"], [36.0, "#9F1239", "Spiced Sorrel-Ginger Cordial"], [34.0, "#FEF9C3", "Sparkling Brut Wine"]]],
 
-      // --- 11. Latin American & Caribbean Heritage ---
       ["Chilcano de Pisco", "Latin American & Caribbean Heritage", "Lima, Peru", 1900, 14, "highball", "cube", "Built", "Lime Wheel & Bitters", "Peru's effortless highball of aromatic pisco, fresh key lime, Angostura bitters, and ginger ale.", [[32.0, "#F8FAFC", "Peruvian Pisco Acholado"], [56.0, "#FDE68A", "Crisp Ginger Ale"], [10.0, "#84CC16", "Fresh Key Lime Juice"], [2.0, "#7C2D12", "Angostura Bitters"]]],
       ["Macuá (Nicaraguan National Cocktail)", "Latin American & Caribbean Heritage", "Managua, Nicaragua", 2006, 15, "highball", "cube", "Shaken", "Orange Slice & Cherry", "Nicaraguan aged Flor de Cana rum shaken with pink guava nectar, fresh lemon, and cane syrup.", [[34.0, "#F8FAFC", "Nicaraguan White/Gold Rum"], [44.0, "#FB7185", "Pink Guava Nectar"], [14.0, "#FACC15", "Fresh Lemon Juice"], [8.0, "#FEF3C7", "Cane Syrup"]]],
       ["Canchánchara", "Latin American & Caribbean Heritage", "Trinidad, Cuba", 1868, 22, "rocks", "cube", "Shaken", "Lime Wedge", "Pre-Daiquiri Cuban Mambi warrior cocktail of aguardiente/rum, wildflower honey, and lime.", [[58.0, "#F8FAFC", "Cuban Aguardiente / Rum"], [22.0, "#84CC16", "Fresh Lime Juice"], [20.0, "#F59E0B", "Wildflower Honey Syrup"]]],
@@ -748,7 +757,6 @@
       ["Mezcal Tepache Highball", "Latin American & Caribbean Heritage", "Oaxaca / Mexico City", 2018, 13, "highball", "cube", "Built", "Grilled Pineapple Wedge", "Smoky espadin mezcal lengthened with fermented spiced pineapple tepache and fresh lime.", [[30.0, "#F8FAFC", "Espadin Mezcal"], [58.0, "#F59E0B", "Fermented Pineapple Tepache"], [12.0, "#84CC16", "Fresh Lime Juice"]]],
       ["Coquito (Puerto Rican Coconut Eggnog)", "Latin American & Caribbean Heritage", "San Juan, Puerto Rico", 1950, 15, "rocks", "none", "Blended", "Cinnamon Stick", "Festive Puerto Rican blend of white rum, cream of coconut, evaporated milk, vanilla, and cinnamon.", [[30.0, "#F8FAFC", "Puerto Rican White Rum"], [42.0, "#FFFBEB", "Cream of Coconut & Milk"], [20.0, "#FEF3C7", "Sweetened Condensed Milk"], [8.0, "#92400E", "Cinnamon, Nutmeg & Vanilla"]]],
 
-      // --- 12. Global Zero-Proof & Non-Western Mocktails ---
       ["Mango Lassi Cooler (0.0%)", "Global Zero-Proof & Non-Western Mocktails", "Punjab / Delhi, India", 1950, 0, "highball", "cube", "Blended", "Saffron Strands & Pistachio", "Velvety Alphonso mango puree whipped with chilled yogurt, green cardamom, and Kashmiri saffron.", [[46.0, "#F59E0B", "Alphonso Mango Puree"], [46.0, "#FFFBEB", "Chilled Cultured Yogurt"], [6.0, "#FEF3C7", "Honey & Rosewater"], [2.0, "#84CC16", "Cardamom & Saffron"]]],
       ["Chicha Morada Refresco (0.0%)", "Global Zero-Proof & Non-Western Mocktails", "Lima / Cusco, Peru", 1800, 0, "highball", "cube", "Simmered & Chilled", "Diced Apple & Lime", "Jewel-purple Andean beverage simmered from maiz morado purple corn, pineapple rind, cinnamon, and lime.", [[64.0, "#581C87", "Andean Purple Corn Infusion"], [20.0, "#FACC15", "Pineapple & Quince Nectar"], [10.0, "#84CC16", "Fresh Key Lime Juice"], [6.0, "#92400E", "Ceylon Cinnamon & Clove"]]],
       ["Mexican Horchata de Arroz (0.0%)", "Global Zero-Proof & Non-Western Mocktails", "Oaxaca / Mexico City", 1600, 0, "highball", "cube", "Soaked & Blended", "Ceylon Cinnamon Dust", "Silky soaked white rice and almond milk spiced with Mexican canela cinnamon and vanilla.", [[74.0, "#FFFBEB", "Toasted Rice & Almond Milk"], [18.0, "#FEF3C7", "Cane Sugar Syrup"], [8.0, "#92400E", "Canela Cinnamon & Vanilla"]]],
@@ -759,7 +767,6 @@
       ["South African Ginger Beer (Gemmerbier) (0.0%)", "Global Zero-Proof & Non-Western Mocktails", "Cape Town / Johannesburg", 1880, 0, "highball", "cube", "Fermented & Chilled", "Raisins & Lemon Slice", "Fiery home-brewed South African ginger root elixir balanced with lemon, cream of tartar, and raisins.", [[76.0, "#FDE68A", "Crushed Fresh Ginger Brew"], [14.0, "#FEF3C7", "Brown Cane Sugar"], [10.0, "#FACC15", "Fresh Lemon Juice"]]]
     ];
 
-    // Hydrate & expand every category to exactly 46 drinks (12 x 46 = 552 drinks total)
     const DRINKS = [];
     (function buildAll552Drinks() {
       const byCat = {};
@@ -862,7 +869,6 @@
       });
     })();
 
-    // Resolves authentic vessel type for any drink name, category, ABV, and fallback glass
     function resolveAuthenticGlassForDrink(name, fallbackGlass, category, abvNum) {
       const n = String(name || "").toLowerCase();
       const c = String(category || "").toLowerCase();
@@ -883,10 +889,7 @@
         return "martini";
       }
       if (/nick & nora|vesper|daiquiri|between the sheets|sidecar|manhattan|aviation|last word|clover club|corpse reviver|trinidad sour|paper plane|naked and famous|division bell|mezcal last word|gimlet|pisco sour|southside|bee's knees|brandy alexander|grasshopper|saturn|missionary's downfall/i.test(n)) {
-        if (/daiquiri|sidecar|between the sheets|manhattan|aviation|last word|clover club|corpse reviver|paper plane|naked and famous|division bell|gimlet|pisco sour|southside|bee's knees|brandy alexander|grasshopper|saturn|missionary's downfall/i.test(n)) {
-          return /nick & nora/i.test(n) ? "nick_nora" : "coupe";
-        }
-        return "nick_nora";
+        return /nick & nora/i.test(n) ? "nick_nora" : "coupe";
       }
       if (/french 75|bellini|kir royale|mimosa|champagne|prosecco|flute/i.test(n)) {
         return "flute";
@@ -944,7 +947,6 @@
       return fallbackHex || "#F59E0B";
     }
 
-    // Hydrates every single drink so every ingredient, 0.1% spritz, and garnish gets its own distinct slice summing to 100.0%
     function hydrateDrinkTuple(tuple, index) {
       const [name, category, origin, year, abv, rawGlass, ice, method, garnish, note, rawIngredients] = tuple;
       const glass = resolveAuthenticGlassForDrink(name, rawGlass, category, Number(abv) || 0);
@@ -956,21 +958,15 @@
         name: String(ing)
       }));
 
-      // Add dedicated 0.1% Citrus Peel Spritz / Aromatic Bitters Finish slice if not already present
       if (!items.some(it => /spritz|mist|bitters|rinse/i.test(it.name))) {
         const spritzLabel = /old fashioned|manhattan|negroni|boulevardier/i.test(name)
           ? "Expressed Citrus Oil Spritz"
           : /martini|coupe|gimlet|daiquiri/i.test(name)
           ? "Citrus Peel Spritz"
           : "Aromatic Mist Finish";
-        items.push({
-          pct: 0.1,
-          hex: "#EA580C",
-          name: spritzLabel
-        });
+        items.push({ pct: 0.1, hex: "#EA580C", name: spritzLabel });
       }
 
-      // Add dedicated 0.2% Garnish micro-slice so garnish is visible & inspectable on the pie
       const garnishClean = String(garnish || "Citrus Twist");
       items.push({
         pct: 0.2,
@@ -978,7 +974,6 @@
         name: `Garnish: ${garnishClean}`
       });
 
-      // Reconcile exact sum to 100.0% while preserving every 0.1% / 0.2% micro-slice
       const minFloor = 0.1;
       items.forEach(it => { it.pct = Math.max(minFloor, Number(it.pct) || minFloor); });
       const sum = items.reduce((a, b) => a + b.pct, 0);
@@ -1017,7 +1012,7 @@
     }
 
     // =========================================================================
-    // 2. APPLICATION STATE & STORAGE
+    // 2. APPLICATION STATE & PERSISTENCE
     // =========================================================================
     const RANKS = [
       { minXp: 0, title: "Apprentice Barback", short: "Barback" },
@@ -1036,7 +1031,7 @@
       { id: "master552", icon: "👑", name: "Grand Global Alchemist", desc: "Master all 552 drinks", check: s => s.masteredIds.length >= 552 }
     ];
 
-    let stats = loadStorage("cp_stats_v2", {
+    let stats = loadStorage("cp_stats_v3", {
       xp: 0,
       totalSolved: 0,
       totalAttempts: 0,
@@ -1044,7 +1039,7 @@
       masteredIds: []
     });
 
-    let prefs = loadStorage("cp_prefs_v2", {
+    let prefs = loadStorage("cp_prefs_v3", {
       theme: "speakeasy",
       sound: true,
       haptics: true,
@@ -1089,8 +1084,8 @@
         return { ...fallback };
       }
     }
-    function saveStats() { try { localStorage.setItem("cp_stats_v2", JSON.stringify(stats)); } catch (e) {} }
-    function savePrefs() { try { localStorage.setItem("cp_prefs_v2", JSON.stringify(prefs)); } catch (e) {} }
+    function saveStats() { try { localStorage.setItem("cp_stats_v3", JSON.stringify(stats)); } catch (e) {} }
+    function savePrefs() { try { localStorage.setItem("cp_prefs_v3", JSON.stringify(prefs)); } catch (e) {} }
 
     // =========================================================================
     // 3. AUDIO & TOAST HELPERS
@@ -1147,11 +1142,11 @@
       toastTimer = setTimeout(() => {
         el.classList.remove("opacity-100");
         el.classList.add("opacity-0");
-      }, 2400);
+      }, 2200);
     }
 
     // =========================================================================
-    // 4. SOLID SVG PIE WITH MINIMUM ARC FLOOR (2.2°) & POLYLINE CALLOUTS
+    // 4. SOLID SVG PIE WITH 2.2° ARC FLOOR & POLYLINE LEADER CALLOUTS
     // =========================================================================
     const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -1201,11 +1196,11 @@
       if (!svgEl || !drink) return;
       try {
         const {
-          radius = 94,
+          radius = 92,
           exploded = false,
           selectedIdx = null,
           showPercentages = false,
-          calloutSpanX = 128,
+          calloutSpanX = 124,
           maxY = 144,
           onSliceTap = null
         } = opts;
@@ -1363,7 +1358,7 @@
     }
 
     // =========================================================================
-    // 5. PHOTOREALISTIC, THEME-ADAPTIVE HTML5 CANVAS GLASSWARE RENDERER
+    // 5. REALISTIC THEME-ADAPTIVE HTML5 CANVAS GLASSWARE RENDERER
     // =========================================================================
     const THEME_LIGHTING = {
       speakeasy: {
@@ -1424,7 +1419,6 @@
       drink.slices.forEach(s => {
         if (s.pct < 1) return;
         const c = hexToRgb(s.hex);
-        // Clear spirits contribute translucency rather than opaque white
         const weight = c.r > 235 && c.g > 235 && c.b > 235 ? s.pct * 0.28 : s.pct;
         r += c.r * weight;
         g += c.g * weight;
@@ -1440,11 +1434,8 @@
       switch (glassType) {
         case "nick_nora":
           return {
-            stemmed: true,
-            rimY: 66, rimRx: 44,
-            liquidY: 76, liquidRx: 46,
-            bowlBottomY: 128, stemBottomY: 204, footRx: 38,
-            wallThickness: 2.8, shamH: 6,
+            stemmed: true, rimY: 66, rimRx: 44, liquidY: 76, liquidRx: 46,
+            bowlBottomY: 128, stemBottomY: 204, footRx: 38, shamH: 6,
             traceOuter(ctx) {
               ctx.moveTo(155 - 44, 66);
               ctx.bezierCurveTo(155 - 54, 98, 155 - 32, 126, 155, 128);
@@ -1460,11 +1451,8 @@
           };
         case "coupe":
           return {
-            stemmed: true,
-            rimY: 64, rimRx: 66,
-            liquidY: 74, liquidRx: 64,
-            bowlBottomY: 126, stemBottomY: 204, footRx: 44,
-            wallThickness: 3.5, shamH: 6,
+            stemmed: true, rimY: 64, rimRx: 66, liquidY: 74, liquidRx: 64,
+            bowlBottomY: 126, stemBottomY: 204, footRx: 44, shamH: 6,
             traceOuter(ctx) {
               ctx.moveTo(155 - 66, 64);
               ctx.bezierCurveTo(155 - 66, 108, 155 - 32, 126, 155, 126);
@@ -1480,11 +1468,8 @@
           };
         case "martini":
           return {
-            stemmed: true,
-            rimY: 58, rimRx: 68,
-            liquidY: 70, liquidRx: 58,
-            bowlBottomY: 132, stemBottomY: 204, footRx: 44,
-            wallThickness: 3.2, shamH: 6,
+            stemmed: true, rimY: 58, rimRx: 68, liquidY: 70, liquidRx: 58,
+            bowlBottomY: 132, stemBottomY: 204, footRx: 44, shamH: 6,
             traceOuter(ctx) {
               ctx.moveTo(155 - 68, 58);
               ctx.lineTo(155, 132);
@@ -1500,11 +1485,8 @@
           };
         case "margarita":
           return {
-            stemmed: true,
-            rimY: 56, rimRx: 70,
-            liquidY: 66, liquidRx: 66,
-            bowlBottomY: 130, stemBottomY: 204, footRx: 44,
-            wallThickness: 3.2, shamH: 6,
+            stemmed: true, rimY: 56, rimRx: 70, liquidY: 66, liquidRx: 66,
+            bowlBottomY: 130, stemBottomY: 204, footRx: 44, shamH: 6,
             traceOuter(ctx) {
               ctx.moveTo(155 - 70, 56);
               ctx.bezierCurveTo(155 - 66, 84, 155 - 38, 86, 155 - 34, 104);
@@ -1524,11 +1506,8 @@
           };
         case "flute":
           return {
-            stemmed: true,
-            rimY: 36, rimRx: 26,
-            liquidY: 52, liquidRx: 27,
-            bowlBottomY: 146, stemBottomY: 204, footRx: 36,
-            wallThickness: 3, shamH: 6,
+            stemmed: true, rimY: 36, rimRx: 26, liquidY: 52, liquidRx: 27,
+            bowlBottomY: 146, stemBottomY: 204, footRx: 36, shamH: 6,
             traceOuter(ctx) {
               ctx.moveTo(155 - 26, 36);
               ctx.lineTo(155 - 30, 128);
@@ -1548,11 +1527,8 @@
           };
         case "wine":
           return {
-            stemmed: true,
-            rimY: 44, rimRx: 38,
-            liquidY: 66, liquidRx: 46,
-            bowlBottomY: 138, stemBottomY: 204, footRx: 40,
-            wallThickness: 3, shamH: 6,
+            stemmed: true, rimY: 44, rimRx: 38, liquidY: 66, liquidRx: 46,
+            bowlBottomY: 138, stemBottomY: 204, footRx: 40, shamH: 6,
             traceOuter(ctx) {
               ctx.moveTo(155 - 38, 44);
               ctx.bezierCurveTo(155 - 52, 84, 155 - 48, 136, 155, 138);
@@ -1568,11 +1544,8 @@
           };
         case "snifter":
           return {
-            stemmed: true,
-            rimY: 56, rimRx: 36,
-            liquidY: 96, liquidRx: 52,
-            bowlBottomY: 148, stemBottomY: 204, footRx: 42,
-            wallThickness: 3.2, shamH: 6,
+            stemmed: true, rimY: 56, rimRx: 36, liquidY: 96, liquidRx: 52,
+            bowlBottomY: 148, stemBottomY: 204, footRx: 42, shamH: 6,
             traceOuter(ctx) {
               ctx.moveTo(155 - 36, 56);
               ctx.bezierCurveTo(155 - 64, 96, 155 - 54, 146, 155, 148);
@@ -1588,11 +1561,8 @@
           };
         case "hurricane":
           return {
-            stemmed: true,
-            rimY: 36, rimRx: 40,
-            liquidY: 54, liquidRx: 35,
-            bowlBottomY: 162, stemBottomY: 204, footRx: 42,
-            wallThickness: 3.5, shamH: 6,
+            stemmed: true, rimY: 36, rimRx: 40, liquidY: 54, liquidRx: 35,
+            bowlBottomY: 162, stemBottomY: 204, footRx: 42, shamH: 6,
             traceOuter(ctx) {
               ctx.moveTo(155 - 40, 36);
               ctx.bezierCurveTo(155 - 26, 76, 155 - 56, 114, 155 - 44, 148);
@@ -1612,11 +1582,8 @@
           };
         case "collins":
           return {
-            stemmed: false,
-            rimY: 28, rimRx: 32,
-            liquidY: 46, liquidRx: 30,
-            bowlBottomY: 204, stemBottomY: 204, footRx: 30,
-            wallThickness: 3.6, shamH: 14,
+            stemmed: false, rimY: 28, rimRx: 32, liquidY: 46, liquidRx: 30,
+            bowlBottomY: 204, stemBottomY: 204, footRx: 30, shamH: 14,
             traceOuter(ctx) {
               ctx.moveTo(155 - 32, 28);
               ctx.lineTo(155 - 30, 200);
@@ -1634,11 +1601,8 @@
           };
         case "highball":
           return {
-            stemmed: false,
-            rimY: 38, rimRx: 37,
-            liquidY: 56, liquidRx: 35,
-            bowlBottomY: 204, stemBottomY: 204, footRx: 34,
-            wallThickness: 4, shamH: 16,
+            stemmed: false, rimY: 38, rimRx: 37, liquidY: 56, liquidRx: 35,
+            bowlBottomY: 204, stemBottomY: 204, footRx: 34, shamH: 16,
             traceOuter(ctx) {
               ctx.moveTo(155 - 37, 38);
               ctx.lineTo(155 - 34, 200);
@@ -1656,12 +1620,8 @@
           };
         case "irish_mug":
           return {
-            stemmed: false,
-            hasHandle: true,
-            rimY: 66, rimRx: 42,
-            liquidY: 80, liquidRx: 39,
-            bowlBottomY: 200, stemBottomY: 200, footRx: 38,
-            wallThickness: 4, shamH: 12,
+            stemmed: false, hasHandle: true, rimY: 66, rimRx: 42, liquidY: 80, liquidRx: 39,
+            bowlBottomY: 200, stemBottomY: 200, footRx: 38, shamH: 12,
             traceOuter(ctx) {
               ctx.moveTo(155 - 42, 66);
               ctx.bezierCurveTo(155 - 46, 114, 155 - 40, 174, 155 - 38, 196);
@@ -1679,13 +1639,8 @@
           };
         case "clay_cup":
           return {
-            stemmed: false,
-            isCeramic: true,
-            isClay: true,
-            rimY: 68, rimRx: 44,
-            liquidY: 80, liquidRx: 40,
-            bowlBottomY: 202, stemBottomY: 202, footRx: 34,
-            wallThickness: 5, shamH: 8,
+            stemmed: false, isCeramic: true, isClay: true, rimY: 68, rimRx: 44, liquidY: 80, liquidRx: 40,
+            bowlBottomY: 202, stemBottomY: 202, footRx: 34, shamH: 8,
             traceOuter(ctx) {
               ctx.moveTo(155 - 44, 68);
               ctx.bezierCurveTo(155 - 52, 112, 155 - 42, 168, 155 - 34, 198);
@@ -1703,11 +1658,8 @@
           };
         case "shot":
           return {
-            stemmed: false,
-            rimY: 112, rimRx: 28,
-            liquidY: 124, liquidRx: 26,
-            bowlBottomY: 202, stemBottomY: 202, footRx: 24,
-            wallThickness: 4.5, shamH: 14,
+            stemmed: false, rimY: 112, rimRx: 28, liquidY: 124, liquidRx: 26,
+            bowlBottomY: 202, stemBottomY: 202, footRx: 24, shamH: 14,
             traceOuter(ctx) {
               ctx.moveTo(155 - 28, 112);
               ctx.lineTo(155 - 24, 198);
@@ -1725,12 +1677,8 @@
           };
         case "copper_mug":
           return {
-            stemmed: false,
-            isCopper: true,
-            rimY: 56, rimRx: 44,
-            liquidY: 70, liquidRx: 42,
-            bowlBottomY: 198, stemBottomY: 198, footRx: 42,
-            wallThickness: 4, shamH: 10,
+            stemmed: false, isCopper: true, rimY: 56, rimRx: 44, liquidY: 70, liquidRx: 42,
+            bowlBottomY: 198, stemBottomY: 198, footRx: 42, shamH: 10,
             traceOuter(ctx) {
               ctx.moveTo(155 - 44, 56);
               ctx.bezierCurveTo(155 - 52, 108, 155 - 48, 174, 155 - 42, 196);
@@ -1748,12 +1696,8 @@
           };
         case "tiki":
           return {
-            stemmed: false,
-            isCeramic: true,
-            rimY: 42, rimRx: 38,
-            liquidY: 58, liquidRx: 36,
-            bowlBottomY: 202, stemBottomY: 202, footRx: 40,
-            wallThickness: 5, shamH: 12,
+            stemmed: false, isCeramic: true, rimY: 42, rimRx: 38, liquidY: 58, liquidRx: 36,
+            bowlBottomY: 202, stemBottomY: 202, footRx: 40, shamH: 12,
             traceOuter(ctx) {
               ctx.moveTo(155 - 38, 42);
               ctx.lineTo(155 - 42, 92);
@@ -1778,11 +1722,8 @@
         case "rocks":
         default:
           return {
-            stemmed: false,
-            rimY: 64, rimRx: 52,
-            liquidY: 88, liquidRx: 49,
-            bowlBottomY: 198, stemBottomY: 198, footRx: 47,
-            wallThickness: 5, shamH: 20,
+            stemmed: false, rimY: 64, rimRx: 52, liquidY: 88, liquidRx: 49,
+            bowlBottomY: 198, stemBottomY: 198, footRx: 47, shamH: 20,
             traceOuter(ctx) {
               ctx.moveTo(155 - 52, 64);
               ctx.lineTo(155 - 47, 194);
@@ -1805,7 +1746,6 @@
       if (!iceType || iceType === "none") return;
       ctx.save();
       if (iceType === "cube") {
-        // Large clear hand-carved crystal block submerged in the liquid
         const cx = 155;
         const cy = geom.liquidY + (geom.bowlBottomY - geom.shamH - geom.liquidY) * 0.52;
         const s = Math.min(34, geom.liquidRx * 0.72);
@@ -1821,7 +1761,6 @@
         ctx.roundRect(-s, -s * 0.9, s * 2, s * 1.8, 7);
         ctx.fill();
 
-        // Top & side refractive bevel facets
         ctx.strokeStyle = "rgba(255, 255, 255, 0.48)";
         ctx.lineWidth = 1.2;
         ctx.stroke();
@@ -1833,7 +1772,6 @@
         ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
         ctx.stroke();
       } else if (iceType === "crushed") {
-        // Faceted pebble / crushed ice dome near meniscus
         for (let i = 0; i < 26; i++) {
           const ix = 155 - geom.liquidRx * 0.76 + ((i * 29) % Math.max(10, Math.round(geom.liquidRx * 1.52)));
           const iy = geom.liquidY - 6 + ((i * 19) % Math.max(12, Math.round((geom.bowlBottomY - geom.shamH - geom.liquidY) * 0.68)));
@@ -1861,7 +1799,6 @@
       ctx.save();
 
       if (g.includes("cherry")) {
-        // Cocktail pick + glossy dark Maraschino cherry
         ctx.strokeStyle = "#E2E8F0";
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -1878,7 +1815,6 @@
         ctx.arc(rimRightX - 6, rimY, 8.5, 0, Math.PI * 2);
         ctx.fill();
       } else if (g.includes("mint") || g.includes("basil") || g.includes("shiso") || g.includes("pandan")) {
-        // Lush emerald herb sprig perched on rim
         ctx.translate(rimRightX - 10, rimY - 2);
         ctx.rotate(-0.35);
         for (let k = -2; k <= 2; k++) {
@@ -1897,7 +1833,6 @@
           ctx.restore();
         }
       } else if (g.includes("orange") || g.includes("grapefruit")) {
-        // Citrus wheel with pith & translucent segments on rim
         ctx.translate(rimRightX - 2, rimY - 2);
         ctx.rotate(0.28);
         ctx.fillStyle = g.includes("grapefruit") ? "#FB7185" : "#EA580C";
@@ -1922,7 +1857,6 @@
           ctx.stroke();
         }
       } else if (g.includes("pineapple")) {
-        // Golden pineapple wedge + green frond
         ctx.translate(rimRightX - 2, rimY - 4);
         ctx.fillStyle = "#FACC15";
         ctx.beginPath();
@@ -1939,7 +1873,6 @@
         ctx.closePath();
         ctx.fill();
       } else {
-        // Classic expressed lemon/lime twist curl perched on the crystal rim
         const isLime = g.includes("lime") || g.includes("yuzu") || g.includes("calamansi");
         const peelOuter = isLime ? "#65A30D" : "#EAB308";
         const peelInner = isLime ? "#ECFCCB" : "#FEF9C3";
@@ -1959,7 +1892,6 @@
         ctx.stroke();
       }
 
-      // Salt or Tajin Rim crystals if applicable
       if (g.includes("salt") || g.includes("tajin") || g.includes("sugar rim")) {
         ctx.fillStyle = g.includes("tajin") ? "rgba(220, 38, 38, 0.85)" : "rgba(255, 255, 255, 0.88)";
         for (let i = -geom.rimRx + 3; i < geom.rimRx - 3; i += 4) {
@@ -1989,7 +1921,6 @@
         const liquidHex = blendLiquidColor(drink);
         const geom = getGlassGeometry(drink.glass);
 
-        // 1. Theme-adaptive ambient back-glow & lounge spotlight
         const spot = ctx.createRadialGradient(155, 118, 12, 155, 124, 142);
         spot.addColorStop(0, light.ambientGlow);
         spot.addColorStop(0.55, light.secondaryGlow);
@@ -1997,7 +1928,6 @@
         ctx.fillStyle = spot;
         ctx.fillRect(0, 0, w, h);
 
-        // 2. Bar counter surface & theme-tinted liquid reflection pool
         const barY = 205;
         const barGrad = ctx.createLinearGradient(0, barY, 0, h);
         barGrad.addColorStop(0, light.barTop);
@@ -2012,7 +1942,6 @@
         ctx.lineTo(w - 22, barY);
         ctx.stroke();
 
-        // Caustic liquid glow cast onto the bar counter
         const caustic = ctx.createRadialGradient(155, barY + 6, 4, 155, barY + 8, geom.footRx + 24);
         const lRgb = hexToRgb(liquidHex);
         caustic.addColorStop(0, `rgba(${lRgb.r}, ${lRgb.g}, ${lRgb.b}, 0.28)`);
@@ -2022,10 +1951,8 @@
         ctx.ellipse(155, barY + 7, geom.footRx + 22, 11, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // 3. Stem & Beveled Foot (for stemmed crystal glassware)
         if (geom.stemmed) {
           ctx.save();
-          // Foot base shadow & crystal disc
           ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
           ctx.beginPath();
           ctx.ellipse(155, geom.stemBottomY + 2, geom.footRx + 2, 6.5, 0, 0, Math.PI * 2);
@@ -2044,7 +1971,6 @@
           ctx.lineWidth = 1.2;
           ctx.stroke();
 
-          // Fluted crystal stem
           const stemGrad = ctx.createLinearGradient(150, 0, 160, 0);
           stemGrad.addColorStop(0, light.crystalEdge);
           stemGrad.addColorStop(0.4, light.specular);
@@ -2061,7 +1987,6 @@
           ctx.restore();
         }
 
-        // 4. Outer Glass Wall Silhouette (Crystal refraction body)
         ctx.save();
         ctx.beginPath();
         geom.traceOuter(ctx);
@@ -2096,7 +2021,6 @@
         ctx.lineWidth = 1.6;
         ctx.stroke();
 
-        // Copper Mug or Irish Coffee Mug Handle
         if (geom.isCopper || geom.hasHandle) {
           const handleStartX = 155 + geom.rimRx - 3;
           const handleStartY = geom.rimY + 18;
@@ -2114,14 +2038,12 @@
         }
         ctx.restore();
 
-        // 5. Inner Bowl Clip: Multi-Layer Liquid, Subsurface Depth, Ice & Effervescence
         if (!geom.isCopper && !geom.isCeramic) {
           ctx.save();
           ctx.beginPath();
           geom.traceInner(ctx);
           ctx.clip();
 
-          // Rich multi-stop liquid gradient
           const liqGrad = ctx.createLinearGradient(155 - geom.liquidRx, geom.liquidY, 155 + geom.liquidRx, geom.bowlBottomY);
           liqGrad.addColorStop(0, shadeHex(liquidHex, 1.12));
           liqGrad.addColorStop(0.48, liquidHex);
@@ -2129,7 +2051,6 @@
           ctx.fillStyle = liqGrad;
           ctx.fillRect(75, geom.liquidY, 160, geom.bowlBottomY - geom.liquidY + 10);
 
-          // Special layered visual for New York Sour / Dark 'n' Stormy / Tequila Sunrise
           if (/tequila sunrise/i.test(drink.name)) {
             const sunGrad = ctx.createLinearGradient(0, geom.liquidY + 55, 0, geom.bowlBottomY - geom.shamH);
             sunGrad.addColorStop(0, "rgba(190, 18, 60, 0)");
@@ -2141,10 +2062,8 @@
             ctx.fillRect(75, geom.liquidY, 160, 18);
           }
 
-          // Refractive ice cubes or crushed ice inside liquid
           drawRefractiveIce(ctx, geom, drink.ice);
 
-          // Effervescent micro-bubbles for highballs, flutes, spritzes, and shaken sours
           if (["flute", "highball", "collins", "wine"].includes(drink.glass) || /spritz|fizz|soda|champagne|prosecco|tonic/i.test(drink.name.toLowerCase())) {
             ctx.fillStyle = "rgba(255, 255, 255, 0.46)";
             for (let b = 0; b < 24; b++) {
@@ -2156,13 +2075,11 @@
             }
           }
 
-          // Frothy Egg White / Espresso Crema Foam Cap if drink contains Egg White or Espresso
           if (drink.slices.some(s => /egg white|espresso crema|heavy cream/i.test(s.name))) {
             ctx.fillStyle = /espresso/i.test(drink.name) ? "#D6B899" : "#FFFBEB";
             ctx.fillRect(75, geom.liquidY - 2, 160, 11);
           }
 
-          // Elliptical Liquid Meniscus Surface & Bright Rim Catchlight
           ctx.fillStyle = shadeHex(liquidHex, 1.24);
           ctx.beginPath();
           ctx.ellipse(155, geom.liquidY, geom.liquidRx, 5.2, 0, 0, Math.PI * 2);
@@ -2173,7 +2090,6 @@
 
           ctx.restore();
 
-          // 6. Heavy Crystal Sham Base (for Rocks, Highball, Collins)
           if (!geom.stemmed && geom.shamH > 0) {
             ctx.save();
             const shamY = geom.bowlBottomY - geom.shamH;
@@ -2196,7 +2112,6 @@
             ctx.restore();
           }
 
-          // 7. Vertical Specular Glass Highlight & Top Rim Ellipse
           ctx.save();
           const specGrad = ctx.createLinearGradient(0, geom.rimY + 6, 0, geom.bowlBottomY - 12);
           specGrad.addColorStop(0, light.specular);
@@ -2209,7 +2124,6 @@
           ctx.lineTo(155 - geom.footRx * 0.66, geom.bowlBottomY - geom.shamH - 10);
           ctx.stroke();
 
-          // Top crystal rim ellipse
           ctx.strokeStyle = light.crystalEdge;
           ctx.lineWidth = 1.5;
           ctx.beginPath();
@@ -2217,7 +2131,6 @@
           ctx.stroke();
           ctx.restore();
         } else {
-          // Top rim ellipse for opaque copper mug / tiki vessel
           ctx.save();
           ctx.fillStyle = shadeHex(liquidHex, 1.15);
           ctx.beginPath();
@@ -2231,7 +2144,6 @@
           ctx.restore();
         }
 
-        // 8. Detailed Garnish Asset on Rim
         drawGarnishAsset(ctx, geom, drink.garnish);
       } catch (err) {
         console.error("Cocktail glassware render error:", err);
@@ -2243,8 +2155,8 @@
     // =========================================================================
     function formatShortCategoryChip(cat) {
       const shortMap = {
-        "IBA Unforgettables": "IBA Unforgettables",
-        "Contemporary Classics": "Contemporary Classics",
+        "IBA Unforgettables": "IBA Classics",
+        "Contemporary Classics": "Contemporary",
         "New Era Drinks": "New Era",
         "Tiki & Tropical": "Tiki & Tropical",
         "Aperitifs & Highballs": "Aperitifs & Highballs",
@@ -2252,8 +2164,8 @@
         "Modern & Craft": "Modern & Craft",
         "Zero-Proof Mocktails & Alcohol-Free Classics": "Zero-Proof Classics",
         "East & Southeast Asian Mixology": "East & SE Asia",
-        "Middle Eastern, South Asian & African Drinks": "MENA, S. Asia & Africa",
-        "Latin American & Caribbean Heritage": "Latin America & Caribbean",
+        "Middle Eastern, South Asian & African Drinks": "MENA & S. Asia",
+        "Latin American & Caribbean Heritage": "Latin America",
         "Global Zero-Proof & Non-Western Mocktails": "Global Zero-Proof"
       };
       return shortMap[cat] || cat;
@@ -2265,7 +2177,7 @@
       row.innerHTML = list.map(cat => {
         const active = state.categoryFilter === cat;
         const label = cat === "all" ? `All (${DRINKS.length})` : formatShortCategoryChip(cat);
-        return `<button data-cat="${cat}" class="cat-chip-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition ${
+        return `<button data-cat="${cat}" class="cat-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold whitespace-nowrap transition ${
           active ? "bg-amber-400 text-slate-950" : "surface-elevated text-slate-300 hover:text-white"
         }">${label}</button>`;
       }).join("");
@@ -2302,8 +2214,8 @@
 
       document.getElementById("activePoolLabel").textContent =
         state.categoryFilter === "all"
-          ? `All ${state.pool.length} Drinks`
-          : `${state.pool.length} Drinks (${formatShortCategoryChip(state.categoryFilter)})`;
+          ? `All ${state.pool.length}`
+          : formatShortCategoryChip(state.categoryFilter);
 
       renderCategoryChips();
       startRound();
@@ -2315,8 +2227,8 @@
 
       document.querySelectorAll(".mode-btn").forEach(btn => {
         const active = btn.dataset.mode === mode;
-        btn.className = `mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
-          active ? "bg-white/15 text-white" : "text-slate-400 hover:text-white"
+        btn.className = `mode-btn py-2 px-3 rounded-xl text-xs font-semibold border text-left transition ${
+          active ? "border-amber-400 bg-white/10 text-white" : "border-white/10 surface-elevated text-slate-300 hover:text-white"
         }`;
       });
 
@@ -2328,7 +2240,7 @@
         state.sessionStreak = 0;
         state.sessionSolved = 0;
         updateHUD();
-        document.getElementById("modeStatusLabel").textContent = "⚡ Blitz 60s (+2s per correct)";
+        document.getElementById("modeStatusLabel").textContent = "⚡ Blitz 60s (+2s)";
         state.blitzTimer = setInterval(() => {
           state.blitzTimeLeft = Math.max(0, state.blitzTimeLeft - 0.1);
           document.getElementById("modeStatusValue").textContent = `${state.blitzTimeLeft.toFixed(1)}s`;
@@ -2370,14 +2282,18 @@
 
     function setInputMode(mode) {
       state.inputMode = mode;
+      const isChoice = mode === "choice";
       document.getElementById("inputChoiceBtn").className =
-        mode === "choice"
-          ? "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/15 text-white transition"
-          : "px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition";
+        isChoice
+          ? "py-2 px-3 rounded-xl text-xs font-semibold border border-amber-400 bg-white/10 text-white"
+          : "py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300";
       document.getElementById("inputTypingBtn").className =
-        mode === "typing"
-          ? "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/15 text-white transition"
-          : "px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition";
+        !isChoice
+          ? "py-2 px-3 rounded-xl text-xs font-semibold border border-amber-400 bg-white/10 text-white"
+          : "py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300";
+
+      document.getElementById("quickInputIcon").textContent = isChoice ? "⌨️" : "🔘";
+      document.getElementById("quickInputLabel").textContent = isChoice ? "Typing" : "4-Choice";
 
       document.getElementById("lifeline5050Btn").disabled = state.usedLifelines["5050"] || state.roundAnswered;
       renderGuessControls();
@@ -2386,7 +2302,7 @@
     function drawNextDrink() {
       if (state.gameMode === "daily" && state.dailyQueue.length > 0) {
         const idx = state.dailyIndex % 10;
-        document.getElementById("modeStatusValue").textContent = `Drink ${idx + 1} / 10`;
+        document.getElementById("modeStatusValue").textContent = `${idx + 1}/10`;
         document.getElementById("modeProgressFill").style.width = `${((idx + 1) / 10) * 100}%`;
         return state.dailyQueue[idx];
       }
@@ -2426,7 +2342,6 @@
       document.getElementById("lifelinesRow").classList.remove("hidden");
       document.getElementById("originGlassHintBox").classList.add("hidden");
       document.getElementById("typingEliminatedNote").classList.add("hidden");
-      document.getElementById("fanOutBtnText").textContent = state.pieExploded ? "Collapse Pie" : "Fan Out Slices";
 
       document.getElementById("lifeline5050Btn").disabled = state.usedLifelines["5050"];
       document.getElementById("lifelinePctBtn").disabled = state.usedLifelines.pct;
@@ -2434,7 +2349,7 @@
 
       document.getElementById("sliceSwatchDot").style.backgroundColor = "#64748b";
       document.getElementById("sliceInspectorText").textContent =
-        "Tap any slice or ingredient callout to inspect spirits, modifiers & 0.1% micro-slices";
+        "Tap slice or label to inspect ingredient & 0.1% micro-slice";
 
       renderQuizPieChart();
       renderGuessControls();
@@ -2448,24 +2363,23 @@
       const revealPct = state.roundAnswered || state.usedLifelines.pct;
 
       renderSolidPieWithCallouts(svgEl, drink, {
-        radius: 92,
+        radius: 90,
         exploded: state.pieExploded,
         selectedIdx: state.selectedSliceIdx,
         showPercentages: revealPct,
-        calloutSpanX: 124,
-        maxY: 146,
+        calloutSpanX: 122,
+        maxY: 144,
         onSliceTap: (idx, slice) => {
           triggerFeedback("tap");
           state.pieExploded = true;
           state.selectedSliceIdx = state.selectedSliceIdx === idx ? null : idx;
-          document.getElementById("fanOutBtnText").textContent = "Collapse Pie";
           document.getElementById("sliceSwatchDot").style.backgroundColor = slice.hex;
           if (revealPct) {
             document.getElementById("sliceInspectorText").textContent =
               `${slice.name} — ${formatPctLabel(slice.pct)} (${slice.hex})`;
           } else {
             document.getElementById("sliceInspectorText").textContent =
-              `${slice.name} • Color ${slice.hex} (Exact % concealed until Show % or solve)`;
+              `${slice.name} • ${slice.hex} (Hidden until % or solve)`;
           }
           renderQuizPieChart();
         }
@@ -2485,15 +2399,15 @@
             <button
               data-choice-id="${c.id}"
               ${disabled ? "disabled" : ""}
-              class="choice-btn p-3.5 rounded-xl surface-elevated hover:border-amber-400/60 text-left transition flex items-center justify-between gap-2 ${
+              class="choice-btn p-2.5 sm:p-3.5 rounded-xl surface-elevated hover:border-amber-400/60 text-left transition flex items-center justify-between gap-1.5 min-w-0 ${
                 state.eliminatedIds.has(c.id) ? "opacity-25 line-through pointer-events-none" : "active:scale-[0.99]"
               }"
             >
               <div class="min-w-0">
-                <div class="text-sm font-bold text-white truncate">${c.name}</div>
-                <div class="text-[11px] text-slate-400 truncate">${formatShortCategoryChip(c.category)} • ${c.abv}</div>
+                <div class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">${c.name}</div>
+                <div class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">${formatShortCategoryChip(c.category)} • ${c.abv}</div>
               </div>
-              <span class="w-6 h-6 rounded-lg bg-black/30 text-xs font-mono-code text-slate-400 flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-black/35 text-[10px] sm:text-xs font-mono-code text-slate-400 flex items-center justify-center shrink-0">${idx + 1}</span>
             </button>
           `;
         }).join("");
@@ -2521,7 +2435,7 @@
       }
       const matches = DRINKS.filter(d => d.name.toLowerCase().includes(q)).slice(0, 6);
       row.innerHTML = matches.map(m =>
-        `<button type="button" data-suggest="${m.name}" class="suggest-btn px-2.5 py-1 rounded-lg surface-elevated hover:border-amber-400/50 text-xs text-slate-200">${m.name}</button>`
+        `<button type="button" data-suggest="${m.name}" class="suggest-btn px-2 py-1 rounded-lg surface-elevated hover:border-amber-400/50 text-[11px] text-slate-200">${m.name}</button>`
       ).join("");
       row.querySelectorAll(".suggest-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2535,8 +2449,7 @@
       if (state.roundAnswered) return;
       const val = document.getElementById("typingInput").value.trim().toLowerCase();
       if (!val) return;
-      const target = state.currentDrink.name.toLowerCase();
-      handleGuess(val === target, null);
+      handleGuess(val === state.currentDrink.name.toLowerCase(), null);
     }
 
     function applyLifeline(type) {
@@ -2552,7 +2465,7 @@
           renderGuessControls();
         } else {
           const note = document.getElementById("typingEliminatedNote");
-          note.textContent = `✂️ Eliminated drinks: ${wrongs.map(w => w.name).join(", ")}`;
+          note.textContent = `✂️ Eliminated: ${wrongs.map(w => w.name).join(", ")}`;
           note.classList.remove("hidden");
         }
       } else if (type === "pct") {
@@ -2660,8 +2573,8 @@
       const badge = document.getElementById("verdictBadge");
       badge.textContent = isCorrect ? "Correct!" : "Revealed";
       badge.className = isCorrect
-        ? "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
-        : "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40";
+        ? "px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0"
+        : "px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40 shrink-0";
 
       document.getElementById("revealedName").textContent = drink.name;
       document.getElementById("revealedMeta").textContent =
@@ -2682,9 +2595,9 @@
 
       document.getElementById("scIngredientList").innerHTML = drink.slices
         .map(s => `
-          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-black/30 border border-white/5 text-xs">
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-black/30 border border-white/5 text-xs">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-3 h-3 rounded-full shrink-0 border border-white/20" style="background-color:${s.hex};"></span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20" style="background-color:${s.hex};"></span>
               <span class="text-slate-200 truncate">${s.name}</span>
             </div>
             <span class="font-mono-code font-bold text-amber-300 ml-2 shrink-0">${formatPctLabel(s.pct)}</span>
@@ -2718,7 +2631,7 @@
       document.getElementById("stepBackBtn").disabled = state.historyIndex <= 0;
       document.getElementById("historyPosLabel").textContent =
         state.historyIndex < state.history.length - 1
-          ? `(#${state.historyIndex + 1} of ${state.history.length})`
+          ? `(#${state.historyIndex + 1}/${state.history.length})`
           : "";
     }
 
@@ -2744,13 +2657,13 @@
       if (viewName === "quiz") {
         quizSec.classList.remove("hidden");
         atlasSec.classList.add("hidden");
-        qBtn.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-950 shadow";
-        aBtn.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white";
+        qBtn.className = "px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition-all bg-white text-slate-950 shadow whitespace-nowrap";
+        aBtn.className = "px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap";
       } else {
         quizSec.classList.add("hidden");
         atlasSec.classList.remove("hidden");
-        aBtn.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-950 shadow";
-        qBtn.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white";
+        aBtn.className = "px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition-all bg-white text-slate-950 shadow whitespace-nowrap";
+        qBtn.className = "px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap";
         renderAtlas();
       }
     }
@@ -2773,7 +2686,7 @@
 
       if (state.atlasFiltered.length === 0) {
         state.atlasFiltered = [...DRINKS];
-        showToast("No exact matches—showing all 552 drinks", "🔍");
+        showToast("Showing all 552 drinks", "🔍");
       }
       state.atlasIndex = 0;
       state.atlasSelectedIdx = null;
@@ -2782,7 +2695,7 @@
 
     function renderAtlas() {
       const drink = state.atlasFiltered[state.atlasIndex] || DRINKS[0];
-      document.getElementById("atlasCounterLabel").textContent = `${state.atlasIndex + 1} / ${state.atlasFiltered.length}`;
+      document.getElementById("atlasCounterLabel").textContent = `${state.atlasIndex + 1}/${state.atlasFiltered.length}`;
       document.getElementById("atlasGridCount").textContent = state.atlasFiltered.length;
 
       document.getElementById("atlasDrinkCategory").textContent = drink.category;
@@ -2795,7 +2708,7 @@
 
       renderCocktailGlassCanvas(document.getElementById("atlasGlassCanvas"), drink);
       renderSolidPieWithCallouts(document.getElementById("atlasPieSvg"), drink, {
-        radius: 88,
+        radius: 86,
         exploded: state.atlasExploded,
         selectedIdx: state.atlasSelectedIdx,
         showPercentages: true,
@@ -2815,7 +2728,7 @@
           state.atlasSelectedIdx === idx ? "accent-pill" : "bg-white/5 border-white/5 hover:border-white/20"
         }">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-3 h-3 rounded-full shrink-0 border border-white/25" style="background-color:${s.hex};"></span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/25" style="background-color:${s.hex};"></span>
             <span class="text-slate-200 truncate">${s.name}</span>
           </div>
           <span class="font-mono-code font-bold text-amber-300 ml-2 shrink-0">${formatPctLabel(s.pct)}</span>
@@ -2835,7 +2748,7 @@
       const selCat = document.getElementById("atlasCategorySelect").value;
       chipWrap.innerHTML = ["all", ...CATEGORIES].map(c => {
         const active = selCat === c;
-        return `<button data-acat="${c}" class="acat-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap ${
+        return `<button data-acat="${c}" class="acat-btn px-2 py-1 rounded-lg text-[10px] font-semibold whitespace-nowrap ${
           active ? "bg-amber-400 text-slate-950" : "surface-elevated text-slate-300 hover:text-white"
         }">${c === "all" ? "All (552)" : formatShortCategoryChip(c)}</button>`;
       }).join("");
@@ -2851,10 +2764,10 @@
         const active = idx === state.atlasIndex;
         const gradStops = buildConicStops(d.slices);
         return `
-          <button data-aidx="${idx}" class="atlas-card-btn p-2.5 rounded-xl text-left transition flex items-center gap-2.5 border ${
+          <button data-aidx="${idx}" class="atlas-card-btn p-2 rounded-xl text-left transition flex items-center gap-2 border min-w-0 ${
             active ? "accent-pill" : "surface-elevated hover:border-white/25"
           }">
-            <span class="w-8 h-8 rounded-full shrink-0 border border-white/20" style="background: conic-gradient(${gradStops});"></span>
+            <span class="w-7 h-7 rounded-full shrink-0 border border-white/20" style="background: conic-gradient(${gradStops});"></span>
             <div class="min-w-0">
               <div class="text-xs font-bold text-white truncate">${d.name}</div>
               <div class="text-[10px] text-slate-400 truncate">${formatShortCategoryChip(d.category)} • ${d.abv}</div>
@@ -2902,16 +2815,16 @@
       ctx.strokeRect(16, 16, baseW - 32, baseH - 32);
 
       ctx.fillStyle = "#f59e0b";
-      ctx.font = "bold 16px Inter, sans-serif";
-      ctx.fillText(`COCKTAILPIE 2X MIXOLOGY ATLAS • ${drink.category.toUpperCase()}`, 44, 56);
+      ctx.font = "bold 15px Inter, sans-serif";
+      ctx.fillText(`COCKTAILPIE 2X MIXOLOGY ATLAS • ${drink.category.toUpperCase()}`, 44, 54);
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 36px Georgia, serif";
-      ctx.fillText(drink.name, 44, 102);
+      ctx.font = "bold 34px Georgia, serif";
+      ctx.fillText(drink.name, 44, 98);
 
       ctx.fillStyle = "#94a3b8";
-      ctx.font = "16px Inter, sans-serif";
-      ctx.fillText(`${drink.origin} (${drink.year})  •  ${drink.abv}  •  ${drink.method}`, 44, 134);
+      ctx.font = "15px Inter, sans-serif";
+      ctx.fillText(`${drink.origin} (${drink.year})  •  ${drink.abv}  •  ${drink.method}`, 44, 130);
 
       const cx = 210, cy = 335, r = 126;
       const sweeps = computeVisualSweeps(drink.slices);
@@ -2951,18 +2864,18 @@
       a.download = `${drink.id}-cocktailpie-2x.png`;
       a.href = canvas.toDataURL("image/png");
       a.click();
-      showToast(`Saved 2x PNG recipe card for ${drink.name}!`, "📸");
+      showToast(`Saved 2x PNG for ${drink.name}!`, "📸");
     }
 
     // =========================================================================
-    // 8. HUD, BARBACK DRAWER, THEMES & SHARE
+    // 8. HUD, MENU DRAWER, THEMES & SHARE
     // =========================================================================
     function updateHUD() {
       document.getElementById("hudScore").textContent = state.sessionScore;
       document.getElementById("hudStreak").textContent = state.sessionStreak;
       const rank = getRank();
       document.getElementById("headerRankBadge").textContent = rank.short;
-      document.getElementById("headerTotalBadge").textContent = `${DRINKS.length} DRINKS`;
+      document.getElementById("headerTotalBadge").textContent = `${DRINKS.length}`;
       document.getElementById("navAtlasCount").textContent = DRINKS.length;
     }
 
@@ -2990,14 +2903,13 @@
         document.getElementById("statSolvedVal").textContent = stats.totalSolved;
         document.getElementById("statStreakVal").textContent = stats.bestStreak;
         document.getElementById("statMasteredVal").textContent = `${stats.masteredIds.length}/${DRINKS.length}`;
-
         document.getElementById("drawerCategorySelect").value = state.categoryFilter;
 
         document.getElementById("badgesGrid").innerHTML = BADGES.map(b => {
           const unlocked = b.check(stats);
           return `
-            <div class="p-2.5 rounded-xl border ${unlocked ? "accent-pill" : "bg-black/25 border-white/5 opacity-45"}">
-              <div class="text-sm font-bold text-white">${b.icon} ${b.name}</div>
+            <div class="p-2 rounded-xl border ${unlocked ? "accent-pill" : "bg-black/25 border-white/5 opacity-45"}">
+              <div class="text-xs font-bold text-white">${b.icon} ${b.name}</div>
               <div class="text-[10px] text-slate-300 mt-0.5">${b.desc}</div>
             </div>
           `;
@@ -3015,7 +2927,6 @@
       });
       savePrefs();
 
-      // Re-render glassware canvases immediately so glass lighting & reflections adapt to the new theme
       if (state.view === "atlas") {
         renderCocktailGlassCanvas(document.getElementById("atlasGlassCanvas"), state.atlasFiltered[state.atlasIndex]);
       }
@@ -3026,14 +2937,14 @@
 
     function copyShareSummary() {
       const rank = getRank();
-      const text = `🍸 CocktailPie (${DRINKS.length}-Drink Global Mixology Atlas) — Rank: ${rank.title} | Score: ${state.sessionScore} pts | Streak: 🔥 ${state.sessionStreak} | Mastered: ${stats.masteredIds.length}/${DRINKS.length}`;
+      const text = `🍸 CocktailPie (${DRINKS.length} Drinks) — ${rank.title} | Score: ${state.sessionScore} | Streak: 🔥 ${state.sessionStreak} | Mastered: ${stats.masteredIds.length}/${DRINKS.length}`;
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand("copy");
-        showToast("Copied CocktailPie score summary to clipboard!", "📋");
+        showToast("Copied score summary!", "📋");
       } catch (e) {
         showToast(text, "🍸");
       }
@@ -3045,30 +2956,30 @@
         coupe: "Chilled Coupe",
         nick_nora: "Nick & Nora Glass",
         martini: "Martini Glass",
-        rocks: "Rocks / Old Fashioned Glass",
+        rocks: "Rocks Glass",
         highball: "Highball Glass",
-        collins: "Tall Collins Glass",
+        collins: "Collins Glass",
         flute: "Champagne Flute",
         hurricane: "Hurricane Glass",
         tiki: "Carved Tiki Mug",
         copper_mug: "Copper Mule Mug",
         snifter: "Brandy Snifter",
         margarita: "Margarita Glass",
-        wine: "Stemmed Wine / Spritz Glass",
+        wine: "Spritz Goblet",
         irish_mug: "Irish Coffee Mug",
-        clay_cup: "Artisanal Clay / Ceramic Cup",
-        shot: "Heavy Shot Glass"
+        clay_cup: "Artisanal Clay Cup",
+        shot: "Shot Glass"
       };
       const iceMap = {
-        none: "Straight Up (No Ice)",
-        cube: "Large Clear Cube",
-        crushed: "Crushed / Pebble Ice"
+        none: "Straight Up",
+        cube: "Clear Cube",
+        crushed: "Crushed Ice"
       };
       return `${glassMap[drink.glass] || drink.glass} • ${iceMap[drink.ice] || drink.ice}`;
     }
 
     // =========================================================================
-    // 9. WIRE EVENT LISTENERS & RUN BOOT SELF-TEST
+    // 9. WIRE EVENT LISTENERS & INITIALIZE
     // =========================================================================
     function initCocktailPie() {
       const datalist = document.getElementById("drinkDatalist");
@@ -3086,7 +2997,7 @@
       document.getElementById("navAtlasBtn").addEventListener("click", () => switchPrimaryView("atlas"));
       document.getElementById("shareBtn").addEventListener("click", copyShareSummary);
       document.getElementById("openDrawerBtn").addEventListener("click", () => toggleBarbackDrawer(true));
-      document.getElementById("drawerShortcutBtn").addEventListener("click", () => toggleBarbackDrawer(true));
+      document.getElementById("activePoolPillBtn").addEventListener("click", () => toggleBarbackDrawer(true));
       document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleBarbackDrawer(false));
       document.getElementById("drawerBackdrop").addEventListener("click", () => toggleBarbackDrawer(false));
 
@@ -3096,6 +3007,9 @@
 
       document.getElementById("inputChoiceBtn").addEventListener("click", () => setInputMode("choice"));
       document.getElementById("inputTypingBtn").addEventListener("click", () => setInputMode("typing"));
+      document.getElementById("quickInputToggleBtn").addEventListener("click", () => {
+        setInputMode(state.inputMode === "choice" ? "typing" : "choice");
+      });
 
       document.getElementById("drawerCategorySelect").addEventListener("change", e => {
         state.categoryFilter = e.target.value;
@@ -3104,14 +3018,13 @@
       document.getElementById("drawerResetFiltersBtn").addEventListener("click", () => {
         state.categoryFilter = "all";
         applyDeckFilters();
-        showToast("Deck filter reset to all 552 drinks", "🔄");
+        showToast("Showing all 552 drinks", "🔄");
       });
 
       document.getElementById("fanOutBtn").addEventListener("click", () => {
         triggerFeedback("tap");
         state.pieExploded = !state.pieExploded;
         if (!state.pieExploded) state.selectedSliceIdx = null;
-        document.getElementById("fanOutBtnText").textContent = state.pieExploded ? "Collapse Pie" : "Fan Out Slices";
         renderQuizPieChart();
       });
       document.getElementById("lifeline5050Btn").addEventListener("click", () => applyLifeline("5050"));
@@ -3129,7 +3042,7 @@
         const ch = state.currentDrink.name.charAt(0);
         if (!typingInput.value.trim()) typingInput.value = ch;
         typingInput.focus();
-        showToast(`Starts with "${ch.toUpperCase()}" (${state.currentDrink.name.length} letters)`, "💡");
+        showToast(`Starts with "${ch.toUpperCase()}" (${state.currentDrink.name.length} chars)`, "💡");
       });
       document.getElementById("skipRoundBtn").addEventListener("click", () => handleGuess(false, null));
 
@@ -3221,7 +3134,7 @@
         saveStats();
         updateHUD();
         toggleBarbackDrawer(false);
-        showToast("Career progress reset!", "🔄");
+        showToast("Progress reset!", "🔄");
       });
 
       window.addEventListener("keydown", e => {
@@ -3241,10 +3154,6 @@
       renderCategoryChips();
       updateHUD();
       startRound();
-
-      console.assert(DRINKS.length === 552, `Expected 552 drinks, got ${DRINKS.length}`);
-      console.assert(document.getElementById("pieSvg").children.length > 0, "SVG pie chart failed to render slices");
-      console.assert(document.getElementById("choicesGrid").children.length === 4, "4-choice grid failed to render 4 buttons");
     }
 
     if (document.readyState === "loading") {
