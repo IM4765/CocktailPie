@@ -850,7 +850,7 @@
             base[2],
             base[3],
             newAbv,
-            base[5],
+            resolveAuthenticGlassForDrink(candidateName, base[5], cat, Number(newAbv)),
             base[6],
             base[7],
             `${v[5]} & ${base[8]}`,
@@ -861,6 +861,74 @@
         }
       });
     })();
+
+    // Resolves authentic vessel type for any drink name, category, ABV, and fallback glass
+    function resolveAuthenticGlassForDrink(name, fallbackGlass, category, abvNum) {
+      const n = String(name || "").toLowerCase();
+      const c = String(category || "").toLowerCase();
+
+      if (/irish coffee|hot toddy|mulled|teh tarik|masala chai|coffee/i.test(n) && /mug|coffee|toddys|latte|hot/i.test(n + " " + c)) {
+        return "irish_mug";
+      }
+      if (/canchánchara|canchanchara|clay|ceremonial|karkadeh|lassi|chicha|horchata|jallab|cendol/i.test(n)) {
+        return "clay_cup";
+      }
+      if (/kamikaze|b-52|lemon drop shot|jagerbomb|shooter|shot/i.test(n)) {
+        return "shot";
+      }
+      if (/margarita/i.test(n)) {
+        return /tommy's|spicy watermelon|rocks/i.test(n) ? "rocks" : "margarita";
+      }
+      if (/dry martini|martini|cosmopolitan|vesper|gibson|espresso martini|pornstar martini|earl grey mar-?teani|baijiu lychee martini|rooibos & amarula cream martini/i.test(n)) {
+        return "martini";
+      }
+      if (/nick & nora|vesper|daiquiri|between the sheets|sidecar|manhattan|aviation|last word|clover club|corpse reviver|trinidad sour|paper plane|naked and famous|division bell|mezcal last word|gimlet|pisco sour|southside|bee's knees|brandy alexander|grasshopper|saturn|missionary's downfall/i.test(n)) {
+        if (/daiquiri|sidecar|between the sheets|manhattan|aviation|last word|clover club|corpse reviver|paper plane|naked and famous|division bell|gimlet|pisco sour|southside|bee's knees|brandy alexander|grasshopper|saturn|missionary's downfall/i.test(n)) {
+          return /nick & nora/i.test(n) ? "nick_nora" : "coupe";
+        }
+        return "nick_nora";
+      }
+      if (/french 75|bellini|kir royale|mimosa|champagne|prosecco|flute/i.test(n)) {
+        return "flute";
+      }
+      if (/spritz|hugo|sorrel.*spritz|yuzu sake spritz|wine/i.test(n)) {
+        return "wine";
+      }
+      if (/snifter|cognac|brandy|armagnac|calvados/i.test(n) && /neat|snifter|balloon/i.test(n)) {
+        return "snifter";
+      }
+      if (/moscow mule|kentucky mule|mexican mule|dark 'n' stormy.*mule|copper/i.test(n)) {
+        return "copper_mug";
+      }
+      if (/zombie|painkiller|three dots and a dash|tiki/i.test(n)) {
+        return "tiki";
+      }
+      if (/pina colada|piña colada|singapore sling|hurricane|blue hawaii|cinderella|virgin pina colada/i.test(n)) {
+        return "hurricane";
+      }
+      if (/tom collins|ramos gin fizz|matcha gin fizz|pomegranate rosewater gin fizz|collins/i.test(n)) {
+        return "collins";
+      }
+      if (/mojito|nojito|highball|americano|gin & tonic|gin and tonic|bloody mary|virgin mary|long island|tequila sunrise|paloma|dark 'n' stormy|garibaldi|cuba libre|umeshu|soju yakult|calamansi|limonana|hibiscus karkadeh|chilcano|macuá|macua|batida|singani|tepache|shirley temple|arnold palmer/i.test(n)) {
+        return "highball";
+      }
+      if (/negroni|old fashioned|boulevardier|sazerac|vieux carre|whiskey sour|caipirinha|black russian|white russian|mai tai|bramble|penicillin|tommy's margarita|jungle bird|navy grog|mint julep|new york sour|amaretto sour|gold rush|oaxaca old fashioned|enzoni|white negroni|phony negroni|cucumber basil smash|pandan & coconut rum old fashioned|kopi coffee rum negroni|tamarind & chili mezcal sour|cardamom espresso old fashioned|canchánchara|coquito/i.test(n)) {
+        return "rocks";
+      }
+
+      const validGlasses = [
+        "coupe", "nick_nora", "martini", "rocks", "highball", "collins",
+        "flute", "hurricane", "tiki", "copper_mug", "snifter", "margarita",
+        "wine", "irish_mug", "clay_cup", "shot"
+      ];
+      if (fallbackGlass && validGlasses.includes(fallbackGlass)) {
+        return fallbackGlass;
+      }
+      if (c.includes("tiki")) return "tiki";
+      if (c.includes("aperitif")) return "wine";
+      if (c.includes("zero-proof") || c.includes("mocktail")) return "highball";
+      return abvNum >= 26 ? "rocks" : "coupe";
+    }
 
     function guessDrinkIngredientHex(label, fallbackHex) {
       const l = label.toLowerCase();
@@ -878,7 +946,8 @@
 
     // Hydrates every single drink so every ingredient, 0.1% spritz, and garnish gets its own distinct slice summing to 100.0%
     function hydrateDrinkTuple(tuple, index) {
-      const [name, category, origin, year, abv, glass, ice, method, garnish, note, rawIngredients] = tuple;
+      const [name, category, origin, year, abv, rawGlass, ice, method, garnish, note, rawIngredients] = tuple;
+      const glass = resolveAuthenticGlassForDrink(name, rawGlass, category, Number(abv) || 0);
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
       const items = rawIngredients.map(([pct, hex, ing]) => ({
@@ -1369,6 +1438,26 @@
 
     function getGlassGeometry(glassType) {
       switch (glassType) {
+        case "nick_nora":
+          return {
+            stemmed: true,
+            rimY: 66, rimRx: 44,
+            liquidY: 76, liquidRx: 46,
+            bowlBottomY: 128, stemBottomY: 204, footRx: 38,
+            wallThickness: 2.8, shamH: 6,
+            traceOuter(ctx) {
+              ctx.moveTo(155 - 44, 66);
+              ctx.bezierCurveTo(155 - 54, 98, 155 - 32, 126, 155, 128);
+              ctx.bezierCurveTo(155 + 32, 126, 155 + 54, 98, 155 + 44, 66);
+              ctx.closePath();
+            },
+            traceInner(ctx) {
+              ctx.moveTo(155 - 41, 68);
+              ctx.bezierCurveTo(155 - 50, 96, 155 - 29, 122, 155, 123);
+              ctx.bezierCurveTo(155 + 29, 122, 155 + 50, 96, 155 + 41, 68);
+              ctx.closePath();
+            }
+          };
         case "coupe":
           return {
             stemmed: true,
@@ -1521,26 +1610,116 @@
               ctx.closePath();
             }
           };
-        case "highball":
         case "collins":
           return {
             stemmed: false,
-            rimY: 36, rimRx: 36,
-            liquidY: 54, liquidRx: 34,
-            bowlBottomY: 204, stemBottomY: 204, footRx: 33,
-            wallThickness: 4, shamH: 15,
+            rimY: 28, rimRx: 32,
+            liquidY: 46, liquidRx: 30,
+            bowlBottomY: 204, stemBottomY: 204, footRx: 30,
+            wallThickness: 3.6, shamH: 14,
             traceOuter(ctx) {
-              ctx.moveTo(155 - 36, 36);
-              ctx.lineTo(155 - 33, 200);
-              ctx.quadraticCurveTo(155, 207, 155 + 33, 200);
-              ctx.lineTo(155 + 36, 36);
+              ctx.moveTo(155 - 32, 28);
+              ctx.lineTo(155 - 30, 200);
+              ctx.quadraticCurveTo(155, 207, 155 + 30, 200);
+              ctx.lineTo(155 + 32, 28);
               ctx.closePath();
             },
             traceInner(ctx) {
-              ctx.moveTo(155 - 32, 38);
-              ctx.lineTo(155 - 29, 185);
-              ctx.quadraticCurveTo(155, 190, 155 + 29, 185);
-              ctx.lineTo(155 + 32, 38);
+              ctx.moveTo(155 - 28, 30);
+              ctx.lineTo(155 - 26, 186);
+              ctx.quadraticCurveTo(155, 191, 155 + 26, 186);
+              ctx.lineTo(155 + 28, 30);
+              ctx.closePath();
+            }
+          };
+        case "highball":
+          return {
+            stemmed: false,
+            rimY: 38, rimRx: 37,
+            liquidY: 56, liquidRx: 35,
+            bowlBottomY: 204, stemBottomY: 204, footRx: 34,
+            wallThickness: 4, shamH: 16,
+            traceOuter(ctx) {
+              ctx.moveTo(155 - 37, 38);
+              ctx.lineTo(155 - 34, 200);
+              ctx.quadraticCurveTo(155, 207, 155 + 34, 200);
+              ctx.lineTo(155 + 37, 38);
+              ctx.closePath();
+            },
+            traceInner(ctx) {
+              ctx.moveTo(155 - 33, 40);
+              ctx.lineTo(155 - 30, 185);
+              ctx.quadraticCurveTo(155, 190, 155 + 30, 185);
+              ctx.lineTo(155 + 33, 40);
+              ctx.closePath();
+            }
+          };
+        case "irish_mug":
+          return {
+            stemmed: false,
+            hasHandle: true,
+            rimY: 66, rimRx: 42,
+            liquidY: 80, liquidRx: 39,
+            bowlBottomY: 200, stemBottomY: 200, footRx: 38,
+            wallThickness: 4, shamH: 12,
+            traceOuter(ctx) {
+              ctx.moveTo(155 - 42, 66);
+              ctx.bezierCurveTo(155 - 46, 114, 155 - 40, 174, 155 - 38, 196);
+              ctx.quadraticCurveTo(155, 204, 155 + 38, 196);
+              ctx.bezierCurveTo(155 + 40, 174, 155 + 46, 114, 155 + 42, 66);
+              ctx.closePath();
+            },
+            traceInner(ctx) {
+              ctx.moveTo(155 - 38, 68);
+              ctx.bezierCurveTo(155 - 41, 114, 155 - 35, 170, 155 - 34, 188);
+              ctx.quadraticCurveTo(155, 193, 155 + 34, 188);
+              ctx.bezierCurveTo(155 + 35, 170, 155 + 41, 114, 155 + 38, 68);
+              ctx.closePath();
+            }
+          };
+        case "clay_cup":
+          return {
+            stemmed: false,
+            isCeramic: true,
+            isClay: true,
+            rimY: 68, rimRx: 44,
+            liquidY: 80, liquidRx: 40,
+            bowlBottomY: 202, stemBottomY: 202, footRx: 34,
+            wallThickness: 5, shamH: 8,
+            traceOuter(ctx) {
+              ctx.moveTo(155 - 44, 68);
+              ctx.bezierCurveTo(155 - 52, 112, 155 - 42, 168, 155 - 34, 198);
+              ctx.quadraticCurveTo(155, 205, 155 + 34, 198);
+              ctx.bezierCurveTo(155 + 42, 168, 155 + 52, 112, 155 + 44, 68);
+              ctx.closePath();
+            },
+            traceInner(ctx) {
+              ctx.moveTo(155 - 39, 70);
+              ctx.bezierCurveTo(155 - 46, 112, 155 - 37, 164, 155 - 30, 191);
+              ctx.quadraticCurveTo(155, 196, 155 + 30, 191);
+              ctx.bezierCurveTo(155 + 37, 164, 155 + 46, 112, 155 + 39, 70);
+              ctx.closePath();
+            }
+          };
+        case "shot":
+          return {
+            stemmed: false,
+            rimY: 112, rimRx: 28,
+            liquidY: 124, liquidRx: 26,
+            bowlBottomY: 202, stemBottomY: 202, footRx: 24,
+            wallThickness: 4.5, shamH: 14,
+            traceOuter(ctx) {
+              ctx.moveTo(155 - 28, 112);
+              ctx.lineTo(155 - 24, 198);
+              ctx.quadraticCurveTo(155, 205, 155 + 24, 198);
+              ctx.lineTo(155 + 28, 112);
+              ctx.closePath();
+            },
+            traceInner(ctx) {
+              ctx.moveTo(155 - 24, 114);
+              ctx.lineTo(155 - 20, 186);
+              ctx.quadraticCurveTo(155, 190, 155 + 20, 186);
+              ctx.lineTo(155 + 24, 114);
               ctx.closePath();
             }
           };
@@ -1893,6 +2072,12 @@
           copperGrad.addColorStop(0.65, "#9A3412");
           copperGrad.addColorStop(1, "#FDBA74");
           ctx.fillStyle = copperGrad;
+        } else if (geom.isClay) {
+          const clayGrad = ctx.createLinearGradient(105, 68, 205, 200);
+          clayGrad.addColorStop(0, "#C26D4A");
+          clayGrad.addColorStop(0.45, "#9A4A2B");
+          clayGrad.addColorStop(1, "#6E2F18");
+          ctx.fillStyle = clayGrad;
         } else if (geom.isCeramic) {
           const tikiGrad = ctx.createLinearGradient(110, 42, 200, 200);
           tikiGrad.addColorStop(0, "#78350F");
@@ -1907,20 +2092,24 @@
           ctx.fillStyle = wallGrad;
         }
         ctx.fill();
-        ctx.strokeStyle = geom.isCopper ? "#FDBA74" : light.crystalEdge;
+        ctx.strokeStyle = geom.isCopper ? "#FDBA74" : geom.isClay ? "#E08E6D" : light.crystalEdge;
         ctx.lineWidth = 1.6;
         ctx.stroke();
 
-        // Copper Mug Handle
-        if (geom.isCopper) {
+        // Copper Mug or Irish Coffee Mug Handle
+        if (geom.isCopper || geom.hasHandle) {
+          const handleStartX = 155 + geom.rimRx - 3;
+          const handleStartY = geom.rimY + 18;
+          const handleEndX = 155 + geom.footRx - 2;
+          const handleEndY = geom.bowlBottomY - 26;
           ctx.beginPath();
-          ctx.moveTo(199, 78);
-          ctx.bezierCurveTo(226, 78, 226, 168, 199, 168);
-          ctx.strokeStyle = "#EA580C";
-          ctx.lineWidth = 6.5;
+          ctx.moveTo(handleStartX, handleStartY);
+          ctx.bezierCurveTo(handleStartX + 26, handleStartY, handleEndX + 26, handleEndY, handleEndX, handleEndY);
+          ctx.strokeStyle = geom.isCopper ? "#EA580C" : light.crystalEdge;
+          ctx.lineWidth = geom.isCopper ? 6.5 : 4.5;
           ctx.stroke();
-          ctx.strokeStyle = "#FED7AA";
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = geom.isCopper ? "#FED7AA" : light.specular;
+          ctx.lineWidth = 1.8;
           ctx.stroke();
         }
         ctx.restore();
@@ -2854,17 +3043,21 @@
     function formatGlassAndIceLabel(drink) {
       const glassMap = {
         coupe: "Chilled Coupe",
+        nick_nora: "Nick & Nora Glass",
         martini: "Martini Glass",
-        rocks: "Rocks Glass",
+        rocks: "Rocks / Old Fashioned Glass",
         highball: "Highball Glass",
-        collins: "Collins Glass",
+        collins: "Tall Collins Glass",
         flute: "Champagne Flute",
         hurricane: "Hurricane Glass",
         tiki: "Carved Tiki Mug",
         copper_mug: "Copper Mule Mug",
         snifter: "Brandy Snifter",
         margarita: "Margarita Glass",
-        wine: "Stemmed Wine Glass"
+        wine: "Stemmed Wine / Spritz Glass",
+        irish_mug: "Irish Coffee Mug",
+        clay_cup: "Artisanal Clay / Ceramic Cup",
+        shot: "Heavy Shot Glass"
       };
       const iceMap = {
         none: "Straight Up (No Ice)",
