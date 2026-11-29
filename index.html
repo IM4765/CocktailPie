@@ -107,7 +107,6 @@
       transform: scale(0.97);
     }
 
-    /* Explicit SVG dimensions & aspect ratio so #pieSvg and #atlasPieSvg always render visibly */
     .pie-chart-svg {
       display: block;
       width: 100%;
@@ -118,13 +117,24 @@
       overflow: visible;
     }
 
-    .pie-slice-group,
-    .callout-group {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    /* Smooth SVG transforms around origin (0, 0) so slices fan out cleanly */
+    .pie-slice-group {
+      transform-box: view-box;
+      transform-origin: 0px 0px;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
       cursor: pointer;
     }
     .pie-slice-group:hover path {
-      filter: brightness(1.12);
+      filter: brightness(1.14);
+    }
+
+    .callout-group {
+      transition: opacity 0.2s ease;
+      cursor: pointer;
+    }
+    .callout-group polyline,
+    .callout-group circle {
+      transition: all 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .drawer-backdrop {
@@ -161,7 +171,7 @@
 
   <!-- Toast Banner -->
   <div id="toastBanner" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium shadow-2xl border border-white/15 bg-slate-900/95 text-white backdrop-blur-md flex items-center gap-2 max-w-[92vw]">
-    <span id="toastIcon">🍺</span>
+    <span id="toastIcon">🍸</span>
     <span id="toastText" class="truncate">Notification</span>
   </div>
 
@@ -173,7 +183,7 @@
         <button id="modalCloseBtn" class="w-8 h-8 rounded-lg surface-elevated text-slate-300 hover:text-white font-bold" aria-label="Close summary">✕</button>
       </div>
       <h2 id="modalTitle" class="font-serif-title text-3xl font-bold text-white">Time Up!</h2>
-      <p id="modalSubtitle" class="text-xs sm:text-sm text-slate-300">Here is your brewing grist &amp; ratio performance breakdown.</p>
+      <p id="modalSubtitle" class="text-xs sm:text-sm text-slate-300">Here is your mixology &amp; ratio performance breakdown.</p>
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="p-3 rounded-xl surface-elevated">
           <div class="text-[10px] uppercase text-slate-400">Score</div>
@@ -199,27 +209,27 @@
   <header class="sticky top-0 z-30 backdrop-blur-xl border-b border-white/10" style="background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent);">
     <div class="max-w-6xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
       <div class="flex items-center gap-2 min-w-0 shrink">
-        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl shrink-0 flex items-center justify-center border border-amber-400/35 bg-gradient-to-br from-amber-500/15 via-black/40 to-orange-500/15 shadow-md">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl shrink-0 flex items-center justify-center border border-amber-400/35 bg-gradient-to-br from-amber-500/15 via-black/40 to-rose-500/15 shadow-md">
           <svg class="w-5 h-5 sm:w-7 sm:h-7" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="beerPieEmblemGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <linearGradient id="cocktailPieEmblemGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FEF3C7"/>
                 <stop offset="50%" stop-color="#F59E0B"/>
-                <stop offset="100%" stop-color="#B45309"/>
+                <stop offset="100%" stop-color="#D97706"/>
               </linearGradient>
             </defs>
-            <circle cx="20" cy="20" r="15" stroke="url(#beerPieEmblemGrad)" stroke-width="1.4" stroke-opacity="0.65"/>
-            <path d="M 11 14 H 26 V 30 H 11 Z" fill="#F59E0B" fill-opacity="0.85" stroke="url(#beerPieEmblemGrad)" stroke-width="1.5"/>
-            <path d="M 10 14 C 10 10, 15 9, 18.5 11 C 21 9, 27 10, 27 14 Z" fill="#FFFBEB"/>
-            <path d="M 26 17 H 30 C 31.8 17, 32.5 25, 30 26.5 H 26" stroke="url(#beerPieEmblemGrad)" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="15" stroke="url(#cocktailPieEmblemGrad)" stroke-width="1.4" stroke-opacity="0.65"/>
+            <path d="M 11 12 H 29 L 20 22 Z" fill="#F59E0B" fill-opacity="0.85" stroke="url(#cocktailPieEmblemGrad)" stroke-width="1.5" stroke-linejoin="round"/>
+            <line x1="20" y1="22" x2="20" y2="31" stroke="url(#cocktailPieEmblemGrad)" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="14" y1="31" x2="26" y2="31" stroke="url(#cocktailPieEmblemGrad)" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="brand-wordmark font-bold text-xs sm:text-xl leading-none whitespace-nowrap">BEERPIE</h1>
+            <h1 class="brand-wordmark font-bold text-xs sm:text-xl leading-none whitespace-nowrap">COCKTAILPIE</h1>
             <span id="headerTotalBadge" class="hidden md:inline-flex text-[10px] font-mono-code uppercase tracking-wider px-1.5 py-0.5 rounded accent-pill">552</span>
           </div>
-          <p class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">552-Style Global Beer Ratio &amp; Brewing Color Atlas</p>
+          <p class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">552-Style Global Cocktail &amp; Mocktail Ratio Atlas</p>
         </div>
       </div>
 
@@ -229,18 +239,18 @@
         <button id="navAtlasBtn" class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">Atlas (<span id="navAtlasCount">552</span>)</button>
       </nav>
 
-      <!-- Share & Slide-Out Cellarhand Drawer Trigger -->
+      <!-- Share & Slide-Out Barback Drawer Trigger -->
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <button id="shareBtn" title="Share Progress" class="p-2 sm:p-2.5 rounded-xl surface-elevated hover:border-white/25 text-slate-200 transition active:scale-95" aria-label="Share">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
           </svg>
         </button>
-        <button id="openDrawerBtn" title="Cellarhand Drawer: Modes, SRM, Categories, Themes &amp; Badges" class="p-2 sm:p-2.5 rounded-xl surface-elevated hover:border-white/25 text-slate-200 transition active:scale-95 flex items-center gap-1.5" aria-label="Cellarhand Drawer">
+        <button id="openDrawerBtn" title="Barback Drawer: Modes, Units, Categories, Themes &amp; Badges" class="p-2 sm:p-2.5 rounded-xl surface-elevated hover:border-white/25 text-slate-200 transition active:scale-95 flex items-center gap-1.5" aria-label="Barback Drawer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
-          <span id="headerRankBadge" class="hidden lg:inline text-xs font-semibold text-amber-400">Cellarhand</span>
+          <span id="headerRankBadge" class="hidden lg:inline text-xs font-semibold text-amber-400">Barback</span>
         </button>
       </div>
     </div>
@@ -271,7 +281,7 @@
           <div class="flex items-center gap-1.5 text-xs font-mono-code">
             <span class="px-2.5 py-1 rounded-xl surface-elevated text-amber-400 font-semibold">★ <span id="hudScore">0</span></span>
             <span class="px-2.5 py-1 rounded-xl surface-elevated text-emerald-400 font-semibold">🔥 <span id="hudStreak">0</span></span>
-            <button id="activePoolPillBtn" title="Open Cellarhand Drawer" class="px-2.5 py-1 rounded-xl surface-elevated text-[11px] font-sans font-medium text-slate-300 hover:border-amber-400/50 truncate max-w-[148px] sm:max-w-[235px]">
+            <button id="activePoolPillBtn" title="Open Barback Drawer" class="px-2.5 py-1 rounded-xl surface-elevated text-[11px] font-sans font-medium text-slate-300 hover:border-amber-400/50 truncate max-w-[148px] sm:max-w-[235px]">
               <span id="activePoolLabel">All 552</span>
             </button>
           </div>
@@ -297,15 +307,15 @@
           <!-- Slice Inspector Pill -->
           <div id="sliceInspectorPill" class="mt-1 px-3 py-1 rounded-full surface-elevated text-xs flex items-center gap-2 text-slate-200 border border-white/10 max-w-full">
             <span id="sliceSwatchDot" class="w-2.5 h-2.5 rounded-full inline-block bg-slate-500 shrink-0"></span>
-            <span id="sliceInspectorText" class="truncate">Tap slice or label to inspect ingredient &amp; 0.1% micro-addition</span>
+            <span id="sliceInspectorText" class="truncate">Tap slice or label to inspect liquid, modifier, spritz &amp; 0.1% garnish</span>
           </div>
         </div>
 
-        <!-- Origin & Glass Lifeline Strip -->
-        <div id="originGlassHintBox" class="hidden p-2.5 rounded-xl accent-pill text-xs flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
-          <span>🌍 <strong id="hintOriginVal">—</strong></span>
-          <span>🍺 <strong id="hintGlassVal">—</strong></span>
-          <span>📊 <strong id="hintAbvSrmVal">—</strong></span>
+        <!-- Spirit & Glass Lifeline Strip -->
+        <div id="spiritGlassHintBox" class="hidden p-2.5 rounded-xl accent-pill text-xs flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+          <span>🥃 <strong id="hintSpiritVal">—</strong></span>
+          <span>🥂 <strong id="hintGlassVal">—</strong></span>
+          <span>🧊 <strong id="hintMethodVal">—</strong></span>
         </div>
 
         <!-- Lifelines Row -->
@@ -321,8 +331,8 @@
             <span class="hidden sm:inline text-[10px] text-slate-400 font-mono-code">-20</span>
           </button>
           <button id="lifelineGlassBtn" class="py-2 px-2 rounded-xl surface-elevated hover:border-amber-400/50 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1.5 transition disabled:opacity-35 disabled:pointer-events-none">
-            <span>🍺</span>
-            <span>Origin &amp; Glass</span>
+            <span>🥂</span>
+            <span>Spirit &amp; Glass</span>
             <span class="hidden sm:inline text-[10px] text-slate-400 font-mono-code">-20</span>
           </button>
         </div>
@@ -333,8 +343,8 @@
         <!-- Typing Mode Panel -->
         <div id="typingPanel" class="hidden space-y-2">
           <div class="flex gap-1.5 sm:gap-2">
-            <input id="typingInput" list="beerDatalist" type="text" autocomplete="off" placeholder="Type beer style name..." class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-amber-400" />
-            <datalist id="beerDatalist"></datalist>
+            <input id="typingInput" list="drinkDatalist" type="text" autocomplete="off" placeholder="Type cocktail or mocktail name..." class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-amber-400" />
+            <datalist id="drinkDatalist"></datalist>
             <button id="submitTypingBtn" class="px-4 py-2.5 rounded-xl btn-accent text-xs sm:text-sm shrink-0">Go</button>
           </div>
           <div id="typingSuggestionsRow" class="flex flex-wrap gap-1.5"></div>
@@ -351,8 +361,8 @@
             <div class="flex items-center gap-2 min-w-0">
               <span id="verdictBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">Correct!</span>
               <div class="min-w-0">
-                <h3 id="revealedName" class="font-serif-title text-2xl sm:text-3xl font-bold text-white leading-tight truncate">Czech Pilsner</h3>
-                <p id="revealedMeta" class="text-[11px] text-slate-400 truncate">German &amp; Central European Lagers • Plzeň • 4.8% ABV • 4 SRM</p>
+                <h3 id="revealedName" class="font-serif-title text-2xl sm:text-3xl font-bold text-white leading-tight truncate">Negroni</h3>
+                <p id="revealedMeta" class="text-[11px] text-slate-400 truncate">Classic Aperitivo &amp; Bitters • Florence • Rocks Glass • Stir</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -406,12 +416,12 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: 552-STYLE BEER ATLAS ==================== -->
+    <!-- ==================== VIEW 2: 552-STYLE COCKTAIL & MOCKTAIL ATLAS ==================== -->
     <section id="viewAtlas" class="hidden space-y-3 sm:space-y-4">
       <div class="surface-card p-3 sm:p-4 space-y-2.5">
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
-            <input id="atlasSearchInput" type="text" placeholder="Search all 552 beer styles, malts, hops, yeast, origins, vessels..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <input id="atlasSearchInput" type="text" placeholder="Search all 552 cocktails & mocktails, spirits, botanicals, origins, glasses..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
             </svg>
@@ -427,49 +437,63 @@
       <div id="atlasDetailCard" class="surface-card p-3.5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-white/10">
           <div class="min-w-0">
-            <span id="atlasBeerCategory" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold accent-pill mb-1">German &amp; Central European Lagers</span>
-            <h2 id="atlasBeerTitle" class="font-serif-title text-2xl sm:text-4xl font-bold text-white truncate">Czech Pilsner</h2>
-            <p id="atlasBeerSubtitle" class="text-xs text-slate-400 mt-0.5">Plzeň • 4.8% ABV • 4 SRM</p>
+            <span id="atlasDrinkCategory" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold accent-pill mb-1">Classic Aperitivo &amp; Bitters</span>
+            <h2 id="atlasDrinkTitle" class="font-serif-title text-2xl sm:text-4xl font-bold text-white truncate">Negroni</h2>
+            <p id="atlasDrinkSubtitle" class="text-xs text-slate-400 mt-0.5">Florence, Italy • Rocks Glass • Stir &amp; Strain</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="atlasPrevBtn" class="px-2.5 py-1.5 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">◀</button>
             <span id="atlasCounterLabel" class="text-xs font-mono-code text-amber-400 font-semibold px-1">1/552</span>
             <button id="atlasNextBtn" class="px-2.5 py-1.5 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">▶</button>
-            <button id="atlasQuizBeerBtn" class="px-3 py-1.5 rounded-xl btn-accent text-xs">🎯 Quiz</button>
+            <button id="atlasQuizDrinkBtn" class="px-3 py-1.5 rounded-xl btn-accent text-xs">🎯 Quiz</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
-          <!-- Theme-Adaptive Canvas Beer Vessel -->
+          <!-- Theme-Adaptive Canvas Cocktail Vessel -->
           <div class="xl:col-span-4 rounded-2xl bg-black/35 border border-white/10 p-3.5 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Vessel &amp; Pour</span>
-              <span id="atlasGlassBadge" class="text-[10px] font-mono-code text-amber-300 text-right truncate">Pilsner Glass • 4 SRM</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Glass &amp; Method</span>
+              <span id="atlasGlassBadge" class="text-[10px] font-mono-code text-amber-300 text-right truncate">Rocks Glass • Stir</span>
             </div>
             <div class="flex items-center justify-center my-1 min-h-[245px]">
               <canvas id="atlasGlassCanvas" width="320" height="250" class="w-full max-w-[320px] h-[250px] rounded-xl"></canvas>
             </div>
-            <p id="atlasBeerNotes" class="text-xs text-slate-300 leading-relaxed bg-white/5 p-2.5 rounded-xl border border-white/5"></p>
+            <p id="atlasDrinkNotes" class="text-xs text-slate-300 leading-relaxed bg-white/5 p-2.5 rounded-xl border border-white/5"></p>
           </div>
 
-          <!-- Atlas Pie Chart (#atlasPieSvg), Legend & 2x PNG Export -->
-          <div class="xl:col-span-8 rounded-2xl bg-black/35 border border-white/10 p-3.5 flex flex-col justify-between">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Ratio Pie &amp; Callouts</span>
-              <div class="flex items-center gap-1.5">
+          <!-- Atlas Pie Chart (#atlasPieSvg), Spec & Batch Scale Calculator, Legend & 2x PNG Export -->
+          <div class="xl:col-span-8 rounded-2xl bg-black/35 border border-white/10 p-3.5 flex flex-col justify-between space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Ratio Pie, Spec &amp; Batch Scale</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button id="atlasUnitToggleBtn" class="px-2.5 py-1 rounded-lg surface-elevated text-[11px] font-semibold text-amber-300 hover:border-white/30">⚖️ Metric (mL)</button>
+                <div class="flex items-center gap-1 px-2 py-0.5 rounded-lg surface-elevated text-[11px]">
+                  <span class="text-slate-400">Serves:</span>
+                  <input id="batchServingsInput" type="number" min="1" max="120" value="1" class="w-12 bg-black/50 border border-white/15 rounded px-1.5 py-0.5 font-mono-code text-xs text-white text-center focus:outline-none focus:border-amber-400" />
+                </div>
                 <button id="atlasExplodeBtn" class="px-2.5 py-1 rounded-lg surface-elevated text-[11px] font-semibold text-slate-200 hover:border-white/30">💥 Explode</button>
                 <button id="atlasSavePngBtn" class="px-2.5 py-1 rounded-lg btn-accent text-[11px]">⬇ 2x PNG</button>
               </div>
             </div>
+
             <div class="flex flex-col md:flex-row items-center gap-2.5 my-auto py-1">
-              <div class="w-full md:w-[66%] min-h-[260px] flex items-center justify-center">
+              <div class="w-full md:w-[64%] min-h-[260px] flex items-center justify-center">
                 <svg id="atlasPieSvg" viewBox="-380 -180 760 360" width="760" height="360" class="pie-chart-svg cursor-pointer"></svg>
               </div>
               <div id="atlasLegendList" class="flex-1 w-full space-y-1 max-h-[260px] overflow-y-auto pr-0.5"></div>
             </div>
-            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-xs">
-              <div class="truncate"><span class="text-slate-400">Yeast / Ferm:</span> <strong id="atlasYeastVal" class="text-white">Lager Yeast</strong></div>
-              <div class="truncate"><span class="text-slate-400">Hops / Profile:</span> <strong id="atlasHopsVal" class="text-white">Saaz Noble Hops</strong></div>
+
+            <div class="space-y-2 pt-2 border-t border-white/10 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="truncate"><span class="text-slate-400">Base / Spirit:</span> <strong id="atlasSpiritVal" class="text-white">London Dry Gin</strong></div>
+                <div class="truncate"><span class="text-slate-400">Method:</span> <strong id="atlasMethodVal" class="text-white">Stir &amp; Strain</strong></div>
+                <div class="truncate"><span class="text-slate-400">Batch Total:</span> <strong id="atlasBatchTotalVal" class="text-amber-300 font-mono-code">90 mL</strong></div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/30 border border-white/5 text-slate-300 leading-relaxed">
+                <span class="text-[10px] font-mono-code uppercase tracking-wider text-amber-400 block mb-0.5">Preparation &amp; Build</span>
+                <span id="atlasPrepVal">Combine ingredients in a mixing glass with ice, stir until well chilled, and strain over a large clear cube.</span>
+              </div>
             </div>
           </div>
         </div>
@@ -478,7 +502,7 @@
       <!-- Browse Grid -->
       <div class="surface-card p-3.5 sm:p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs sm:text-sm font-bold text-white">Matching Beer Styles (<span id="atlasGridCount">552</span>)</h3>
+          <h3 class="text-xs sm:text-sm font-bold text-white">Matching Drinks (<span id="atlasGridCount">552</span>)</h3>
           <span class="text-[11px] text-slate-400">Tap to inspect</span>
         </div>
         <div id="atlasGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-[480px] overflow-y-auto pr-0.5"></div>
@@ -486,13 +510,13 @@
     </section>
   </main>
 
-  <!-- ==================== SLIDE-OUT CELLARHAND DRAWER ==================== -->
+  <!-- ==================== SLIDE-OUT BARBACK DRAWER ==================== -->
   <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 bg-black/70 backdrop-blur-sm z-40"></div>
-  <aside id="brewmasterDrawer" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md z-50 border-l border-white/15 overflow-y-auto p-4 sm:p-5 space-y-4" style="background-color: var(--bg-secondary);">
+  <aside id="barbackDrawer" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md z-50 border-l border-white/15 overflow-y-auto p-4 sm:p-5 space-y-4" style="background-color: var(--bg-secondary);">
     <div class="flex items-center justify-between border-b border-white/10 pb-3">
       <div>
-        <h2 class="font-serif-title text-2xl font-bold text-white">Cellarhand Drawer</h2>
-        <p class="text-[11px] text-slate-400">Modes, input style, SRM &amp; category filters, themes &amp; badges</p>
+        <h2 class="font-serif-title text-2xl font-bold text-white">Barback Drawer</h2>
+        <p class="text-[11px] text-slate-400">Modes, input style, units, categories, themes &amp; badges</p>
       </div>
       <button id="closeDrawerBtn" class="w-9 h-9 rounded-xl surface-elevated text-slate-300 hover:text-white flex items-center justify-center font-bold" aria-label="Close drawer">✕</button>
     </div>
@@ -501,14 +525,14 @@
     <div class="space-y-1.5">
       <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Game Mode</div>
       <div class="grid grid-cols-2 gap-1.5">
-        <button data-mode="classic" class="mode-btn py-2 px-3 rounded-xl text-xs font-semibold border border-amber-400 bg-white/10 text-white text-left">🍺 Classic</button>
+        <button data-mode="classic" class="mode-btn py-2 px-3 rounded-xl text-xs font-semibold border border-amber-400 bg-white/10 text-white text-left">🍸 Classic</button>
         <button data-mode="blitz" class="mode-btn py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300 text-left">⚡ Blitz 60s</button>
         <button data-mode="sudden" class="mode-btn py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300 text-left">💀 Sudden Death</button>
         <button data-mode="daily" class="mode-btn py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300 text-left">📅 Daily 10</button>
       </div>
     </div>
 
-    <!-- Input Mode Selector -->
+    <!-- Answer Input Mode Selector -->
     <div class="space-y-1.5">
       <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Answer Input Style</div>
       <div class="grid grid-cols-2 gap-1.5">
@@ -517,15 +541,13 @@
       </div>
     </div>
 
-    <!-- SRM Color Profile Filter -->
+    <!-- Metric / Imperial Measurement Unit Toggle -->
     <div class="space-y-1.5">
-      <label for="drawerSrmSelect" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">SRM Color Profile</label>
-      <select id="drawerSrmSelect" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400">
-        <option value="all">All SRM Color Profiles</option>
-        <option value="pale">Pale &amp; Straw (1–6 SRM)</option>
-        <option value="amber">Amber &amp; Copper (7–17 SRM)</option>
-        <option value="dark">Brown, Stout &amp; Black (18+ SRM)</option>
-      </select>
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Measurement Units</div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button id="unitMetricBtn" class="py-2 px-3 rounded-xl text-xs font-semibold border border-amber-400 bg-white/10 text-white">⚖️ Metric (mL)</button>
+        <button id="unitImperialBtn" class="py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300">🥃 Imperial (oz)</button>
+      </div>
     </div>
 
     <!-- Category Pool Filter -->
@@ -535,7 +557,7 @@
         <button id="drawerResetFiltersBtn" class="text-[11px] text-amber-400 hover:underline font-medium">All 552</button>
       </div>
       <select id="drawerCategorySelect" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400">
-        <option value="all">All 12 Categories (552 Styles)</option>
+        <option value="all">All 12 Categories (552 Drinks)</option>
       </select>
       <div id="categoryChipsRow" class="flex flex-wrap gap-1 pt-1"></div>
     </div>
@@ -544,8 +566,8 @@
     <div class="p-3.5 rounded-2xl surface-card space-y-2">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-mono-code uppercase tracking-wider text-amber-400">Cellarhand Rank</span>
-          <h3 id="drawerRankTitle" class="text-base font-bold text-white">Apprentice Cellarhand</h3>
+          <span class="text-[10px] font-mono-code uppercase tracking-wider text-amber-400">Barback Rank</span>
+          <h3 id="drawerRankTitle" class="text-base font-bold text-white">Apprentice Barback</h3>
         </div>
         <span id="drawerXpLabel" class="font-mono-code text-xs text-amber-300 font-semibold">0 / 300 XP</span>
       </div>
@@ -574,14 +596,14 @@
       <div id="badgesGrid" class="grid grid-cols-2 gap-1.5"></div>
     </div>
 
-    <!-- Taproom Themes -->
+    <!-- Lounge Themes -->
     <div class="space-y-1.5">
-      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Taproom Theme &amp; Glass Lighting</div>
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Lounge Theme &amp; Glass Lighting</div>
       <div class="grid grid-cols-2 gap-1.5">
-        <button data-theme-pick="speakeasy" class="theme-pick-btn p-2 rounded-xl border border-amber-400 bg-slate-950 text-xs font-semibold text-white">Amber Taproom</button>
-        <button data-theme-pick="stout" class="theme-pick-btn p-2 rounded-xl border border-white/15 bg-amber-950 text-xs font-semibold text-amber-100">Roasted Stout Vault</button>
-        <button data-theme-pick="lambic" class="theme-pick-btn p-2 rounded-xl border border-white/15 bg-rose-950 text-xs font-semibold text-rose-100">Fruit Lambic Cellar</button>
-        <button data-theme-pick="hopcellar" class="theme-pick-btn p-2 rounded-xl border border-white/15 bg-emerald-950 text-xs font-semibold text-emerald-100">Fresh Hop Greenhouse</button>
+        <button data-theme-pick="speakeasy" class="theme-pick-btn p-2 rounded-xl border border-amber-400 bg-slate-950 text-xs font-semibold text-white">Speakeasy Amber</button>
+        <button data-theme-pick="stout" class="theme-pick-btn p-2 rounded-xl border border-white/15 bg-amber-950 text-xs font-semibold text-amber-100">Oak &amp; Bourbon Vault</button>
+        <button data-theme-pick="lambic" class="theme-pick-btn p-2 rounded-xl border border-white/15 bg-rose-950 text-xs font-semibold text-rose-100">Velvet Rouge Lounge</button>
+        <button data-theme-pick="hopcellar" class="theme-pick-btn p-2 rounded-xl border border-white/15 bg-emerald-950 text-xs font-semibold text-emerald-100">Botanical Conservatory</button>
       </div>
     </div>
 
@@ -607,114 +629,114 @@
     "use strict";
 
     // =========================================================================
-    // 1. COMPLETE 552-STYLE GLOBAL BEER DATABASE (12 CATEGORIES x 46 = 552)
+    // 1. COMPLETE 552-STYLE GLOBAL COCKTAIL & MOCKTAIL DATABASE (12 x 46 = 552)
     // =========================================================================
     const CATEGORIES = [
-      "German & Central European Lagers",
-      "Belgian/Trappist/Farmhouse Ales",
-      "British/Irish/Scottish Ales",
-      "American & Modern Craft Ales",
-      "Wheat/Rye/Specialty Grains",
-      "Lambic/Wild/Barrel-Aged Beers",
-      "Smoked/Spiced/Gruit/Botanical Beers",
-      "Fruit/Pastry/Experimental Beers",
-      "East & Southeast Asian Brews",
-      "African/Middle Eastern/South Asian Brews",
-      "Latin American & Caribbean Chicha/Beers",
-      "Non-Alcoholic & Hop Water Brews"
+      "Classic Sours & Daisies",
+      "Spirit-Forward Stirred Classics",
+      "Highballs, Spritzes & Collins",
+      "Tiki & Tropical Island Drinks",
+      "Aperitivo, Digestif & Amaro",
+      "Whiskey & Rye Heritage Cocktails",
+      "Agave, Mezcal & Sotol Classics",
+      "Rum & Cachaça Global Pour",
+      "East & Southeast Asian Cocktails",
+      "Middle Eastern, South Asian & African",
+      "Latin American & Caribbean Classics",
+      "Zero-Proof Mocktails & Botanicals"
     ];
 
-    const RAW_SEED_BEERS = [
-      ["Czech Pilsner (Světlý Ležák)", "German & Central European Lagers", "Plzeň, Czechia", 4.8, 4, "pilsner", "Bohemian Lager Yeast", "Saaz Noble Hops", "Crisp golden-straw lager with bready Moravian malt, dense foam, and spicy Saaz bitterness.", [[76.0, "#FACC15", "Floor-Malted Bohemian Pilsner"], [14.0, "#E0F2FE", "Soft Plzeň Brewing Water"], [6.5, "#16A34A", "Saaz Noble Hops"], [3.5, "#FFFBEB", "Dense Lager Foam"]]],
-      ["Munich Helles", "German & Central European Lagers", "Munich, Germany", 5.0, 4, "mug", "Bavarian Lager Yeast", "Hallertau Mittelfrüh", "Sweet bready Bavarian pale lager balancing soft grain with gentle noble hops.", [[79.0, "#FDE047", "German Pilsner Malt"], [13.0, "#E0F2FE", "Munich Brewing Water"], [5.0, "#65A30D", "Hallertau Mittelfrüh Hops"], [3.0, "#FFFBEB", "Crisp White Head"]]],
-      ["Munich Dunkel", "German & Central European Lagers", "Bavaria, Germany", 5.2, 18, "mug", "Munich Lager Yeast", "Hallertau Tradition", "Toasted Munich malt with hints of dark bread crust, cocoa, and smooth lager balance.", [[68.0, "#92400E", "Munich Dark Malt"], [18.0, "#B45309", "Pilsner & Melanoidin Malt"], [8.0, "#3E1F0D", "Carafa Roasted Malt"], [3.5, "#16A34A", "Hallertau Tradition Hops"], [2.5, "#FEF3C7", "Tan Lager Foam"]]],
-      ["Doppelbock", "German & Central European Lagers", "Munich, Germany", 7.6, 22, "tulip", "Bavarian Bock Lager Yeast", "Tettnanger & Hallertau", "Rich, high-gravity monastic lager offering dark plum, toffee, and toasted bread warmth.", [[64.0, "#B45309", "Munich & Vienna Malts"], [24.0, "#D97706", "Pilsner Base Malt"], [6.0, "#78350F", "Caramel & Dark Malt"], [3.5, "#16A34A", "Noble Hops"], [2.5, "#FEF3C7", "Creamy Head"]]],
+    const RAW_SEED_DRINKS = [
+      ["Whiskey Sour", "Classic Sours & Daisies", "USA", "rocks", "Bourbon Whiskey", "Shake & Strain", "Bright bourbon sour balanced with fresh lemon juice and simple syrup.", [[55.0, "#D97706", "Bourbon Whiskey"], [25.0, "#FACC15", "Fresh Lemon Juice"], [14.0, "#E0F2FE", "Simple Syrup"], [4.0, "#F8FAFC", "Egg White / Aquafaba"], [2.0, "#DC2626", "Angostura Dash & Peel"]]],
+      ["Margarita", "Classic Sours & Daisies", "Tequila / Mexico", "margarita", "Blanco Tequila", "Shake & Strain", "Iconic agave-and-lime sour with orange liqueur and crisp salted rim.", [[50.0, "#FEF08A", "Blanco Tequila"], [25.0, "#84CC16", "Fresh Lime Juice"], [20.0, "#FB923C", "Orange Liqueur"], [5.0, "#F8FAFC", "Salt Rim & Lime Wheel"]]],
+      ["Daiquiri", "Classic Sours & Daisies", "Havana, Cuba", "coupe", "White Rum", "Shake & Strain", "Crisp three-part Cuban rum, lime, and cane syrup balance.", [[60.0, "#FDE68A", "White Cuban Rum"], [25.0, "#84CC16", "Fresh Lime Juice"], [13.0, "#E0F2FE", "Demerara / Cane Syrup"], [2.0, "#65A30D", "Lime Twist"]]],
+      ["Sidecar", "Classic Sours & Daisies", "Paris / London", "coupe", "Cognac", "Shake & Strain", "Cognac, orange liqueur, and lemon juice with sugared rim.", [[50.0, "#B45309", "VSOP Cognac"], [25.0, "#FB923C", "Triple Sec / Curaçao"], [20.0, "#FACC15", "Fresh Lemon Juice"], [5.0, "#FEF3C7", "Sugar Rim & Orange Peel"]]],
 
-      ["Belgian Dubbel", "Belgian/Trappist/Farmhouse Ales", "Westmalle, Belgium", 6.8, 17, "chalice", "Trappist Ale Yeast", "East Kent Goldings", "Mahogany abbey ale rich with dark candi sugar, dried fig, caramel, and peppery yeast.", [[66.0, "#78350F", "Pilsner & Munich Malt"], [18.0, "#451A03", "Dark Belgian Candi Sugar"], [11.0, "#92400E", "Special B & CaraMunich"], [5.0, "#FEF3C7", "Rocky Tan Foam"]]],
-      ["Belgian Tripel", "Belgian/Trappist/Farmhouse Ales", "Westmalle, Belgium", 8.6, 5, "chalice", "High-Attenuation Trappist Yeast", "Saaz & Hallertau", "Golden, spicy, high-gravity abbey ale made deceptively smooth with clear candi sugar.", [[74.0, "#FACC15", "Belgian Pilsner Malt"], [16.0, "#FFFBEB", "Clear Belgian Candi Sugar"], [6.0, "#16A34A", "Saaz & Hallertau Hops"], [4.0, "#FFFBEB", "Dense Moussey Head"]]],
-      ["Belgian Saison", "Belgian/Trappist/Farmhouse Ales", "Wallonia, Belgium", 6.2, 6, "tulip", "Farmhouse Saison Yeast", "Styrian Goldings & Saaz", "Peppery, citrusy farmhouse ale that finishes bone-dry with lively effervescence.", [[74.0, "#FACC15", "Pilsner Malt"], [14.0, "#FEF08A", "Wheat & Spelt"], [7.0, "#16A34A", "Saaz & Styrian Hops"], [5.0, "#FFFBEB", "Lacy White Foam"]]],
-      ["Belgian Quadrupel", "Belgian/Trappist/Farmhouse Ales", "Koningshoeven / Belgium", 10.2, 24, "chalice", "Trappist Ale Yeast", "Styrian Goldings", "Deep mahogany monastic ale layered with raisin, date, brown sugar, and warm spice.", [[66.0, "#78350F", "Pilsner & Munich Malts"], [18.0, "#451A03", "Dark Candi Syrup"], [12.0, "#92400E", "Special B & Caramel Malts"], [4.0, "#FEF3C7", "Rich Tan Foam"]]],
+      ["Negroni", "Spirit-Forward Stirred Classics", "Florence, Italy", "rocks", "London Dry Gin", "Stir & Strain", "Equal-weighted spirit-forward aperitivo with gin, Campari, and sweet vermouth.", [[34.0, "#E0F2FE", "London Dry Gin"], [33.0, "#DC2626", "Campari Bitter"], [32.0, "#78350F", "Sweet Red Vermouth"], [1.0, "#EA580C", "Expressed Orange Peel"]]],
+      ["Old Fashioned", "Spirit-Forward Stirred Classics", "Louisville, USA", "rocks", "Bourbon or Rye", "Build & Stir", "Spirit-forward classic of whiskey, sugar, and aromatic bitters over ice.", [[78.0, "#D97706", "Bourbon or Rye Whiskey"], [12.0, "#FEF3C7", "Demerara Syrup"], [6.0, "#E0F2FE", "Chilled Water / Ice Melt"], [4.0, "#991B1B", "Aromatic Bitters & Peel"]]],
+      ["Dry Martini", "Spirit-Forward Stirred Classics", "New York / Global", "martini", "Gin or Vodka", "Stir & Strain", "Chilled spirit and dry vermouth stirred to silky clarity with twist or olive.", [[80.0, "#E0F2FE", "London Dry Gin or Vodka"], [16.0, "#FDE68A", "Extra-Dry Vermouth"], [4.0, "#84CC16", "Lemon Twist or Olive"]]],
+      ["Manhattan", "Spirit-Forward Stirred Classics", "New York, USA", "coupe", "Rye Whiskey", "Stir & Strain", "Spicy rye whiskey and sweet vermouth accented with bitters and cherry.", [[66.0, "#B45309", "Straight Rye Whiskey"], [28.0, "#78350F", "Sweet Red Vermouth"], [4.0, "#991B1B", "Aromatic Bitters"], [2.0, "#9F1239", "Luxardo Cherry"]]],
 
-      ["English Best Bitter / ESB", "British/Irish/Scottish Ales", "Burton-on-Trent, UK", 5.4, 10, "pint", "English Ale Yeast", "East Kent Goldings & Fuggle", "Sessionable to strong British ale balancing toasted biscuit malt, fruitiness, and earthy hops.", [[76.0, "#D97706", "Maris Otter Pale Ale Malt"], [11.0, "#B45309", "Crystal & Biscuit Malt"], [8.0, "#16A34A", "East Kent Goldings & Fuggle"], [5.0, "#FFFBEB", "Creamy Cask Head"]]],
-      ["Dry Irish Stout", "British/Irish/Scottish Ales", "Dublin, Ireland", 4.2, 35, "pint", "Irish Ale Yeast", "East Kent Goldings", "Ruby-black Irish stout with a velvety surge, roasted barley bite, and creamy head.", [[72.0, "#29150C", "Irish Pale Ale Malt"], [12.0, "#1C1917", "Roasted Barley"], [10.0, "#FEF08A", "Flaked Barley"], [6.0, "#FFFBEB", "Dense Nitro Crema"]]],
-      ["Irish Red Ale", "British/Irish/Scottish Ales", "Ireland", 4.6, 14, "pint", "Irish Ale Yeast", "East Kent Goldings", "Copper-ruby Irish ale with crisp malt sweetness, a touch of roasted barley, and clean finish.", [[78.0, "#C2410C", "Irish Pale & Red Malt"], [12.0, "#D97706", "Medium Crystal Malt"], [5.0, "#451A03", "Roasted Barley"], [5.0, "#FFFBEB", "Ivory Foam"]]],
-      ["Scottish Heavy / Export", "British/Irish/Scottish Ales", "Edinburgh, Scotland", 4.4, 16, "pint", "Scottish Ale Yeast", "Challenger & Goldings", "Malt-forward Scottish ale with gentle caramel depth, low hop bitterness, and smooth finish.", [[80.0, "#B45309", "Scottish Pale & Amber Malt"], [12.0, "#92400E", "Caramel & Honey Malt"], [4.0, "#65A30D", "Challenger / Goldings Hops"], [4.0, "#FFFBEB", "Creamy Foam"]]],
+      ["Tom Collins", "Highballs, Spritzes & Collins", "London / New York", "collins", "London Dry Gin", "Shake & Top", "Tall sparkling gin-and-lemon highball topped with chilled soda water.", [[42.0, "#E0F2FE", "London Dry Gin"], [20.0, "#FACC15", "Fresh Lemon Juice"], [12.0, "#FEF3C7", "Simple Syrup"], [24.0, "#BAE6FD", "Sparkling Soda Water"], [2.0, "#84CC16", "Lemon Wheel & Cherry"]]],
+      ["Aperol Spritz", "Highballs, Spritzes & Collins", "Veneto, Italy", "goblet", "Aperol", "Build & Stir", "Bitter-sweet Venetian spritz of Aperol, prosecco, and sparkling water.", [[34.0, "#F97316", "Aperol"], [46.0, "#FEF08A", "Dry Prosecco"], [17.0, "#BAE6FD", "Sparkling Soda Water"], [3.0, "#EA580C", "Orange Slice"]]],
+      ["French 75", "Highballs, Spritzes & Collins", "Paris, France", "flute", "London Dry Gin", "Shake & Top", "Gin, lemon, and syrup lengthened with crisp dry champagne.", [[36.0, "#E0F2FE", "London Dry Gin"], [16.0, "#FACC15", "Fresh Lemon Juice"], [10.0, "#FEF3C7", "Simple Syrup"], [36.0, "#FDE047", "Brut Champagne"], [2.0, "#FACC15", "Lemon Twist"]]],
+      ["Moscow Mule", "Highballs, Spritzes & Collins", "Los Angeles, USA", "mug", "Vodka", "Build & Stir", "Bright lime and fiery ginger beer served cold in a copper mug.", [[38.0, "#E0F2FE", "Potato or Grain Vodka"], [14.0, "#84CC16", "Fresh Lime Juice"], [45.0, "#FDE68A", "Spicy Ginger Beer"], [3.0, "#22C55E", "Lime Wedge & Mint"]]],
 
-      ["West Coast IPA", "American & Modern Craft Ales", "California, USA", 6.8, 7, "tulip", "American Chico Ale Yeast", "Cascade, Centennial & Chinook", "Bright, resinous American IPA highlighting pine needles, citrus zest, and a clean bitter finish.", [[82.0, "#D97706", "Two-Row Pale Malt"], [8.0, "#FACC15", "Light Crystal & Munich Malt"], [7.0, "#16A34A", "Cascade, Centennial & Chinook"], [3.0, "#FFFBEB", "White Hop Foam"]]],
-      ["Hazy / New England IPA", "American & Modern Craft Ales", "Vermont, USA", 6.9, 5, "tulip", "New England Ale Yeast", "Citra, Mosaic & Galaxy", "Oat- and wheat-enriched hazy IPA bursting with tropical hop aroma and soft mouthfeel.", [[62.0, "#F59E0B", "Two-Row Pale Malt"], [20.0, "#FEF08A", "Flaked Oats"], [10.0, "#FDE047", "White Wheat Malt"], [5.5, "#16A34A", "Citra, Mosaic & Galaxy Hops"], [2.5, "#FFFBEB", "Creamy Juice Head"]]],
-      ["California Common (Steam Beer)", "American & Modern Craft Ales", "San Francisco, USA", 5.2, 12, "pint", "California Lager Yeast", "Northern Brewer", "Lager yeast fermented at ale temperatures with toasted malt and woody Northern Brewer hops.", [[76.0, "#D97706", "2-Row Pale & Kilned Malt"], [12.0, "#B45309", "Crystal 60L & Victory Malt"], [8.0, "#16A34A", "Northern Brewer Hops"], [4.0, "#FFFBEB", "Creamy Head"]]],
-      ["American Pale Ale (APA)", "American & Modern Craft Ales", "California, USA", 5.4, 8, "pint", "American Ale Yeast", "Cascade & Amarillo", "Bright grapefruit and floral hop aroma supported by clean pale and caramel malts.", [[80.0, "#FACC15", "American 2-Row Pale Malt"], [9.0, "#F59E0B", "Crystal 40L Malt"], [7.5, "#16A34A", "Cascade & Amarillo Hops"], [3.5, "#FFFBEB", "White Foam"]]],
+      ["Mai Tai", "Tiki & Tropical Island Drinks", "Oakland, USA", "tiki", "Aged Rum", "Shake & Strain", "Rich tropical blend of aged rum, lime, orange curaçao, and almond orgeat.", [[52.0, "#B45309", "Aged Jamaican & Martinican Rum"], [18.0, "#84CC16", "Fresh Lime Juice"], [14.0, "#FB923C", "Orange Curaçao"], [12.0, "#FFFBEB", "Almond Orgeat Syrup"], [4.0, "#16A34A", "Mint Sprig & Lime"]]],
+      ["Piña Colada", "Tiki & Tropical Island Drinks", "San Juan, Puerto Rico", "hurricane", "White & Dark Rum", "Blend or Shake", "Creamy tropical classic of rum, coconut cream, and ripe pineapple.", [[36.0, "#FDE68A", "Light & Gold Rum"], [28.0, "#FFFBEB", "Cream of Coconut"], [33.0, "#FACC15", "Pineapple Juice"], [3.0, "#EA580C", "Pineapple & Cherry"]]],
+      ["Zombie", "Tiki & Tropical Island Drinks", "Hollywood, USA", "tiki", "Multi-Rum Blend", "Shake & Float", "Layered tiki powerhouse combining rums, tropical juices, cinnamon, and falernum.", [[46.0, "#92400E", "Gold & Dark Rum Blend"], [18.0, "#84CC16", "Fresh Lime Juice"], [18.0, "#FB923C", "Grapefruit & Pineapple"], [12.0, "#F59E0B", "Cinnamon & Falernum"], [6.0, "#78350F", "Overproof Rum Float"]]],
+      ["Jungle Bird", "Tiki & Tropical Island Drinks", "Kuala Lumpur, Malaysia", "rocks", "Dark Rum", "Shake & Strain", "Bittersweet Malaysian tiki drink pairing dark rum and Campari with pineapple.", [[42.0, "#78350F", "Dark Jamaican Rum"], [18.0, "#DC2626", "Campari Bitter"], [26.0, "#FACC15", "Pineapple Juice"], [10.0, "#84CC16", "Lime & Demerara"], [4.0, "#EA580C", "Pineapple Wedge"]]],
 
-      ["Bavarian Hefeweizen", "Wheat/Rye/Specialty Grains", "Bavaria, Germany", 5.3, 5, "weizen", "Weihenstephan Wheat Yeast", "Hallertau Perle", "Effervescent Bavarian wheat beer fermented warm for classic clove spice and ripe banana esters.", [[56.0, "#FACC15", "German Wheat Malt"], [36.0, "#FDE047", "Pilsner Barley Malt"], [4.0, "#84CC16", "Hallertau Noble Hops"], [4.0, "#FFFBEB", "Tall Fluffy Head"]]],
-      ["Belgian Witbier", "Wheat/Rye/Specialty Grains", "Hoegaarden, Belgium", 4.9, 3, "weizen", "Belgian Wit Yeast", "Coriander & Orange Peel", "Cloudy pale wheat ale spiced with freshly cracked coriander and Curacao orange peel.", [[48.0, "#FEF08A", "Unmalted Soft Wheat"], [40.0, "#FDE047", "Belgian Pilsner Malt"], [7.0, "#F97316", "Orange Peel & Coriander"], [5.0, "#FFFBEB", "Billowing White Foam"]]],
-      ["German Roggenbier (Rye Beer)", "Wheat/Rye/Specialty Grains", "Bavaria, Germany", 5.4, 19, "weizen", "Hefeweizen Ale Yeast", "Hallertau & Spalt", "Spicy, dark-amber Bavarian rye wheat ale with dark bread and fruity yeast esters.", [[52.0, "#92400E", "Malted German Rye"], [28.0, "#FDE047", "Wheat & Pilsner Malt"], [12.0, "#451A03", "Munich & Roasted Malt"], [4.0, "#16A34A", "Hallertau Hops"], [4.0, "#FEF3C7", "Creamy Head"]]],
-      ["American Rye IPA", "Wheat/Rye/Specialty Grains", "Pacific Northwest, USA", 6.6, 11, "tulip", "American Ale Yeast", "Chinook, Citra & Centennial", "Peppery, zesty rye grain backbone paired with resinous American citrus hops.", [[72.0, "#D97706", "Two-Row Pale Malt"], [16.0, "#B45309", "Flaked & Malted Rye"], [8.5, "#16A34A", "Chinook & Citra Hops"], [3.5, "#FFFBEB", "White Hop Foam"]]],
+      ["Americano", "Aperitivo, Digestif & Amaro", "Milan, Italy", "rocks", "Campari", "Build & Stir", "Precursor to the Negroni uniting Campari and sweet vermouth with soda splash.", [[42.0, "#DC2626", "Campari Bitter"], [42.0, "#78350F", "Sweet Red Vermouth"], [13.0, "#BAE6FD", "Sparkling Soda Water"], [3.0, "#EA580C", "Orange Slice"]]],
+      ["Paper Plane", "Aperitivo, Digestif & Amaro", "New York, USA", "coupe", "Bourbon Whiskey", "Shake & Strain", "Equal-part modern classic blending bourbon, Aperol, Amaro Nonino, and lemon.", [[25.0, "#D97706", "Bourbon Whiskey"], [25.0, "#F97316", "Aperol"], [25.0, "#B45309", "Amaro Nonino"], [24.0, "#FACC15", "Fresh Lemon Juice"], [1.0, "#FACC15", "Lemon Twist"]]],
+      ["Black Manhattan", "Aperitivo, Digestif & Amaro", "San Francisco, USA", "coupe", "Rye Whiskey", "Stir & Strain", "Rye whiskey paired with herbal Amaro Averna and bitters.", [[64.0, "#B45309", "Rye Whiskey"], [30.0, "#3E1F0D", "Amaro Averna"], [4.0, "#991B1B", "Aromatic & Orange Bitters"], [2.0, "#9F1239", "Luxardo Cherry"]]],
+      ["Spritz Veneziano", "Aperitivo, Digestif & Amaro", "Venice, Italy", "goblet", "Select Aperitivo", "Build & Stir", "Crisp Venetian aperitivo spritz with herbal-citrus Select and prosecco.", [[36.0, "#E11D48", "Select Aperitivo"], [46.0, "#FEF08A", "Prosecco"], [15.0, "#BAE6FD", "Soda Water"], [3.0, "#EA580C", "Green Olive or Orange"]]],
 
-      ["Oude Geuze", "Lambic/Wild/Barrel-Aged Beers", "Brussels / Pajottenland", 6.2, 7, "flute", "Wild Brettanomyces & Lacto", "Aged Lambic Hops", "Blend of young and aged spontaneously fermented lambics bottle-conditioned for champagne-like spritz.", [[52.0, "#EAB308", "Aged & Young Lambic Base"], [34.0, "#FEF08A", "Unmalted Wheat & Pilsner"], [8.0, "#16A34A", "Aged Hops & Brettanomyces"], [6.0, "#FFFBEB", "Effervescent White Foam"]]],
-      ["Flanders Red Ale", "Lambic/Wild/Barrel-Aged Beers", "West Flanders, Belgium", 6.2, 15, "tulip", "Mixed Culture & Oak Foudre", "Aged Hops", "Oak-foudre aged sour red ale with dark cherry, balsamic plum, and tannic polish.", [[66.0, "#B45309", "Pilsner & Munich Malt"], [18.0, "#9F1239", "Red & Caramel Malt"], [12.0, "#FDE047", "Flaked Maize & Wheat"], [4.0, "#FFFBEB", "Mixed Culture & Oak"]]],
-      ["Berliner Weisse", "Lambic/Wild/Barrel-Aged Beers", "Berlin, Germany", 3.4, 3, "weizen", "Lactobacillus & Ale Yeast", "Hallertau Mittelfrüh", "Crisp, lactic-tart pale wheat beer with sparkling lemony refreshment.", [[52.0, "#FEF08A", "German Wheat Malt"], [42.0, "#FDE047", "Pilsner Malt"], [3.0, "#84CC16", "Lactobacillus & Mild Hops"], [3.0, "#FFFBEB", "Crisp White Foam"]]],
-      ["Bourbon Barrel Imperial Stout", "Lambic/Wild/Barrel-Aged Beers", "Kentucky / USA", 11.4, 42, "snifter", "High-Gravity Ale Yeast", "Oak, Vanilla & Roasted Malt", "Rich imperial stout rested in charred American whiskey barrels for vanilla, oak, and cacao depth.", [[66.0, "#29150C", "Maris Otter & Dark Malt"], [14.0, "#1C1917", "Roasted Barley & Black Malt"], [12.0, "#78350F", "Bourbon Oak & Chocolate Malt"], [8.0, "#D6B899", "Rich Tan Crema"]]],
+      ["Boulevardier", "Whiskey & Rye Heritage Cocktails", "Paris, France", "rocks", "Bourbon or Rye", "Stir & Strain", "Whiskey counterpart to the Negroni with bourbon, Campari, and sweet vermouth.", [[40.0, "#D97706", "Bourbon or Rye Whiskey"], [30.0, "#DC2626", "Campari Bitter"], [28.0, "#78350F", "Sweet Red Vermouth"], [2.0, "#EA580C", "Orange Twist"]]],
+      ["Sazerac", "Whiskey & Rye Heritage Cocktails", "New Orleans, USA", "rocks", "Rye Whiskey", "Stir & Strain", "Absinthe-rinsed rye whiskey stirred with Peychaud's bitters and sugar.", [[74.0, "#B45309", "Rye Whiskey"], [10.0, "#FEF3C7", "Simple Syrup & Water"], [6.0, "#84CC16", "Absinthe Rinse"], [5.0, "#E11D48", "Peychaud's Bitters"], [5.0, "#FACC15", "Expressed Lemon Peel"]]],
+      ["Mint Julep", "Whiskey & Rye Heritage Cocktails", "Kentucky, USA", "mug", "Bourbon Whiskey", "Build & Crushed Ice", "Bourbon, sugar, and crushed mint served over packed ice.", [[72.0, "#D97706", "Bourbon Whiskey"], [12.0, "#FEF3C7", "Simple Syrup"], [10.0, "#BAE6FD", "Crushed Ice Melt"], [6.0, "#16A34A", "Fresh Spearmint Bouquet"]]],
+      ["Rob Roy", "Whiskey & Rye Heritage Cocktails", "New York, USA", "coupe", "Scotch Whisky", "Stir & Strain", "Scotch whisky variation of the Manhattan with sweet vermouth and bitters.", [[66.0, "#C2410C", "Blended or Highland Scotch"], [28.0, "#78350F", "Sweet Red Vermouth"], [4.0, "#991B1B", "Aromatic Bitters"], [2.0, "#9F1239", "Cocktail Cherry"]]],
 
-      ["Bamberg Rauchbier", "Smoked/Spiced/Gruit/Botanical Beers", "Bamberg, Germany", 5.4, 15, "mug", "Franconian Lager Yeast", "Beechwood Smoke & Hallertau", "Beechwood-smoked malt layered over dark Munich malt for smoky ham-and-malt harmony.", [[64.0, "#B45309", "Beechwood-Smoked Rauchmalz"], [22.0, "#92400E", "Munich Malt"], [10.0, "#57534E", "Peated & Kilned Malt"], [4.0, "#FEF3C7", "Creamy Lager Foam"]]],
-      ["Winter Spiced Ale", "Smoked/Spiced/Gruit/Botanical Beers", "Europe / North America", 7.2, 19, "snifter", "Ale Yeast", "Cinnamon, Ginger, Clove & Orange", "Cozy cold-weather ale spiced with warm baking spices over a rich amber-brown malt base.", [[72.0, "#92400E", "Pale & Amber Malts"], [14.0, "#B45309", "Crystal & Treacle"], [9.0, "#EA580C", "Cinnamon, Ginger & Clove"], [5.0, "#FEF3C7", "Warm Tan Head"]]],
-      ["Medieval Bog Myrtle Gruit", "Smoked/Spiced/Gruit/Botanical Beers", "Northern Europe", 5.8, 12, "tulip", "Wild / Heritage Ale Yeast", "Bog Myrtle, Yarrow & Heather", "Hop-free heritage botanical ale brewed with sweet gale (bog myrtle), yarrow, and heather tips.", [[74.0, "#D97706", "Pale & Oat Malt"], [14.0, "#65A30D", "Bog Myrtle & Yarrow Herb"], [8.0, "#F59E0B", "Heather Honey & Malt"], [4.0, "#FFFBEB", "Soft Herbal Foam"]]],
-      ["Gose (Saline Coriander Wheat)", "Smoked/Spiced/Gruit/Botanical Beers", "Goslar / Leipzig, Germany", 4.6, 4, "weizen", "Lactobacillus & Ale Yeast", "Sea Salt & Coriander Seed", "Historic German wheat ale brewed with sea salt and coriander for savory-tart refreshment.", [[54.0, "#FDE047", "Wheat & Pilsner Malt"], [38.0, "#E0F2FE", "Brewing Water & Sea Salt"], [5.0, "#84CC16", "Coriander & Tart Acidity"], [3.0, "#FFFBEB", "White Foam"]]],
+      ["Paloma", "Agave, Mezcal & Sotol Classics", "Jalisco, Mexico", "highball", "Blanco Tequila", "Build & Stir", "Refreshing Mexican staple of tequila, ruby grapefruit, lime, and salt.", [[36.0, "#FEF08A", "100% Agave Blanco Tequila"], [36.0, "#FB7185", "Ruby Grapefruit Juice"], [12.0, "#84CC16", "Fresh Lime Juice"], [14.0, "#BAE6FD", "Sparkling Soda & Salt"], [2.0, "#FB7185", "Grapefruit Wedge"]]],
+      ["Mezcal Negroni", "Agave, Mezcal & Sotol Classics", "Oaxaca / Global", "rocks", "Espadín Mezcal", "Stir & Strain", "Smoky Oaxacan mezcal replacing gin in the classic bitter-sweet Negroni.", [[34.0, "#E2E8F0", "Artisanal Mezcal"], [33.0, "#DC2626", "Campari Bitter"], [31.0, "#78350F", "Sweet Red Vermouth"], [2.0, "#EA580C", "Orange Peel"]]],
+      ["Naked and Famous", "Agave, Mezcal & Sotol Classics", "New York, USA", "coupe", "Mezcal", "Shake & Strain", "Equal-part modern classic uniting mezcal, yellow Chartreuse, Aperol, and lime.", [[25.0, "#E2E8F0", "Smoky Mezcal"], [25.0, "#FACC15", "Yellow Chartreuse"], [25.0, "#F97316", "Aperol"], [24.0, "#84CC16", "Fresh Lime Juice"], [1.0, "#84CC16", "Lime Twist"]]],
+      ["Oaxaca Old Fashioned", "Agave, Mezcal & Sotol Classics", "New York, USA", "rocks", "Añejo Tequila & Mezcal", "Stir & Strain", "Reposado/Añejo tequila and mezcal sweetened with agave and bitters.", [[58.0, "#D97706", "Reposado Tequila"], [18.0, "#E2E8F0", "Oaxacan Mezcal"], [14.0, "#F59E0B", "Agave Nectar"], [6.0, "#BAE6FD", "Chilled Water"], [4.0, "#991B1B", "Angostura & Flamed Peel"]]],
 
-      ["Belgian Kriek (Cherry Lambic)", "Fruit/Pastry/Experimental Beers", "Brussels, Belgium", 5.6, 14, "flute", "Wild Lambic Microflora", "Schaerbeek Sour Cherries", "Spontaneously fermented lambic macerated with real sour cherries for tart fruit balance.", [[62.0, "#9F1239", "Sour Cherry Maceration"], [30.0, "#FACC15", "Lambic Wheat & Barley Base"], [8.0, "#FB7185", "Ruby-Pink Sparkling Foam"]]],
-      ["Imperial Pastry Stout", "Fruit/Pastry/Experimental Beers", "Global Craft", 10.8, 40, "snifter", "High-Gravity Ale Yeast", "Cacao, Vanilla, Coconut & Lactose", "Decadent dark dessert stout layered with cacao nibs, vanilla bean, toasted coconut, and lactose.", [[64.0, "#29150C", "Dark & Roasted Malts"], [14.0, "#3E1F0D", "Cacao Nibs & Chocolate Malt"], [12.0, "#FEF3C7", "Vanilla, Coconut & Lactose"], [10.0, "#1C1917", "Roasted Barley & Stout Base"]]],
-      ["Blood Orange Hazy Pale", "Fruit/Pastry/Experimental Beers", "California / Craft", 5.8, 6, "tulip", "Juicy Ale Yeast", "Blood Orange & Citra Hops", "Vibrant citrus pale ale combining blood orange zest/juice with juicy American hops.", [[72.0, "#F59E0B", "Pale Malt & Flaked Oats"], [16.0, "#EA580C", "Blood Orange Zest & Juice"], [8.5, "#16A34A", "Citra & Mosaic Hops"], [3.5, "#FFFBEB", "White Foam"]]],
-      ["Brut IPA (Champagne-Dry IPA)", "Fruit/Pastry/Experimental Beers", "San Francisco, USA", 6.5, 4, "flute", "High-Attenuation Ale Yeast", "Hallertau Blanc & Nelson Sauvin", "Bone-dry, sparkling modern IPA using brewing enzymes for crisp white-wine dryness.", [[80.0, "#FEF08A", "Pilsner & Rice Malt"], [12.0, "#E0F2FE", "Brewing Water & Enzymes"], [5.5, "#84CC16", "Blanc & Nelson Hops"], [2.5, "#FFFBEB", "Champagne Foam"]]],
+      ["Dark 'n Stormy", "Rum & Cachaça Global Pour", "Hamilton, Bermuda", "highball", "Black Seal Rum", "Build & Float", "Dark rum floated atop spicy ginger beer with fresh lime.", [[36.0, "#29150C", "Dark Bermuda Rum"], [52.0, "#FDE68A", "Spicy Ginger Beer"], [10.0, "#84CC16", "Fresh Lime Juice"], [2.0, "#84CC16", "Lime Wedge"]]],
+      ["Caipirinha", "Rum & Cachaça Global Pour", "São Paulo, Brazil", "rocks", "Cachaça", "Muddle & Stir", "Brazil's national drink muddling fresh lime and cane sugar with cachaça.", [[68.0, "#FEF08A", "Artisanal Cachaça"], [18.0, "#84CC16", "Muddled Fresh Lime"], [12.0, "#FFFBEB", "Cane Sugar"], [2.0, "#84CC16", "Lime Wheel"]]],
+      ["Mojito", "Rum & Cachaça Global Pour", "Havana, Cuba", "highball", "White Rum", "Muddle & Top", "Crisp Cuban highball of white rum, fresh spearmint, lime, sugar, and soda.", [[36.0, "#FDE68A", "White Cuban Rum"], [16.0, "#84CC16", "Fresh Lime Juice"], [10.0, "#FEF3C7", "White Sugar"], [28.0, "#BAE6FD", "Sparkling Soda Water"], [10.0, "#16A34A", "Fresh Spearmint Leaves"]]],
+      ["Painkiller", "Rum & Cachaça Global Pour", "British Virgin Islands", "hurricane", "Aged Navy Rum", "Shake & Strain", "Rich island sipper blending navy rum, pineapple, orange, and cream of coconut.", [[34.0, "#92400E", "Aged Navy Rum"], [32.0, "#FACC15", "Pineapple Juice"], [16.0, "#FB923C", "Orange Juice"], [15.0, "#FFFBEB", "Cream of Coconut"], [3.0, "#B45309", "Grated Nutmeg"]]],
 
-      ["Japanese Rice Lager", "East & Southeast Asian Brews", "Tokyo / Sapporo, Japan", 5.0, 3, "pilsner", "Japanese Lager Yeast", "Sorachi Ace & Noble Hops", "Ultra-crisp pale lager incorporating brewed rice for a light body and clean finish.", [[64.0, "#FACC15", "Pilsner Barley Malt"], [24.0, "#FFFBEB", "Brewing Rice"], [8.5, "#16A34A", "Sorachi Ace & Noble Hops"], [3.5, "#FFFBEB", "Fine Crisp Foam"]]],
-      ["Yuzu Craft Pale Ale", "East & Southeast Asian Brews", "Kyoto / Tokyo, Japan", 5.4, 5, "tulip", "Craft Ale Yeast", "Japanese Yuzu & Citrus Hops", "Craft pale ale infused with fragrant Japanese yuzu peel and juice for bright citrus lift.", [[78.0, "#FACC15", "Pale & Pilsner Malt"], [12.0, "#BEF264", "Japanese Yuzu Peel & Juice"], [7.0, "#84CC16", "Aromatic Craft Hops"], [3.0, "#FFFBEB", "White Foam"]]],
-      ["Uji Matcha White Ale", "East & Southeast Asian Brews", "Uji, Japan", 5.1, 4, "weizen", "Wheat Ale Yeast", "Ceremonial Matcha & Mild Hop", "Pale wheat ale gently steeped with ceremonial matcha for earthy green tea notes.", [[54.0, "#FEF08A", "Wheat & Pilsner Malt"], [34.0, "#E0F2FE", "Brewing Water"], [9.0, "#15803D", "Uji Matcha Infusion"], [3.0, "#FFFBEB", "Jade-Tinted Foam"]]],
-      ["Lychee & Jasmine Wheat Beer", "East & Southeast Asian Brews", "Taipei / Shanghai", 5.2, 4, "tulip", "Wheat Ale Yeast", "Jasmine Blossom & Lychee", "Fragrant wheat ale layered with jasmine blossom tea and sweet lychee aromatics.", [[58.0, "#FEF08A", "Wheat & Pilsner Malt"], [24.0, "#FFFBEB", "Lychee & Jasmine Tea"], [14.0, "#E0F2FE", "Brewing Water"], [4.0, "#FFFBEB", "White Foam"]]],
+      ["Yuzu Gin Fizz", "East & Southeast Asian Cocktails", "Tokyo, Japan", "highball", "Japanese Craft Gin", "Shake & Top", "Botanical Japanese gin and bright yuzu citrus topped with sparkling water.", [[38.0, "#E0F2FE", "Japanese Craft Gin"], [20.0, "#BEF264", "Fresh Yuzu Juice"], [12.0, "#FEF3C7", "Honey or Simple Syrup"], [28.0, "#BAE6FD", "Sparkling Soda Water"], [2.0, "#BEF264", "Yuzu Peel Strip"]]],
+      ["Shochu Highball (Chūhai)", "East & Southeast Asian Cocktails", "Tokyo / Osaka, Japan", "highball", "Mugi or Imo Shochu", "Build & Stir", "Ultra-crisp Japanese izakaya highball of shochu and icy soda with citrus.", [[32.0, "#E0F2FE", "Japanese Shochu"], [64.0, "#BAE6FD", "Chilled Soda Water"], [4.0, "#BEF264", "Lemon or Sudachi Slice"]]],
+      ["Matcha Espresso Tonic Spritz", "East & Southeast Asian Cocktails", "Kyoto / Seoul", "highball", "Gin or Botanical Spirit", "Layer & Top", "Earthy ceremonial matcha, crisp tonic, and citrus-spirit lift.", [[28.0, "#E0F2FE", "Botanical Gin or Spirit"], [14.0, "#15803D", "Whisked Ceremonial Matcha"], [54.0, "#BAE6FD", "Chilled Tonic Water"], [4.0, "#BEF264", "Citrus Twist"]]],
+      ["Pandan & Coconut Cooler", "East & Southeast Asian Cocktails", "Bangkok / Singapore", "highball", "White Rum or Gin", "Shake & Top", "Fragrant pandan leaf, coconut milk, and lime over ice.", [[36.0, "#FEF08A", "White Rum or Gin"], [24.0, "#FFFBEB", "Coconut Milk"], [14.0, "#84CC16", "Fresh Lime & Palm Sugar"], [24.0, "#BAE6FD", "Soda Water"], [2.0, "#16A34A", "Pandan Leaf Knot"]]],
 
-      ["Hibiscus & Ginger Craft Ale", "African/Middle Eastern/South Asian Brews", "Lagos / Nairobi", 5.6, 15, "pint", "Craft Ale Yeast", "Dried Hibiscus & Fresh Ginger", "Vibrant amber-crimson ale brewed with dried hibiscus petals and freshly crushed ginger root.", [[70.0, "#D97706", "Pale Ale & Wheat Malt"], [16.0, "#9F1239", "Hibiscus Petal Infusion"], [10.0, "#FDE68A", "Fresh Ginger Root"], [4.0, "#FB7185", "Rosy-Tan Foam"]]],
-      ["Cardamom & Chai Spiced Stout", "African/Middle Eastern/South Asian Brews", "Bengaluru / Mumbai", 6.4, 34, "snifter", "Dark Ale Yeast", "Green Cardamom & Masala Spice", "Dark stout infused with crushed green cardamom, cinnamon bark, and roasted malts.", [[68.0, "#3E1F0D", "Pale, Munich & Chocolate Malt"], [16.0, "#1C1917", "Roasted Barley"], [11.0, "#84CC16", "Cardamom & Masala Spice"], [5.0, "#FEF3C7", "Velvety Tan Foam"]]],
-      ["Sorghum & Millet Heritage Beer", "African/Middle Eastern/South Asian Brews", "Southern & West Africa", 4.8, 16, "mug", "Traditional Heritage Yeast", "Malted Sorghum & Millet", "Heritage grain beer rooted in malted sorghum and millet with hearty earthy warmth.", [[62.0, "#B45309", "Malted Red Sorghum"], [22.0, "#D97706", "Malted Millet & Maize"], [12.0, "#E0F2FE", "Brewing Water"], [4.0, "#FEF3C7", "Creamy Head"]]],
-      ["Rooibos & Fynbos Honey Ale", "African/Middle Eastern/South Asian Brews", "Cape Town, South Africa", 5.5, 13, "pint", "Ale Yeast", "Red Rooibos & Wild Honey", "Amber ale brewed with Cederberg rooibos tea and fynbos honey for warm herbal sweetness.", [[74.0, "#D97706", "Pale & Caramel Malt"], [14.0, "#DC2626", "Red Rooibos Tea"], [8.0, "#F59E0B", "Wildflower Honey"], [4.0, "#FEF3C7", "Warm Foam"]]],
+      ["Hibiscus & Cardamom Sour", "Middle Eastern, South Asian & African", "Cairo / Mumbai", "coupe", "Gin or Spiced Spirit", "Shake & Strain", "Ruby hibiscus infusion, crushed green cardamom, and citrus.", [[46.0, "#E0F2FE", "Gin or Botanical Spirit"], [26.0, "#9F1239", "Hibiscus & Cardamom Steep"], [16.0, "#FACC15", "Fresh Lemon Juice"], [10.0, "#FEF3C7", "Spiced Syrup"], [2.0, "#FB7185", "Rose Petal & Peel"]]],
+      ["Tamarind & Chili Mezcalita", "Middle Eastern, South Asian & African", "Mumbai / Oaxaca", "rocks", "Mezcal or Tequila", "Shake & Strain", "Tangy tamarind, warm chili heat, and smoky agave.", [[46.0, "#E2E8F0", "Mezcal or Blanco Tequila"], [22.0, "#78350F", "Tamarind Concentrate"], [18.0, "#84CC16", "Fresh Lime Juice"], [12.0, "#F59E0B", "Agave & Chili Tincture"], [2.0, "#DC2626", "Chili Rim & Lime"]]],
+      ["Rooibos & Honey Old Fashioned", "Middle Eastern, South Asian & African", "Cape Town, South Africa", "rocks", "Whiskey or Brandy", "Stir & Strain", "Red rooibos tea reduction, fynbos honey, and oak-aged spirit.", [[72.0, "#D97706", "Whiskey or Brandy"], [16.0, "#DC2626", "Rooibos Tea Reduction"], [10.0, "#F59E0B", "Wildflower Honey"], [2.0, "#EA580C", "Orange Twist"]]],
+      ["Pomegranate & Mint Cooler", "Middle Eastern, South Asian & African", "Beirut / Tehran", "highball", "Arrack or Gin", "Build & Stir", "Tart pomegranate, fresh spearmint, and sparkling water.", [[36.0, "#E0F2FE", "Arrack or Gin"], [28.0, "#BE123C", "Pomegranate Juice"], [10.0, "#84CC16", "Fresh Lime Juice"], [22.0, "#BAE6FD", "Sparkling Water"], [4.0, "#16A34A", "Fresh Mint Sprig"]]],
 
-      ["Andean Purple Corn Chicha (Chicha Morada)", "Latin American & Caribbean Chicha/Beers", "Cusco / Andes", 4.5, 20, "tulip", "Traditional / Wild Ferment", "Cinnamon, Clove & Pineapple Peel", "Deep purple-mahogany fermented Andean corn drink spiced with cinnamon, clove, and fruit.", [[64.0, "#78350F", "Purple Maize (Maíz Morado)"], [20.0, "#E0F2FE", "Mountain Spring Water"], [12.0, "#EA580C", "Cinnamon, Clove & Fruit"], [4.0, "#FB7185", "Light Foam"]]],
-      ["Mexican Vienna / Amber Lager", "Latin American & Caribbean Chicha/Beers", "Mexico City / Guadalajara", 5.3, 12, "pilsner", "Amber Lager Yeast", "Noble & Cascade Hops", "Copper-amber lager combining Vienna malt heritage with smooth corn-accented drinkability.", [[74.0, "#D97706", "Vienna & Pilsner Malt"], [16.0, "#FACC15", "Flaked Maize"], [6.5, "#65A30D", "Noble & Cascade Hops"], [3.5, "#FFFBEB", "Creamy White Foam"]]],
-      ["Mango & Chili Tropical IPA", "Latin American & Caribbean Chicha/Beers", "São Paulo / Mexico City", 6.2, 7, "tulip", "Juicy Ale Yeast", "Alphonso Mango & Mild Chili", "Juicy pale ale pairing tropical mango with bright hops and a gentle pepper warmth.", [[72.0, "#F59E0B", "Pale Ale & Wheat Malt"], [16.0, "#FB923C", "Ripe Mango Puree"], [8.5, "#16A34A", "Citra & Mosaic Hops"], [3.5, "#FFFBEB", "White Foam"]]],
-      ["Spiced Rum-Barrel Porter", "Latin American & Caribbean Chicha/Beers", "Kingston / San Juan", 7.8, 32, "snifter", "Barrel-Rested Ale Yeast", "Molasses, Vanilla & Oak", "Rich porter rested in Caribbean rum casks for notes of molasses, oak, and warm spice.", [[68.0, "#3E1F0D", "Pale, Munich & Chocolate Malt"], [16.0, "#78350F", "Dark Molasses & Crystal"], [11.0, "#92400E", "Rum Cask Character"], [5.0, "#FEF3C7", "Tan Foam"]]],
+      ["Pisco Sour", "Latin American & Caribbean Chicha/Beers", "Lima, Peru", "coupe", "Quebranta Pisco", "Shake & Strain", "Peruvian grape brandy shaken with lime, syrup, bitters, and frothy foam.", [[54.0, "#FEF08A", "Peruvian Pisco"], [22.0, "#84CC16", "Fresh Lime Juice"], [14.0, "#E0F2FE", "Simple Syrup"], [8.0, "#F8FAFC", "Foaming Egg White / Aquafaba"], [2.0, "#991B1B", "Bitters Drops"]]],
+      ["Cuba Libre", "Latin American & Caribbean Chicha/Beers", "Havana, Cuba", "highball", "Aged Rum", "Build & Stir", "Rum, cola, and fresh lime wedge over ice.", [[36.0, "#B45309", "Aged or Gold Rum"], [52.0, "#3E1F0D", "Chilled Cola"], [10.0, "#84CC16", "Fresh Lime Juice"], [2.0, "#84CC16", "Lime Wedge"]]],
+      ["Michelada Aperitivo", "Latin American & Caribbean Chicha/Beers", "Mexico City, Mexico", "highball", "Crisp Lager / Non-Alc", "Build & Stir", "Savory-tart lime, tomato-spiced mix, and cold lager over salted rim.", [[56.0, "#FACC15", "Crisp Lager"], [24.0, "#DC2626", "Spiced Tomato & Clamato Mix"], [14.0, "#84CC16", "Fresh Lime Juice"], [6.0, "#EA580C", "Tajín & Salt Rim"]]],
+      ["Guava & Rum Punch", "Latin American & Caribbean Chicha/Beers", "Kingston / San Juan", "rocks", "Caribbean Rum", "Shake & Strain", "Tropical pink guava, rum, lime, and warm nutmeg.", [[42.0, "#D97706", "Caribbean Rum"], [32.0, "#FB7185", "Pink Guava Nectar"], [14.0, "#84CC16", "Fresh Lime & Syrup"], [10.0, "#FB923C", "Orange Juice"], [2.0, "#B45309", "Nutmeg & Lime"]]],
 
-      ["0.0% Hoppy Pilsner", "Non-Alcoholic & Hop Water Brews", "Global Craft", 0.0, 3, "pilsner", "Arrested / Dealcoholized Lager", "Saaz & Hallertau Noble Hops", "Full-flavored alcohol-free pilsner delivering bready malt and noble hop aroma with 0.0% ABV.", [[78.0, "#FACC15", "Pilsner Barley Malt"], [14.0, "#E0F2FE", "Brewing Water"], [5.0, "#16A34A", "Saaz & Hallertau Hops"], [3.0, "#FFFBEB", "Crisp White Foam"]]],
-      ["Sparkling Citra & Mosaic Hop Water", "Non-Alcoholic & Hop Water Brews", "California / Craft", 0.0, 1, "pilsner", "Zero-Grain / Zero-Yeast Infusion", "Citra, Mosaic & Lime Zest", "Crisp, zero-calorie, grain-free sparkling water steeped with dry hops and citrus zest.", [[86.0, "#E0F2FE", "Filtered Sparkling Water"], [10.0, "#22C55E", "Citra & Mosaic Hop Infusion"], [3.0, "#BEF264", "Natural Citrus Essence"], [1.0, "#FFFBEB", "Effervescent Bubbles"]]],
-      ["0.0% Hazy Citra Pale Ale", "Non-Alcoholic & Hop Water Brews", "Modern Craft", 0.0, 5, "tulip", "Low-Gravity / Dealcoholized", "Citra Dry Hops & Soft Oat Body", "Zero-proof hazy pale ale packed with Citra hop character and a smooth oat-softened body.", [[66.0, "#F59E0B", "Pale Malt & Flaked Oats"], [22.0, "#E0F2FE", "Brewing Water"], [8.5, "#16A34A", "Citra Dry Hops"], [3.5, "#FFFBEB", "Creamy Foam"]]],
-      ["0.5% Tart Raspberry Sour", "Non-Alcoholic & Low-ABV Brews", "Modern Craft", 0.5, 9, "flute", "Low-ABV Fruit Sour", "Tart Raspberry & Crisp Acidity", "Low-ABV fruit sour bursting with tart raspberries and refreshing effervescence.", [[62.0, "#E11D48", "Raspberry Puree"], [26.0, "#FDE047", "Wheat & Pilsner Malt"], [8.5, "#E0F2FE", "Brewing Water & Acid"], [3.5, "#FB7185", "Berry-Tinted Foam"]]]
+      ["Garden Cucumber & Mint Fizz", "Zero-Proof Mocktails & Botanicals", "Zero-Proof / Global", "highball", "0.0% Botanical Distillate", "Shake & Top", "Crisp zero-proof cucumber, lime, and mint topped with soda.", [[34.0, "#E0F2FE", "0.0% Botanical Distillate"], [24.0, "#86EFAC", "Fresh Cucumber Juice"], [14.0, "#84CC16", "Fresh Lime & Agave"], [24.0, "#BAE6FD", "Sparkling Soda Water"], [4.0, "#16A34A", "Cucumber Ribbon & Mint"]]],
+      ["Smoked Rosemary Citrus Spritz", "Zero-Proof Mocktails & Botanicals", "Zero-Proof / Global", "goblet", "0.0% Aperitivo", "Build & Stir", "Alcohol-free citrus aperitivo with rosemary and sparkling water.", [[34.0, "#F97316", "0.0% Bitter Citrus Aperitivo"], [20.0, "#FB7185", "Pink Grapefruit Juice"], [42.0, "#BAE6FD", "Sparkling Water"], [4.0, "#16A34A", "Rosemary Sprig & Citrus"]]],
+      ["Spiced Ginger & Apple Shrub", "Zero-Proof Mocktails & Botanicals", "Zero-Proof / Global", "rocks", "0.0% Spiced Infusion", "Shake & Strain", "Tart orchard apple, apple cider shrub, and warm ginger zero-proof sipper.", [[42.0, "#FACC15", "Crisp Orchard Apple Juice"], [22.0, "#F59E0B", "Apple Cider Shrub"], [16.0, "#FDE68A", "Fresh Ginger Syrup"], [16.0, "#BAE6FD", "Sparkling Water"], [4.0, "#EA580C", "Apple Fan & Cinnamon"]]],
+      ["Hibiscus & Berry Zero Fizz", "Zero-Proof Mocktails & Botanicals", "Zero-Proof / Global", "flute", "0.0% Berry Botanical", "Build & Top", "Zero-proof ruby hibiscus and berry spritz with sparkling water.", [[36.0, "#9F1239", "Hibiscus & Berry Infusion"], [18.0, "#FACC15", "Lemon & Honey Syrup"], [42.0, "#BAE6FD", "Sparkling Mineral Water"], [4.0, "#FB7185", "Berry Garnish & Twist"]]]
     ];
 
-    const BEERS = [];
-    (function buildAll552Beers() {
+    const DRINKS = [];
+    (function buildAll552Drinks() {
       const byCat = {};
       CATEGORIES.forEach(c => { byCat[c] = []; });
-      RAW_SEED_BEERS.forEach(item => {
+      RAW_SEED_DRINKS.forEach(item => {
         if (byCat[item[1]]) byCat[item[1]].push(item);
       });
 
-      const BREWING_VARIANTS = [
-        ["Dry-Hopped", 5.0, "#16A34A", "Dry-Hopped Aroma Addition", 0.1, "Hoppy & Aromatic"],
-        ["Barrel-Aged", 4.0, "#78350F", "Oak Barrel Rest", 0.8, "Oak, Vanilla & Warmth"],
-        ["Smoked", 5.0, "#57534E", "Beechwood Smoked Malt", 0.1, "Campfire Smoke & Malt"],
-        ["Blood Orange", 11.0, "#EA580C", "Blood Orange Zest & Juice", -0.2, "Citrus & Bright Zest"],
-        ["Tart Cherry", 12.0, "#BE123C", "Montmorency Cherry Addition", -0.2, "Tart Cherry & Crisp Finish"],
-        ["Honey", 7.0, "#F59E0B", "Raw Wildflower Honey", 0.3, "Floral Honey Sweetness"],
-        ["Cacao Nib", 6.0, "#3E1F0D", "Roasted Cacao Nibs", 0.2, "Dark Chocolate & Roast"],
-        ["Yuzu", 9.0, "#BEF264", "Japanese Yuzu Citrus", -0.1, "Zesty Yuzu & Crisp Body"],
-        ["Ginger", 8.0, "#FDE047", "Fresh Crushed Ginger", 0.0, "Warm Ginger Spice"],
-        ["Coffee", 6.0, "#29150C", "Cold-Brew Coffee Extract", 0.1, "Roasted Coffee & Malt"],
-        ["Passionfruit", 12.0, "#F59E0B", "Passionfruit Puree", -0.2, "Tropical Tartness"],
-        ["Hibiscus", 10.0, "#9F1239", "Hibiscus Flower Steep", -0.1, "Tart Berry & Floral"],
-        ["Peach", 11.0, "#FB923C", "Ripe White Peach", -0.2, "Stone Fruit & Smoothness"],
-        ["Lime Zest", 7.0, "#84CC16", "Fresh Lime Zest", 0.0, "Bright Key Lime"],
-        ["Espresso", 5.0, "#1C1917", "Fresh Espresso Infusion", 0.1, "Rich Espresso Crema"],
-        ["Vanilla Bean", 4.0, "#FEF3C7", "Madagascar Vanilla Bean", 0.1, "Creamy Vanilla"],
-        ["Grapefruit", 10.0, "#FB7185", "Ruby Grapefruit Zest", -0.1, "Zesty Grapefruit"],
-        ["Cardamom", 5.0, "#65A30D", "Green Cardamom Pod", 0.0, "Aromatic Spice"],
-        ["Mango", 12.0, "#FBBF24", "Alphonso Mango Puree", -0.2, "Juicy Tropical Fruit"],
-        ["Maple", 7.0, "#92400E", "Grade-A Maple Syrup", 0.3, "Rich Maple Sweetness"]
+      const MIXOLOGY_VARIANTS = [
+        ["Smoked", 5.0, "#57534E", "Smoked Rosemary / Wood Smoke", "Smoked take on"],
+        ["Blood Orange", 11.0, "#EA580C", "Blood Orange Juice & Zest", "Blood orange twist on"],
+        ["Hibiscus", 10.0, "#9F1239", "Hibiscus Infusion", "Ruby hibiscus spin on"],
+        ["Passionfruit", 12.0, "#F59E0B", "Passionfruit Nectar", "Tropical passionfruit take on"],
+        ["Ginger", 9.0, "#FDE68A", "Fresh Ginger Syrup", "Ginger-spiced riff on"],
+        ["Yuzu", 9.0, "#BEF264", "Japanese Yuzu Citrus", "Yuzu-brightened riff on"],
+        ["Cucumber", 11.0, "#86EFAC", "Fresh Cucumber Juice", "Crisp cucumber variation of"],
+        ["Pomegranate", 10.0, "#BE123C", "Pomegranate Reduction", "Tart pomegranate spin on"],
+        ["Lavender", 6.0, "#C084FC", "Culinary Lavender Syrup", "Aromatic lavender take on"],
+        ["Pineapple", 12.0, "#FACC15", "Cold-Pressed Pineapple", "Pineapple-forward spin on"],
+        ["Grapefruit", 11.0, "#FB7185", "Ruby Grapefruit Juice", "Grapefruit-lifted riff on"],
+        ["Honey", 8.0, "#F59E0B", "Raw Blossom Honey", "Honey-sweetened take on"],
+        ["Mint", 7.0, "#16A34A", "Muddled Garden Mint", "Herbaceous mint riff on"],
+        ["Mango", 12.0, "#FB923C", "Alphonso Mango Puree", "Velvety mango variation of"],
+        ["Cardamom", 6.0, "#65A30D", "Crushed Cardamom Syrup", "Cardamom-spiced riff on"],
+        ["Blackberry", 11.0, "#7E22CE", "Muddled Blackberry", "Dark berry riff on"],
+        ["Lime", 9.0, "#84CC16", "Fresh Key Lime", "Key lime bright riff on"],
+        ["Peach", 11.0, "#FDBA74", "White Peach Nectar", "Stone-fruit take on"],
+        ["Cinnamon", 6.0, "#92400E", "Cinnamon Bark Syrup", "Warm cinnamon riff on"],
+        ["Coconut", 10.0, "#FFFBEB", "Coconut Water / Cream", "Coconut-accented riff on"]
       ];
 
       const usedNames = new Set();
@@ -726,14 +748,14 @@
         seeds.forEach(s => {
           if (!usedNames.has(s[0])) {
             usedNames.add(s[0]);
-            BEERS.push(hydrateBeerTuple(s, BEERS.length));
+            DRINKS.push(hydrateDrinkTuple(s, DRINKS.length));
           }
         });
 
         let seedIdx = 0;
-        while (BEERS.filter(b => b.category === cat).length < 46) {
+        while (DRINKS.filter(d => d.category === cat).length < 46) {
           const base = seeds[seedIdx % seeds.length];
-          const v = BREWING_VARIANTS[varCursor % BREWING_VARIANTS.length];
+          const v = MIXOLOGY_VARIANTS[varCursor % MIXOLOGY_VARIANTS.length];
           seedIdx++;
           varCursor++;
 
@@ -742,37 +764,31 @@
           usedNames.add(candidateName);
 
           const addPct = v[1];
-          const clonedSlices = base[9].map(sl => [sl[0], sl[1], sl[2]]);
+          const clonedSlices = base[7].map(sl => [sl[0], sl[1], sl[2]]);
           clonedSlices.sort((a, b) => b[0] - a[0]);
-          if (clonedSlices[0][0] > addPct + 14) {
+          if (clonedSlices[0][0] > addPct + 12) {
             clonedSlices[0][0] = Number((clonedSlices[0][0] - addPct).toFixed(2));
             clonedSlices.push([addPct, v[2], v[3]]);
           }
-
-          const isZeroProof = Number(base[3]) === 0 || /Non-Alcoholic|Hop Water/i.test(cat);
-          const newAbv = isZeroProof ? 0 : Math.max(0.5, Number((Number(base[3]) + v[4]).toFixed(1)));
 
           const derived = [
             candidateName,
             cat,
             base[2],
-            newAbv,
+            base[3],
             base[4],
             base[5],
-            base[6],
-            `${v[5]} • ${base[7]}`,
-            `${v[0]} take on ${base[0]}: ${base[8]}`,
+            `${v[4]} ${base[0]}: ${base[6]}`,
             clonedSlices
           ];
-          BEERS.push(hydrateBeerTuple(derived, BEERS.length));
+          DRINKS.push(hydrateDrinkTuple(derived, DRINKS.length));
         }
       });
     })();
 
-    function hydrateBeerTuple(tuple, index) {
-      const [name, category, origin, abv, srm, rawGlass, yeast, hops, note, rawIngredients] = tuple;
+    function hydrateDrinkTuple(tuple, index) {
+      const [name, category, origin, rawGlass, spirit, method, note, rawIngredients] = tuple;
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-      const abvNum = Number(abv) || 0;
 
       const items = rawIngredients.map(([pct, hex, ing]) => ({
         pct: Math.max(0.1, Number(pct) || 1),
@@ -780,11 +796,11 @@
         name: String(ing)
       }));
 
-      // Include a 0.1% micro-addition so the 2.2° visual floor is always exercised
+      // Include a 0.1% micro-garnish / bitters / saline slice so small-slice rendering & callouts are always exercised
       items.push({
         pct: 0.1,
         hex: "#38BDF8",
-        name: "Water Salts / Aroma Micro-Dose"
+        name: "Bitters / Saline Micro-Accent"
       });
 
       const minFloor = 0.1;
@@ -801,24 +817,36 @@
         }
       });
 
-      const srmNum = Number(srm) || 6;
-      const srmBucket = srmNum <= 6 ? "pale" : srmNum <= 17 ? "amber" : "dark";
+      const baseMl = /highball|spritz|collins|mug|tiki|hurricane/i.test(rawGlass) ? 150 : /shot/i.test(rawGlass) ? 45 : 90;
+      const prepText = buildPreparationText(name, method, rawGlass, spirit);
 
       return {
         id: `${slug}-${index}`,
         name,
         category,
         origin,
-        abv: abvNum === 0 ? "0.0% ABV" : `${abvNum.toFixed(1)}% ABV`,
-        abvNum,
-        srm: srmNum,
-        srmBucket,
-        glass: rawGlass || "pint",
-        yeast: yeast || "Ale Yeast",
-        hops: hops || "Noble & Craft Hops",
+        glass: rawGlass || "rocks",
+        spirit: spirit || "House Spirit",
+        method: method || "Shake & Strain",
+        baseMl,
+        prep: prepText,
         note,
         slices: items
       };
+    }
+
+    function buildPreparationText(name, method, glass, spirit) {
+      const glassName = formatGlassLabel(glass);
+      if (/stir/i.test(method)) {
+        return `Measure ${spirit} and modifiers into a mixing glass with cracked ice. Stir briskly for 20–25 seconds until chilled and glossy, then strain into a ${glassName} and express garnish.`;
+      }
+      if (/top/i.test(method)) {
+        return `Shake core base and citrus over fresh ice for 12 seconds, fine-strain into a chilled ${glassName}, top with sparkling mixer, and finish with garnish.`;
+      }
+      if (/blend/i.test(method)) {
+        return `Combine ingredients with crushed ice and pulse until smooth and frosty; pour into a ${glassName} and garnish generously.`;
+      }
+      return `Add ${spirit}, modifiers, and citrus to a shaker tin with plenty of ice. Shake hard for 12–15 seconds until cold, strain into a ${glassName}, and garnish.`;
     }
 
     function formatPctLabel(pct) {
@@ -831,23 +859,23 @@
     // 2. STATE & PERSISTENCE
     // =========================================================================
     const RANKS = [
-      { minXp: 0, title: "Apprentice Cellarhand", short: "Cellarhand" },
-      { minXp: 300, title: "Craft Brewer", short: "Brewer" },
-      { minXp: 900, title: "Head Zymurgist", short: "Zymurgist" },
-      { minXp: 2000, title: "Master Brewmaster", short: "Brewmaster" },
-      { minXp: 4000, title: "Grand Malt & Hop Alchemist", short: "Alchemist" }
+      { minXp: 0, title: "Apprentice Barback", short: "Barback" },
+      { minXp: 300, title: "Cocktail Bartender", short: "Bartender" },
+      { minXp: 900, title: "Head Mixologist", short: "Mixologist" },
+      { minXp: 2000, title: "Master Beverage Director", short: "Director" },
+      { minXp: 4000, title: "Grand Alchemist of the Bar", short: "Alchemist" }
     ];
 
     const BADGES = [
-      { id: "first", icon: "🍺", name: "First Pour", desc: "Solve 1 beer style", check: s => s.totalSolved >= 1 },
-      { id: "streak5", icon: "🔥", name: "Taproom Rush", desc: "5-style streak", check: s => s.bestStreak >= 5 },
-      { id: "streak15", icon: "⚡", name: "Brewday Ace", desc: "15-style streak", check: s => s.bestStreak >= 15 },
-      { id: "master25", icon: "📚", name: "Tap List", desc: "Master 25 styles", check: s => s.masteredIds.length >= 25 },
-      { id: "master150", icon: "🌍", name: "World Zymurgist", desc: "Master 150 styles", check: s => s.masteredIds.length >= 150 },
-      { id: "master552", icon: "👑", name: "Grand Global Brewer", desc: "Master all 552 styles", check: s => s.masteredIds.length >= 552 }
+      { id: "first", icon: "🍸", name: "First Pour", desc: "Solve 1 cocktail or mocktail", check: s => s.totalSolved >= 1 },
+      { id: "streak5", icon: "🔥", name: "Rush Hour", desc: "5-drink streak", check: s => s.bestStreak >= 5 },
+      { id: "streak15", icon: "⚡", name: "Speed Rail Ace", desc: "15-drink streak", check: s => s.bestStreak >= 15 },
+      { id: "master25", icon: "📚", name: "House Menu", desc: "Master 25 drinks", check: s => s.masteredIds.length >= 25 },
+      { id: "master150", icon: "🌍", name: "World Bartender", desc: "Master 150 drinks", check: s => s.masteredIds.length >= 150 },
+      { id: "master552", icon: "👑", name: "Grand Global Mixologist", desc: "Master all 552 drinks", check: s => s.masteredIds.length >= 552 }
     ];
 
-    let stats = loadStorage("bp_stats_v4", {
+    let stats = loadStorage("cp_stats_v5", {
       xp: 0,
       totalSolved: 0,
       totalAttempts: 0,
@@ -855,8 +883,9 @@
       masteredIds: []
     });
 
-    let prefs = loadStorage("bp_prefs_v4", {
+    let prefs = loadStorage("cp_prefs_v5", {
       theme: "speakeasy",
+      units: "metric", // "metric" (mL) or "imperial" (oz)
       sound: true,
       haptics: true,
       colorblind: false
@@ -867,9 +896,8 @@
       gameMode: "classic",
       inputMode: "choice",
       categoryFilter: "all",
-      srmFilter: "all",
-      pool: [...BEERS],
-      currentBeer: null,
+      pool: [...DRINKS],
+      currentDrink: null,
       choices: [],
       eliminatedIds: new Set(),
       usedLifelines: { "5050": false, pct: false, glass: false },
@@ -887,10 +915,11 @@
       blitzTimer: null,
       dailyQueue: [],
       dailyIndex: 0,
-      atlasFiltered: [...BEERS],
+      atlasFiltered: [...DRINKS],
       atlasIndex: 0,
       atlasExploded: false,
-      atlasSelectedIdx: null
+      atlasSelectedIdx: null,
+      batchServings: 1
     };
 
     function loadStorage(key, fallback) {
@@ -901,8 +930,27 @@
         return { ...fallback };
       }
     }
-    function saveStats() { try { localStorage.setItem("bp_stats_v4", JSON.stringify(stats)); } catch (e) {} }
-    function savePrefs() { try { localStorage.setItem("bp_prefs_v4", JSON.stringify(prefs)); } catch (e) {} }
+    function saveStats() { try { localStorage.setItem("cp_stats_v5", JSON.stringify(stats)); } catch (e) {} }
+    function savePrefs() { try { localStorage.setItem("cp_prefs_v5", JSON.stringify(prefs)); } catch (e) {} }
+
+    function formatVolumeFromPct(pct, baseMl, servings = 1) {
+      const totalMl = Math.max(0.2, (Number(pct) / 100) * (baseMl || 90) * Math.max(1, Number(servings) || 1));
+      if (prefs.units === "imperial") {
+        const oz = totalMl / 29.5735;
+        if (oz < 0.12) return `${(oz * 6).toFixed(1)} dash`;
+        return `${oz.toFixed(2)} oz`;
+      }
+      if (totalMl < 1.2) return `${totalMl.toFixed(1)} mL`;
+      return `${Math.round(totalMl)} mL`;
+    }
+
+    function formatTotalBatchVolume(baseMl, servings = 1) {
+      const totalMl = (baseMl || 90) * Math.max(1, Number(servings) || 1);
+      if (prefs.units === "imperial") {
+        return `${(totalMl / 29.5735).toFixed(2)} oz (${Math.round(totalMl)} mL)`;
+      }
+      return `${Math.round(totalMl)} mL (${(totalMl / 29.5735).toFixed(2)} oz)`;
+    }
 
     // =========================================================================
     // 3. AUDIO & TOAST HELPERS
@@ -949,7 +997,7 @@
     }
 
     let toastTimer = null;
-    function showToast(msg, icon = "🍺") {
+    function showToast(msg, icon = "🍸") {
       const el = document.getElementById("toastBanner");
       document.getElementById("toastIcon").textContent = icon;
       document.getElementById("toastText").textContent = msg;
@@ -963,7 +1011,7 @@
     }
 
     // =========================================================================
-    // 4. SVG PIE CHART ENGINE (EXPLICIT SVG NS, 2.2° FLOOR, 13.5PX CALLOUTS)
+    // 4. SVG PIE CHART ENGINE (COLOR-MATCHED LEADER LINES ANCHORED TO TRANSLATED SLICE EDGE)
     // =========================================================================
     const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -1008,8 +1056,8 @@
       return rawDegs.map(deg => (deg < minDeg ? minDeg : minDeg + (deg - minDeg) * scale));
     }
 
-    function renderSolidPieWithCallouts(svgEl, beer, opts = {}) {
-      if (!svgEl || !beer) return;
+    function renderSolidPieWithCallouts(svgEl, drink, opts = {}) {
+      if (!svgEl || !drink) return;
       try {
         svgEl.setAttribute("xmlns", SVG_NS);
         svgEl.setAttribute("viewBox", "-380 -180 760 360");
@@ -1026,78 +1074,58 @@
           onSliceTap = null
         } = opts;
 
-        svgEl.innerHTML = "";
-        const slices = beer.slices || [];
+        const slices = drink.slices || [];
         const sweeps = computeVisualSweeps(slices);
         let cursorDeg = -90;
 
-        const nodes = [];
+        // Compute per-slice radial fan-out offset along each slice's bisector
+        const sliceGeometry = [];
         for (let i = 0; i < slices.length; i++) {
+          const startDeg = cursorDeg;
           const sweepDeg = sweeps[i];
-          const midDeg = cursorDeg + sweepDeg / 2;
-          const isSelected = selectedIdx === i;
-          const offset = isSelected ? 16 : exploded ? (slices[i].pct <= 3 ? 14 : 7) : 0;
+          const endDeg = startDeg + sweepDeg;
+          const midDeg = startDeg + sweepDeg / 2;
           const rad = (midDeg * Math.PI) / 180;
-          const dx = Math.cos(rad) * offset;
-          const dy = Math.sin(rad) * offset;
 
-          const sliceGroup = document.createElementNS(SVG_NS, "g");
-          sliceGroup.setAttribute("class", "pie-slice-group");
-          sliceGroup.setAttribute("transform", `translate(${dx.toFixed(2)}, ${dy.toFixed(2)})`);
+          const isSelected = selectedIdx === i;
+          const fanDist = exploded
+            ? (slices[i].pct <= 2 ? 26 : slices[i].pct <= 10 ? 18 : 13)
+            : 0;
+          const selectBoost = isSelected ? 12 : 0;
+          const totalOffset = fanDist + selectBoost;
 
-          const path = document.createElementNS(SVG_NS, "path");
-          path.setAttribute("d", buildSolidWedgePath(0, 0, radius, cursorDeg, cursorDeg + sweepDeg));
-          path.setAttribute("fill", slices[i].hex);
-          path.setAttribute("stroke", "rgba(9, 11, 16, 0.82)");
-          path.setAttribute("stroke-width", slices[i].pct <= 2 ? "1.1" : "1.75");
-          sliceGroup.appendChild(path);
+          const dx = Math.cos(rad) * totalOffset;
+          const dy = Math.sin(rad) * totalOffset;
 
-          if ((showPercentages || prefs.colorblind) && slices[i].pct >= 8) {
-            const labelPt = polarToXY(0, 0, radius * 0.62, midDeg);
-            const txt = document.createElementNS(SVG_NS, "text");
-            txt.setAttribute("x", labelPt.x.toFixed(1));
-            txt.setAttribute("y", labelPt.y.toFixed(1));
-            txt.setAttribute("text-anchor", "middle");
-            txt.setAttribute("dominant-baseline", "middle");
-            txt.setAttribute("fill", getContrastInk(slices[i].hex));
-            txt.setAttribute("font-size", prefs.colorblind && !showPercentages ? "9.5" : "12");
-            txt.setAttribute("font-weight", "700");
-            txt.setAttribute("font-family", "JetBrains Mono, monospace");
-            txt.setAttribute("pointer-events", "none");
-            txt.textContent = showPercentages ? formatPctLabel(slices[i].pct) : slices[i].hex;
-            sliceGroup.appendChild(txt);
-          }
-
-          if (onSliceTap) {
-            sliceGroup.addEventListener("click", e => {
-              e.stopPropagation();
-              onSliceTap(i, slices[i]);
-            });
-          }
-
-          svgEl.appendChild(sliceGroup);
-
-          const edgePt = polarToXY(dx, dy, radius + 2, midDeg);
+          // Anchor leader line strictly on the translated slice's outer arc
+          const edgePt = polarToXY(dx, dy, radius + 1.5, midDeg);
           const elbowPt = polarToXY(dx, dy, radius + 18, midDeg);
           const isRight = Math.cos(rad) >= 0;
 
-          nodes.push({
+          sliceGeometry.push({
             idx: i,
             slice: slices[i],
-            isRight,
+            startDeg,
+            endDeg,
+            midDeg,
+            rad,
+            dx,
+            dy,
             edgePt,
             elbowPt,
             targetY: elbowPt.y,
             finalY: elbowPt.y,
+            isRight,
             labelX: isRight ? calloutSpanX : -calloutSpanX
           });
 
-          cursorDeg += sweepDeg;
+          cursorDeg = endDeg;
         }
 
-        const minSpacing = 21;
+        // Prevent overlapping external callout labels on left & right sides
+        const minSpacing = 22;
         ["right", "left"].forEach(side => {
-          const sideNodes = nodes
+          const sideNodes = sliceGeometry
             .filter(n => (side === "right" ? n.isRight : !n.isRight))
             .sort((a, b) => a.targetY - b.targetY);
 
@@ -1118,35 +1146,138 @@
           }
         });
 
-        nodes.forEach(n => {
-          const isSelected = selectedIdx === n.idx;
-          const calloutG = document.createElementNS(SVG_NS, "g");
-          calloutG.setAttribute("class", "callout-group");
-          if (selectedIdx !== null && !isSelected) calloutG.setAttribute("opacity", "0.55");
+        // Layer 1: Leader lines & anchor dots (rendered below slices so lines originate cleanly at slice outer rim)
+        let linesLayer = svgEl.querySelector("#cp-lines-layer");
+        let slicesLayer = svgEl.querySelector("#cp-slices-layer");
+        let calloutsLayer = svgEl.querySelector("#cp-callouts-layer");
 
+        if (!linesLayer || !slicesLayer || !calloutsLayer) {
+          svgEl.innerHTML = "";
+          linesLayer = document.createElementNS(SVG_NS, "g");
+          linesLayer.setAttribute("id", "cp-lines-layer");
+          slicesLayer = document.createElementNS(SVG_NS, "g");
+          slicesLayer.setAttribute("id", "cp-slices-layer");
+          calloutsLayer = document.createElementNS(SVG_NS, "g");
+          calloutsLayer.setAttribute("id", "cp-callouts-layer");
+          svgEl.appendChild(linesLayer);
+          svgEl.appendChild(slicesLayer);
+          svgEl.appendChild(calloutsLayer);
+        }
+
+        // Sync slices
+        const existingSlices = slicesLayer.querySelectorAll("g.pie-slice-group");
+        if (existingSlices.length !== sliceGeometry.length) {
+          slicesLayer.innerHTML = "";
+          sliceGeometry.forEach(g => {
+            const sg = document.createElementNS(SVG_NS, "g");
+            sg.setAttribute("class", "pie-slice-group");
+            sg.dataset.sliceIdx = String(g.idx);
+
+            const path = document.createElementNS(SVG_NS, "path");
+            path.setAttribute("d", buildSolidWedgePath(0, 0, radius, g.startDeg, g.endDeg));
+            path.setAttribute("fill", g.slice.hex);
+            path.setAttribute("stroke", "rgba(9, 11, 16, 0.85)");
+            path.setAttribute("stroke-width", g.slice.pct <= 2 ? "1.1" : "1.75");
+            sg.appendChild(path);
+
+            if (onSliceTap) {
+              sg.addEventListener("click", e => {
+                e.stopPropagation();
+                onSliceTap(g.idx, g.slice);
+              });
+            }
+            slicesLayer.appendChild(sg);
+          });
+        }
+
+        slicesLayer.querySelectorAll("g.pie-slice-group").forEach((sg, i) => {
+          const g = sliceGeometry[i];
+          if (!g) return;
+          sg.style.transform = `translate(${g.dx.toFixed(2)}px, ${g.dy.toFixed(2)}px)`;
+          sg.style.opacity = selectedIdx !== null && selectedIdx !== g.idx ? "0.72" : "1";
+
+          const path = sg.querySelector("path");
+          if (path) {
+            path.setAttribute("d", buildSolidWedgePath(0, 0, radius, g.startDeg, g.endDeg));
+            path.setAttribute("fill", g.slice.hex);
+          }
+
+          let innerTxt = sg.querySelector("text.slice-inner-label");
+          if ((showPercentages || prefs.colorblind) && g.slice.pct >= 8) {
+            if (!innerTxt) {
+              innerTxt = document.createElementNS(SVG_NS, "text");
+              innerTxt.setAttribute("class", "slice-inner-label");
+              innerTxt.setAttribute("text-anchor", "middle");
+              innerTxt.setAttribute("dominant-baseline", "middle");
+              innerTxt.setAttribute("pointer-events", "none");
+              sg.appendChild(innerTxt);
+            }
+            const labelPt = polarToXY(0, 0, radius * 0.62, g.midDeg);
+            innerTxt.setAttribute("x", labelPt.x.toFixed(1));
+            innerTxt.setAttribute("y", labelPt.y.toFixed(1));
+            innerTxt.setAttribute("fill", getContrastInk(g.slice.hex));
+            innerTxt.setAttribute("font-size", prefs.colorblind && !showPercentages ? "9.5" : "12");
+            innerTxt.setAttribute("font-weight", "700");
+            innerTxt.setAttribute("font-family", "JetBrains Mono, monospace");
+            innerTxt.textContent = showPercentages ? formatPctLabel(g.slice.pct) : g.slice.hex;
+          } else if (innerTxt) {
+            innerTxt.remove();
+          }
+        });
+
+        // Sync color-matched polyline leader lines & external callout labels
+        linesLayer.innerHTML = "";
+        calloutsLayer.innerHTML = "";
+
+        sliceGeometry.forEach(n => {
+          const isSelected = selectedIdx === n.idx;
           const shelfX = n.isRight ? n.labelX - 7 : n.labelX + 7;
+          const lineColor = n.slice.hex;
+
+          const lineG = document.createElementNS(SVG_NS, "g");
+          lineG.setAttribute("opacity", selectedIdx !== null && !isSelected ? "0.35" : "1");
+
           const poly = document.createElementNS(SVG_NS, "polyline");
           poly.setAttribute(
             "points",
             `${n.edgePt.x.toFixed(1)},${n.edgePt.y.toFixed(1)} ${n.elbowPt.x.toFixed(1)},${n.finalY.toFixed(1)} ${shelfX.toFixed(1)},${n.finalY.toFixed(1)}`
           );
           poly.setAttribute("fill", "none");
-          poly.setAttribute("stroke", n.slice.hex);
-          poly.setAttribute("stroke-width", isSelected ? "2.6" : "1.75");
-          poly.setAttribute("stroke-opacity", "0.95");
-          calloutG.appendChild(poly);
+          poly.setAttribute("stroke", lineColor);
+          poly.setAttribute("stroke-width", isSelected ? "2.7" : "1.8");
+          poly.setAttribute("stroke-linejoin", "round");
+          poly.setAttribute("stroke-linecap", "round");
+          lineG.appendChild(poly);
 
           const dot = document.createElementNS(SVG_NS, "circle");
           dot.setAttribute("cx", n.edgePt.x.toFixed(1));
           dot.setAttribute("cy", n.edgePt.y.toFixed(1));
-          dot.setAttribute("r", isSelected ? "4.2" : "3");
-          dot.setAttribute("fill", n.slice.hex);
+          dot.setAttribute("r", isSelected ? "4.4" : "3.1");
+          dot.setAttribute("fill", lineColor);
           dot.setAttribute("stroke", "#090b10");
-          dot.setAttribute("stroke-width", "1.1");
-          calloutG.appendChild(dot);
+          dot.setAttribute("stroke-width", "1.2");
+          lineG.appendChild(dot);
 
+          linesLayer.appendChild(lineG);
+
+          const calloutG = document.createElementNS(SVG_NS, "g");
+          calloutG.setAttribute("class", "callout-group");
+          calloutG.setAttribute("opacity", selectedIdx !== null && !isSelected ? "0.5" : "1");
+
+          // Small color swatch indicator beside callout text so match to slice is unmistakable
+          const swatchX = n.isRight ? n.labelX + 4 : n.labelX - 4;
+          const swatch = document.createElementNS(SVG_NS, "circle");
+          swatch.setAttribute("cx", swatchX.toFixed(1));
+          swatch.setAttribute("cy", n.finalY.toFixed(1));
+          swatch.setAttribute("r", "3.6");
+          swatch.setAttribute("fill", lineColor);
+          swatch.setAttribute("stroke", "rgba(255,255,255,0.4)");
+          swatch.setAttribute("stroke-width", "0.8");
+          calloutG.appendChild(swatch);
+
+          const textX = n.isRight ? n.labelX + 12 : n.labelX - 12;
           const textEl = document.createElementNS(SVG_NS, "text");
-          textEl.setAttribute("x", n.labelX.toFixed(1));
+          textEl.setAttribute("x", textX.toFixed(1));
           textEl.setAttribute("y", (n.finalY + 4.2).toFixed(1));
           textEl.setAttribute("text-anchor", n.isRight ? "start" : "end");
           textEl.setAttribute("fill", isSelected ? "#fbbf24" : "#f1f5f9");
@@ -1155,7 +1286,7 @@
           textEl.setAttribute("font-family", "system-ui, -apple-system, sans-serif");
 
           let labelStr = n.slice.name;
-          if (labelStr.length > 28) labelStr = `${labelStr.slice(0, 26)}…`;
+          if (labelStr.length > 26) labelStr = `${labelStr.slice(0, 24)}…`;
           if (showPercentages) {
             labelStr = `${labelStr} (${formatPctLabel(n.slice.pct)})`;
           } else if (prefs.colorblind) {
@@ -1171,7 +1302,7 @@
             });
           }
 
-          svgEl.appendChild(calloutG);
+          calloutsLayer.appendChild(calloutG);
         });
       } catch (err) {
         console.error("CocktailPie SVG render error:", err);
@@ -1179,8 +1310,68 @@
     }
 
     // =========================================================================
-    // 6. MULTI-PASS THEME-ADAPTIVE HTML5 CANVAS GLASSWARE (15 GLASS TYPES)
+    // 5. MULTI-PASS THEME-ADAPTIVE HTML5 CANVAS GLASSWARE (16 GLASS TYPES)
     // =========================================================================
+    const THEME_LIGHTING = {
+      speakeasy: {
+        ambientGlow: "rgba(245, 158, 11, 0.22)",
+        barTop: "#111624",
+        barReflection: "rgba(245, 158, 11, 0.08)",
+        barEdge: "rgba(248, 250, 252, 0.14)",
+        crystalTint: "rgba(226, 232, 240, 0.14)",
+        crystalEdge: "rgba(248, 250, 252, 0.72)",
+        specular: "rgba(255, 255, 255, 0.56)"
+      },
+      stout: {
+        ambientGlow: "rgba(251, 191, 36, 0.24)",
+        barTop: "#1d140c",
+        barReflection: "rgba(251, 191, 36, 0.09)",
+        barEdge: "rgba(254, 243, 199, 0.16)",
+        crystalTint: "rgba(254, 243, 199, 0.15)",
+        crystalEdge: "rgba(254, 243, 199, 0.78)",
+        specular: "rgba(255, 251, 235, 0.60)"
+      },
+      lambic: {
+        ambientGlow: "rgba(244, 63, 94, 0.24)",
+        barTop: "#1d0f16",
+        barReflection: "rgba(251, 113, 133, 0.09)",
+        barEdge: "rgba(255, 228, 230, 0.16)",
+        crystalTint: "rgba(255, 228, 230, 0.14)",
+        crystalEdge: "rgba(255, 228, 230, 0.75)",
+        specular: "rgba(255, 241, 242, 0.58)"
+      },
+      hopcellar: {
+        ambientGlow: "rgba(16, 185, 129, 0.24)",
+        barTop: "#0c1f18",
+        barReflection: "rgba(52, 211, 153, 0.09)",
+        barEdge: "rgba(209, 250, 229, 0.16)",
+        crystalTint: "rgba(209, 250, 229, 0.14)",
+        crystalEdge: "rgba(209, 250, 229, 0.75)",
+        specular: "rgba(236, 253, 245, 0.58)"
+      }
+    };
+
+    function hexToRgb(hex) {
+      const h = (hex || "#F59E0B").replace("#", "");
+      return {
+        r: parseInt(h.slice(0, 2), 16) || 245,
+        g: parseInt(h.slice(2, 4), 16) || 158,
+        b: parseInt(h.slice(4, 6), 16) || 11
+      };
+    }
+
+    function shadeHex(hex, factor) {
+      const { r, g, b } = hexToRgb(hex);
+      const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+      return `rgb(${clamp(r * factor)}, ${clamp(g * factor)}, ${clamp(b * factor)})`;
+    }
+
+    function getDrinkLiquidHex(drink) {
+      if (!drink || !Array.isArray(drink.slices) || drink.slices.length === 0) return "#F59E0B";
+      const mainSlice = [...drink.slices].sort((a, b) => b.pct - a.pct)[0];
+      return mainSlice ? mainSlice.hex : "#F59E0B";
+    }
+
     function getGlassGeometry(glassType) {
       switch (glassType) {
         case "martini":
@@ -1626,310 +1817,6 @@
       }
     }
 
-    // =========================================================================
-    // 7. QUIZ MODES, FILTERS, LIFELINES & SCORING
-    // =========================================================================
-    const THEME_LIGHTING = {
-      speakeasy: {
-        ambientGlow: "rgba(245, 158, 11, 0.22)",
-        barTop: "#111624",
-        barEdge: "rgba(248, 250, 252, 0.14)",
-        crystalTint: "rgba(226, 232, 240, 0.14)",
-        crystalEdge: "rgba(248, 250, 252, 0.72)",
-        specular: "rgba(255, 255, 255, 0.56)"
-      },
-      stout: {
-        ambientGlow: "rgba(251, 191, 36, 0.24)",
-        barTop: "#1d140c",
-        barEdge: "rgba(254, 243, 199, 0.16)",
-        crystalTint: "rgba(254, 243, 199, 0.15)",
-        crystalEdge: "rgba(254, 243, 199, 0.78)",
-        specular: "rgba(255, 251, 235, 0.60)"
-      },
-      lambic: {
-        ambientGlow: "rgba(244, 63, 94, 0.24)",
-        barTop: "#1d0f16",
-        barEdge: "rgba(255, 228, 230, 0.16)",
-        crystalTint: "rgba(255, 228, 230, 0.14)",
-        crystalEdge: "rgba(255, 228, 230, 0.75)",
-        specular: "rgba(255, 241, 242, 0.58)"
-      },
-      hopcellar: {
-        ambientGlow: "rgba(16, 185, 129, 0.24)",
-        barTop: "#0c1f18",
-        barEdge: "rgba(209, 250, 229, 0.16)",
-        crystalTint: "rgba(209, 250, 229, 0.14)",
-        crystalEdge: "rgba(209, 250, 229, 0.75)",
-        specular: "rgba(236, 253, 245, 0.58)"
-      }
-    };
-
-    function hexToRgb(hex) {
-      const h = (hex || "#F59E0B").replace("#", "");
-      return {
-        r: parseInt(h.slice(0, 2), 16) || 245,
-        g: parseInt(h.slice(2, 4), 16) || 158,
-        b: parseInt(h.slice(4, 6), 16) || 11
-      };
-    }
-
-    function shadeHex(hex, factor) {
-      const { r, g, b } = hexToRgb(hex);
-      const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
-      return `rgb(${clamp(r * factor)}, ${clamp(g * factor)}, ${clamp(b * factor)})`;
-    }
-
-    function srmToBeerHex(srm) {
-      const n = Number(srm) || 6;
-      if (n <= 2) return "#E0F2FE";
-      if (n <= 4) return "#FDE047";
-      if (n <= 7) return "#FACC15";
-      if (n <= 12) return "#F59E0B";
-      if (n <= 18) return "#B45309";
-      if (n <= 28) return "#451A03";
-      return "#1C1917";
-    }
-
-    function getVesselGeometry(glassType) {
-      switch (glassType) {
-        case "pilsner":
-          return {
-            stemmed: true, rimY: 36, rimRx: 36, liquidY: 56, liquidRx: 34,
-            bowlBottomY: 164, stemBottomY: 204, footRx: 38, shamH: 6,
-            traceOuter(ctx) {
-              ctx.moveTo(160 - 36, 36);
-              ctx.lineTo(160 - 20, 164);
-              ctx.lineTo(160 + 20, 164);
-              ctx.lineTo(160 + 36, 36);
-              ctx.closePath();
-            },
-            traceInner(ctx) {
-              ctx.moveTo(160 - 32, 38);
-              ctx.lineTo(160 - 17, 158);
-              ctx.lineTo(160 + 17, 158);
-              ctx.lineTo(160 + 32, 38);
-              ctx.closePath();
-            }
-          };
-        case "weizen":
-          return {
-            stemmed: true, rimY: 34, rimRx: 42, liquidY: 54, liquidRx: 36,
-            bowlBottomY: 166, stemBottomY: 204, footRx: 40, shamH: 6,
-            traceOuter(ctx) {
-              ctx.moveTo(160 - 42, 34);
-              ctx.bezierCurveTo(160 - 30, 82, 160 - 22, 128, 160 - 24, 166);
-              ctx.lineTo(160 + 24, 166);
-              ctx.bezierCurveTo(160 + 22, 128, 160 + 30, 82, 160 + 42, 34);
-              ctx.closePath();
-            },
-            traceInner(ctx) {
-              ctx.moveTo(160 - 38, 36);
-              ctx.bezierCurveTo(160 - 26, 82, 160 - 19, 128, 160 - 20, 160);
-              ctx.lineTo(160 + 20, 160);
-              ctx.bezierCurveTo(160 + 19, 128, 160 + 26, 82, 160 + 38, 36);
-              ctx.closePath();
-            }
-          };
-        case "tulip":
-        case "chalice":
-          return {
-            stemmed: true, rimY: 46, rimRx: 38, liquidY: 68, liquidRx: 48,
-            bowlBottomY: 146, stemBottomY: 204, footRx: 40, shamH: 6,
-            traceOuter(ctx) {
-              ctx.moveTo(160 - 38, 46);
-              ctx.bezierCurveTo(160 - 56, 84, 160 - 52, 134, 160, 146);
-              ctx.bezierCurveTo(160 + 52, 134, 160 + 56, 84, 160 + 38, 46);
-              ctx.closePath();
-            },
-            traceInner(ctx) {
-              ctx.moveTo(160 - 34, 48);
-              ctx.bezierCurveTo(160 - 51, 84, 160 - 47, 128, 160, 139);
-              ctx.bezierCurveTo(160 + 47, 128, 160 + 51, 84, 160 + 34, 48);
-              ctx.closePath();
-            }
-          };
-        case "snifter":
-          return {
-            stemmed: true, rimY: 56, rimRx: 35, liquidY: 96, liquidRx: 52,
-            bowlBottomY: 148, stemBottomY: 204, footRx: 42, shamH: 6,
-            traceOuter(ctx) {
-              ctx.moveTo(160 - 35, 56);
-              ctx.bezierCurveTo(160 - 64, 96, 160 - 54, 146, 160, 148);
-              ctx.bezierCurveTo(160 + 54, 146, 160 + 64, 96, 160 + 35, 56);
-              ctx.closePath();
-            },
-            traceInner(ctx) {
-              ctx.moveTo(160 - 32, 58);
-              ctx.bezierCurveTo(160 - 60, 96, 160 - 50, 142, 160, 142);
-              ctx.bezierCurveTo(160 + 50, 142, 160 + 60, 96, 160 + 32, 58);
-              ctx.closePath();
-            }
-          };
-        case "flute":
-          return {
-            stemmed: true, rimY: 36, rimRx: 26, liquidY: 54, liquidRx: 27,
-            bowlBottomY: 148, stemBottomY: 204, footRx: 36, shamH: 6,
-            traceOuter(ctx) {
-              ctx.moveTo(160 - 26, 36);
-              ctx.lineTo(160 - 29, 132);
-              ctx.quadraticCurveTo(160 - 22, 148, 160, 148);
-              ctx.quadraticCurveTo(160 + 22, 148, 160 + 29, 132);
-              ctx.lineTo(160 + 26, 36);
-              ctx.closePath();
-            },
-            traceInner(ctx) {
-              ctx.moveTo(160 - 23, 38);
-              ctx.lineTo(160 - 25, 130);
-              ctx.quadraticCurveTo(160 - 18, 142, 160, 142);
-              ctx.quadraticCurveTo(160 + 18, 142, 160 + 25, 130);
-              ctx.lineTo(160 + 23, 38);
-              ctx.closePath();
-            }
-          };
-        case "mug":
-          return {
-            stemmed: false, hasHandle: true, rimY: 46, rimRx: 44, liquidY: 66, liquidRx: 41,
-            bowlBottomY: 202, stemBottomY: 202, footRx: 44, shamH: 14,
-            traceOuter(ctx) {
-              ctx.moveTo(160 - 44, 46);
-              ctx.lineTo(160 - 44, 198);
-              ctx.quadraticCurveTo(160, 206, 160 + 44, 198);
-              ctx.lineTo(160 + 44, 46);
-              ctx.closePath();
-            },
-            traceInner(ctx) {
-              ctx.moveTo(160 - 39, 48);
-              ctx.lineTo(160 - 39, 184);
-              ctx.quadraticCurveTo(160, 190, 160 + 39, 184);
-              ctx.lineTo(160 + 39, 48);
-              ctx.closePath();
-            }
-          };
-        case "pint":
-        default:
-          return {
-            stemmed: false, rimY: 36, rimRx: 43, liquidY: 56, liquidRx: 40,
-            bowlBottomY: 202, stemBottomY: 202, footRx: 34, shamH: 14,
-            traceOuter(ctx) {
-              ctx.moveTo(160 - 43, 36);
-              ctx.lineTo(160 - 34, 198);
-              ctx.quadraticCurveTo(160, 206, 160 + 34, 198);
-              ctx.lineTo(160 + 43, 36);
-              ctx.closePath();
-            },
-            traceInner(ctx) {
-              ctx.moveTo(160 - 39, 38);
-              ctx.lineTo(160 - 30, 184);
-              ctx.quadraticCurveTo(160, 190, 160 + 30, 184);
-              ctx.lineTo(160 + 39, 38);
-              ctx.closePath();
-            }
-          };
-      }
-    }
-
-    function renderBeerVesselCanvas(canvas, beer) {
-      if (!canvas || !beer) return;
-      try {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = 320;
-        const h = 250;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, w, h);
-
-        const light = THEME_LIGHTING[prefs.theme] || THEME_LIGHTING.speakeasy;
-        const beerHex = srmToBeerHex(beer.srm);
-        const geom = getVesselGeometry(beer.glass);
-
-        const spot = ctx.createRadialGradient(160, 118, 12, 160, 124, 145);
-        spot.addColorStop(0, light.ambientGlow);
-        spot.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = spot;
-        ctx.fillRect(0, 0, w, h);
-
-        const barY = 206;
-        ctx.fillStyle = light.barTop;
-        ctx.fillRect(16, barY, w - 32, h - barY - 8);
-        ctx.strokeStyle = light.barEdge;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(24, barY);
-        ctx.lineTo(w - 24, barY);
-        ctx.stroke();
-
-        if (geom.stemmed) {
-          ctx.fillStyle = "rgba(0,0,0,0.5)";
-          ctx.beginPath();
-          ctx.ellipse(160, geom.stemBottomY + 2, geom.footRx + 2, 6, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = light.crystalTint;
-          ctx.strokeStyle = light.crystalEdge;
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.ellipse(160, geom.stemBottomY, geom.footRx, 5, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = light.specular;
-          ctx.fillRect(157.5, geom.bowlBottomY - 2, 5, geom.stemBottomY - geom.bowlBottomY + 2);
-        }
-
-        ctx.save();
-        ctx.beginPath();
-        geom.traceOuter(ctx);
-        const wallGrad = ctx.createLinearGradient(105, 40, 215, 200);
-        wallGrad.addColorStop(0, light.crystalTint);
-        wallGrad.addColorStop(0.5, "rgba(255,255,255,0.04)");
-        wallGrad.addColorStop(1, light.crystalTint);
-        ctx.fillStyle = wallGrad;
-        ctx.fill();
-        ctx.strokeStyle = light.crystalEdge;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-
-        if (geom.hasHandle) {
-          ctx.beginPath();
-          ctx.moveTo(160 + geom.rimRx - 2, geom.rimY + 18);
-          ctx.bezierCurveTo(160 + geom.rimRx + 30, geom.rimY + 18, 160 + geom.rimRx + 30, geom.bowlBottomY - 24, 160 + geom.rimRx - 2, geom.bowlBottomY - 24);
-          ctx.strokeStyle = light.crystalEdge;
-          ctx.lineWidth = 5;
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        ctx.save();
-        ctx.beginPath();
-        geom.traceInner(ctx);
-        ctx.clip();
-
-        const liqGrad = ctx.createLinearGradient(160 - geom.liquidRx, geom.liquidY, 160 + geom.liquidRx, geom.bowlBottomY);
-        liqGrad.addColorStop(0, shadeHex(beerHex, 1.12));
-        liqGrad.addColorStop(0.5, beerHex);
-        liqGrad.addColorStop(1, shadeHex(beerHex, 0.65));
-        ctx.fillStyle = liqGrad;
-        ctx.fillRect(80, geom.liquidY, 160, geom.bowlBottomY - geom.liquidY + 10);
-
-        ctx.fillStyle = "rgba(255, 255, 255, 0.36)";
-        for (let b = 0; b < 22; b++) {
-          const bx = 160 - geom.liquidRx * 0.68 + ((b * 23) % Math.max(10, Math.round(geom.liquidRx * 1.36)));
-          const by = geom.liquidY + 12 + ((b * 19) % Math.max(12, geom.bowlBottomY - geom.liquidY - 18));
-          ctx.beginPath();
-          ctx.arc(bx, by, (b % 2) + 0.9, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        const isHopWater = /hop water/i.test(beer.name);
-        if (!isHopWater) {
-          const foamHex = /hibiscus|cherry|raspberry|berry|chicha/i.test(beer.name) ? "#FFE4E6" : "#FFFBEB";
-          ctx.fillStyle = foamHex;
-          ctx.fillRect(80, geom.liquidY - 10, 160, 14);
-          ctx.beginPath();
-          ctx.ellipse(160, geom.liquidY - 10, geom.liquidRx, 5, 0, 0, Math.PI * 2);
     function formatGlassLabel(glass) {
       const glassMap = {
         martini: "Martini Glass",
@@ -1953,25 +1840,27 @@
       return glassMap[glass] || "Rocks Glass";
     }
 
-    // =========================================================================
-    // 10. WIRE EVENT LISTENERS & INITIALIZE
+    function formatDrinkGlassBadge(drink) {
+      return `${formatGlassLabel(drink.glass)} • ${drink.method}`;
+    }
+
     // =========================================================================
     // 6. QUIZ MODES, FILTERS, LIFELINES & SCORING
     // =========================================================================
     function formatShortCategoryChip(cat) {
       const shortMap = {
-        "German & Central European Lagers": "German & Euro Lagers",
-        "Belgian/Trappist/Farmhouse Ales": "Belgian & Farmhouse",
-        "British/Irish/Scottish Ales": "British, Irish & Scot",
-        "American & Modern Craft Ales": "American & Craft",
-        "Wheat/Rye/Specialty Grains": "Wheat, Rye & Grain",
-        "Lambic/Wild/Barrel-Aged Beers": "Lambic, Wild & Oak",
-        "Smoked/Spiced/Gruit/Botanical Beers": "Smoked, Spiced & Gruit",
-        "Fruit/Pastry/Experimental Beers": "Fruit & Pastry",
-        "East & Southeast Asian Brews": "East & SE Asia",
-        "African/Middle Eastern/South Asian Brews": "Africa, MENA & S. Asia",
-        "Latin American & Caribbean Chicha/Beers": "Latin Am. & Chicha",
-        "Non-Alcoholic & Hop Water Brews": "0.0% & Hop Water"
+        "Classic Sours & Daisies": "Sours & Daisies",
+        "Spirit-Forward Stirred Classics": "Stirred Classics",
+        "Highballs, Spritzes & Collins": "Highballs & Spritzes",
+        "Tiki & Tropical Island Drinks": "Tiki & Tropical",
+        "Aperitivo, Digestif & Amaro": "Aperitivo & Amaro",
+        "Whiskey & Rye Heritage Cocktails": "Whiskey & Rye",
+        "Agave, Mezcal & Sotol Classics": "Agave & Mezcal",
+        "Rum & Cachaça Global Pour": "Rum & Cachaça",
+        "East & Southeast Asian Cocktails": "East & SE Asia",
+        "Middle Eastern, South Asian & African": "MENA, S. Asia & Africa",
+        "Latin American & Caribbean Chicha/Beers": "Latin Am. & Carib.",
+        "Zero-Proof Mocktails & Botanicals": "0.0% Mocktails"
       };
       return shortMap[cat] || cat;
     }
@@ -1981,7 +1870,7 @@
       const list = ["all", ...CATEGORIES];
       row.innerHTML = list.map(cat => {
         const active = state.categoryFilter === cat;
-        const label = cat === "all" ? `All (${BEERS.length})` : formatShortCategoryChip(cat);
+        const label = cat === "all" ? `All (${DRINKS.length})` : formatShortCategoryChip(cat);
         return `<button data-cat="${cat}" class="cat-chip-btn px-2 py-1 rounded-lg text-[10px] font-semibold whitespace-nowrap transition ${
           active ? "bg-amber-400 text-slate-950" : "surface-elevated text-slate-300 hover:text-white"
         }">${label}</button>`;
@@ -2006,27 +1895,22 @@
         }
         drawerCatSel.value = state.categoryFilter;
       }
-      const drawerSrmSel = document.getElementById("drawerSrmSelect");
-      if (drawerSrmSel) drawerSrmSel.value = state.srmFilter;
     }
 
     function applyDeckFilters() {
-      const filtered = BEERS.filter(b => {
-        if (state.categoryFilter !== "all" && b.category !== state.categoryFilter) return false;
-        if (state.srmFilter !== "all" && b.srmBucket !== state.srmFilter) return false;
+      const filtered = DRINKS.filter(d => {
+        if (state.categoryFilter !== "all" && d.category !== state.categoryFilter) return false;
         return true;
       });
       if (filtered.length < 4) {
         state.categoryFilter = "all";
-        state.srmFilter = "all";
-        state.pool = [...BEERS];
+        state.pool = [...DRINKS];
       } else {
         state.pool = filtered;
       }
 
       const catLabel = state.categoryFilter === "all" ? `All ${state.pool.length}` : formatShortCategoryChip(state.categoryFilter);
-      const srmLabel = state.srmFilter === "all" ? "" : ` • ${state.srmFilter.toUpperCase()}`;
-      document.getElementById("activePoolLabel").textContent = `${catLabel}${srmLabel}`;
+      document.getElementById("activePoolLabel").textContent = catLabel;
 
       renderCategoryChips();
       startRound();
@@ -2058,7 +1942,7 @@
           document.getElementById("modeProgressFill").style.width = `${(state.blitzTimeLeft / 60) * 100}%`;
           if (state.blitzTimeLeft <= 0) {
             clearInterval(state.blitzTimer);
-            openSummaryModal("⚡ Blitz Complete", "Time Up! Great speed-tasting.", state.sessionScore, state.sessionSolved, state.sessionStreak);
+            openSummaryModal("⚡ Blitz Complete", "Time Up! Great speed-mixing.", state.sessionScore, state.sessionSolved, state.sessionStreak);
           }
         }, 100);
       } else if (mode === "sudden") {
@@ -2079,7 +1963,7 @@
         for (let i = 0; i < isoDay.length; i++) seed = (seed * 31 + isoDay.charCodeAt(i)) % 100000;
         const picked = [];
         for (let i = 0; i < 10; i++) {
-          picked.push(BEERS[(seed + i * 53) % BEERS.length]);
+          picked.push(DRINKS[(seed + i * 53) % DRINKS.length]);
         }
         state.dailyQueue = picked;
         state.dailyIndex = 0;
@@ -2111,7 +1995,31 @@
       renderQuizPieChart();
     }
 
-    function drawNextBeer() {
+    function setMeasurementUnits(units) {
+      prefs.units = units === "imperial" ? "imperial" : "metric";
+      const isMetric = prefs.units === "metric";
+
+      document.getElementById("unitMetricBtn").className =
+        isMetric
+          ? "py-2 px-3 rounded-xl text-xs font-semibold border border-amber-400 bg-white/10 text-white"
+          : "py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300";
+      document.getElementById("unitImperialBtn").className =
+        !isMetric
+          ? "py-2 px-3 rounded-xl text-xs font-semibold border border-amber-400 bg-white/10 text-white"
+          : "py-2 px-3 rounded-xl text-xs font-semibold border border-white/10 surface-elevated text-slate-300";
+
+      document.getElementById("atlasUnitToggleBtn").textContent = isMetric ? "⚖️ Metric (mL)" : "🥃 Imperial (oz)";
+      savePrefs();
+
+      if (state.roundAnswered && state.currentDrink) {
+        renderScorecard(Boolean(state.history[state.historyIndex]?.correct), 1.5, 100);
+      }
+      if (state.view === "atlas") {
+        renderAtlas();
+      }
+    }
+
+    function drawNextDrink() {
       if (state.gameMode === "daily" && state.dailyQueue.length > 0) {
         const idx = state.dailyIndex % 10;
         document.getElementById("modeStatusValue").textContent = `${idx + 1}/10`;
@@ -2119,23 +2027,23 @@
         return state.dailyQueue[idx];
       }
       const windowSize = Math.min(24, Math.max(0, state.pool.length - 4));
-      const recent = new Set(state.history.slice(-windowSize).map(h => h.beer.id));
-      const candidates = state.pool.filter(b => !recent.has(b.id));
+      const recent = new Set(state.history.slice(-windowSize).map(h => h.drink.id));
+      const candidates = state.pool.filter(d => !recent.has(d.id));
       const src = candidates.length > 0 ? candidates : state.pool;
       return src[Math.floor(Math.random() * src.length)];
     }
 
     function pickDistractors(target) {
-      const sameCat = state.pool.filter(b => b.id !== target.id && b.category === target.category);
-      const fallback = state.pool.filter(b => b.id !== target.id);
+      const sameCat = state.pool.filter(d => d.id !== target.id && d.category === target.category);
+      const fallback = state.pool.filter(d => d.id !== target.id);
       const src = sameCat.length >= 3 ? sameCat : fallback;
       return [...src].sort(() => Math.random() - 0.5).slice(0, 3);
     }
 
-    function startRound(forcedBeer = null) {
-      const beer = forcedBeer || drawNextBeer();
-      state.currentBeer = beer;
-      state.choices = [beer, ...pickDistractors(beer)].sort(() => Math.random() - 0.5);
+    function startRound(forcedDrink = null) {
+      const drink = forcedDrink || drawNextDrink();
+      state.currentDrink = drink;
+      state.choices = [drink, ...pickDistractors(drink)].sort(() => Math.random() - 0.5);
       state.eliminatedIds = new Set();
       state.usedLifelines = { "5050": false, pct: false, glass: false };
       state.pieExploded = false;
@@ -2143,7 +2051,7 @@
       state.roundAnswered = false;
       state.roundStartTime = Date.now();
 
-      state.history.push({ beer, answered: false, correct: null });
+      state.history.push({ drink, answered: false, correct: null });
       state.historyIndex = state.history.length - 1;
 
       renderRoundState();
@@ -2152,16 +2060,17 @@
     function renderRoundState() {
       document.getElementById("scorecardPanel").classList.add("hidden");
       document.getElementById("lifelinesRow").classList.remove("hidden");
-      document.getElementById("originGlassHintBox").classList.add("hidden");
+      document.getElementById("spiritGlassHintBox").classList.add("hidden");
       document.getElementById("typingEliminatedNote").classList.add("hidden");
 
       document.getElementById("lifeline5050Btn").disabled = state.usedLifelines["5050"];
       document.getElementById("lifelinePctBtn").disabled = state.usedLifelines.pct;
       document.getElementById("lifelineGlassBtn").disabled = state.usedLifelines.glass;
 
+      document.getElementById("fanOutBtnText").textContent = state.pieExploded ? "Nest Slices" : "Fan Out Slices";
       document.getElementById("sliceSwatchDot").style.backgroundColor = "#64748b";
       document.getElementById("sliceInspectorText").textContent =
-        "Tap slice or label to inspect ingredient & 0.1% micro-addition";
+        "Tap slice or label to inspect liquid, modifier, spritz & 0.1% garnish";
 
       renderQuizPieChart();
       renderGuessControls();
@@ -2170,11 +2079,13 @@
 
     function renderQuizPieChart() {
       const svgEl = document.getElementById("pieSvg");
-      const beer = state.currentBeer;
-      if (!svgEl || !beer) return;
+      const drink = state.currentDrink;
+      if (!svgEl || !drink) return;
       const revealPct = state.roundAnswered || state.usedLifelines.pct;
 
-      renderSolidPieWithCallouts(svgEl, beer, {
+      document.getElementById("fanOutBtnText").textContent = state.pieExploded ? "Nest Slices" : "Fan Out Slices";
+
+      renderSolidPieWithCallouts(svgEl, drink, {
         radius: 104,
         exploded: state.pieExploded,
         selectedIdx: state.selectedSliceIdx,
@@ -2183,12 +2094,12 @@
         maxY: 156,
         onSliceTap: (idx, slice) => {
           triggerFeedback("tap");
-          state.pieExploded = true;
           state.selectedSliceIdx = state.selectedSliceIdx === idx ? null : idx;
           document.getElementById("sliceSwatchDot").style.backgroundColor = slice.hex;
+          const volStr = formatVolumeFromPct(slice.pct, drink.baseMl, 1);
           if (revealPct) {
             document.getElementById("sliceInspectorText").textContent =
-              `${slice.name} — ${formatPctLabel(slice.pct)} (${slice.hex})`;
+              `${slice.name} — ${formatPctLabel(slice.pct)} (${volStr} • ${slice.hex})`;
           } else {
             document.getElementById("sliceInspectorText").textContent =
               `${slice.name} • ${slice.hex} (Hidden until Show % or solve)`;
@@ -2217,7 +2128,7 @@
             >
               <div class="min-w-0">
                 <div class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">${c.name}</div>
-                <div class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">${formatShortCategoryChip(c.category)} • ${c.abv} • ${c.srm} SRM</div>
+                <div class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">${formatShortCategoryChip(c.category)} • ${formatGlassLabel(c.glass)}</div>
               </div>
               <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-black/35 text-[10px] sm:text-xs font-mono-code text-slate-400 flex items-center justify-center shrink-0">${idx + 1}</span>
             </button>
@@ -2225,7 +2136,7 @@
         }).join("");
 
         grid.querySelectorAll(".choice-btn").forEach(btn => {
-          btn.addEventListener("click", () => handleGuess(btn.dataset.choiceId === state.currentBeer.id, btn.dataset.choiceId));
+          btn.addEventListener("click", () => handleGuess(btn.dataset.choiceId === state.currentDrink.id, btn.dataset.choiceId));
         });
       } else {
         grid.classList.add("hidden");
@@ -2245,7 +2156,7 @@
         row.innerHTML = "";
         return;
       }
-      const matches = BEERS.filter(b => b.name.toLowerCase().includes(q)).slice(0, 6);
+      const matches = DRINKS.filter(d => d.name.toLowerCase().includes(q)).slice(0, 6);
       row.innerHTML = matches.map(m =>
         `<button type="button" data-suggest="${m.name}" class="suggest-btn px-2 py-1 rounded-lg surface-elevated hover:border-amber-400/50 text-[11px] text-slate-200">${m.name}</button>`
       ).join("");
@@ -2261,7 +2172,7 @@
       if (state.roundAnswered) return;
       const val = document.getElementById("typingInput").value.trim().toLowerCase();
       if (!val) return;
-      handleGuess(val === state.currentBeer.name.toLowerCase(), null);
+      handleGuess(val === state.currentDrink.name.toLowerCase(), null);
     }
 
     function applyLifeline(type) {
@@ -2271,7 +2182,7 @@
 
       if (type === "5050") {
         document.getElementById("lifeline5050Btn").disabled = true;
-        const wrongs = state.choices.filter(c => c.id !== state.currentBeer.id).slice(0, 2);
+        const wrongs = state.choices.filter(c => c.id !== state.currentDrink.id).slice(0, 2);
         wrongs.forEach(w => state.eliminatedIds.add(w.id));
         if (state.inputMode === "choice") {
           renderGuessControls();
@@ -2285,11 +2196,11 @@
         renderQuizPieChart();
       } else if (type === "glass") {
         document.getElementById("lifelineGlassBtn").disabled = true;
-        const b = state.currentBeer;
-        document.getElementById("hintOriginVal").textContent = b.origin;
-        document.getElementById("hintGlassVal").textContent = formatBeerGlassLabel(b);
-        document.getElementById("hintAbvSrmVal").textContent = `${b.abv} • ${b.srm} SRM`;
-        document.getElementById("originGlassHintBox").classList.remove("hidden");
+        const d = state.currentDrink;
+        document.getElementById("hintSpiritVal").textContent = `${d.spirit} (${d.origin})`;
+        document.getElementById("hintGlassVal").textContent = formatGlassLabel(d.glass);
+        document.getElementById("hintMethodVal").textContent = d.method;
+        document.getElementById("spiritGlassHintBox").classList.remove("hidden");
       }
     }
 
@@ -2299,7 +2210,7 @@
       state.pieExploded = true;
 
       const elapsed = Math.max(0.4, (Date.now() - state.roundStartTime) / 1000);
-      const beer = state.currentBeer;
+      const drink = state.currentDrink;
 
       state.sessionAttempts++;
       stats.totalAttempts++;
@@ -2311,7 +2222,7 @@
         state.sessionStreak++;
         stats.totalSolved++;
         if (state.sessionStreak > stats.bestStreak) stats.bestStreak = state.sessionStreak;
-        if (!stats.masteredIds.includes(beer.id)) stats.masteredIds.push(beer.id);
+        if (!stats.masteredIds.includes(drink.id)) stats.masteredIds.push(drink.id);
 
         const speedBonus = Math.max(0, Math.round(40 - elapsed * 4));
         const streakBonus = Math.min(50, state.sessionStreak * 5);
@@ -2337,7 +2248,7 @@
           updateHUD();
           renderScorecard(false, elapsed, 0);
           setTimeout(() => {
-            openSummaryModal("💀 Sudden Death Over", `Missed on ${beer.name}!`, state.sessionScore, state.sessionSolved, endedStreak);
+            openSummaryModal("💀 Sudden Death Over", `Missed on ${drink.name}!`, state.sessionScore, state.sessionSolved, endedStreak);
           }, 650);
           return;
         }
@@ -2357,20 +2268,20 @@
         state.dailyIndex++;
         if (state.dailyIndex >= 10) {
           setTimeout(() => {
-            openSummaryModal("📅 Daily 10 Complete", "You completed all 10 daily beer styles!", state.sessionScore, state.sessionSolved, stats.bestStreak);
+            openSummaryModal("📅 Daily 10 Complete", "You completed all 10 daily drinks!", state.sessionScore, state.sessionSolved, stats.bestStreak);
           }, 700);
         }
       }
     }
 
     function renderScorecard(isCorrect, elapsed, earned, pickedId = null) {
-      const beer = state.currentBeer;
+      const drink = state.currentDrink;
       renderQuizPieChart();
 
       document.querySelectorAll(".choice-btn").forEach(btn => {
         btn.disabled = true;
         const cid = btn.dataset.choiceId;
-        if (cid === beer.id) {
+        if (cid === drink.id) {
           btn.classList.add("!border-emerald-400", "!bg-emerald-500/20");
         } else if (cid === pickedId && !isCorrect) {
           btn.classList.add("!border-rose-400", "!bg-rose-500/20");
@@ -2388,33 +2299,36 @@
         ? "px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0"
         : "px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40 shrink-0";
 
-      document.getElementById("revealedName").textContent = beer.name;
+      document.getElementById("revealedName").textContent = drink.name;
       document.getElementById("revealedMeta").textContent =
-        `${beer.category} • ${beer.origin} • ${beer.abv} • ${beer.srm} SRM`;
+        `${drink.category} • ${drink.origin} • ${formatDrinkGlassBadge(drink)}`;
 
       document.getElementById("scTime").textContent = `${elapsed.toFixed(1)}s`;
       document.getElementById("scPoints").textContent = isCorrect ? `+${earned}` : "0";
       document.getElementById("scSolved").textContent = `${state.sessionSolved}/${state.sessionAttempts}`;
       const acc = Math.round((state.sessionSolved / Math.max(1, state.sessionAttempts)) * 100);
       document.getElementById("scAccuracy").textContent = `${acc}%`;
-      document.getElementById("scNote").textContent = beer.note;
+      document.getElementById("scNote").textContent = `${drink.note} ${drink.prep}`;
 
-      renderBeerVesselCanvas(document.getElementById("quizGlassCanvas"), beer);
+      renderCocktailGlassCanvas(document.getElementById("quizGlassCanvas"), drink);
 
-      document.getElementById("scSwatchBar").innerHTML = beer.slices
+      document.getElementById("scSwatchBar").innerHTML = drink.slices
         .map(s => `<div style="width:${Math.max(1, s.pct)}%; background-color:${s.hex};" title="${s.name}: ${formatPctLabel(s.pct)}"></div>`)
         .join("");
 
-      document.getElementById("scIngredientList").innerHTML = beer.slices
-        .map(s => `
-          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-black/30 border border-white/5 text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20" style="background-color:${s.hex};"></span>
-              <span class="text-slate-200 truncate">${s.name}</span>
+      document.getElementById("scIngredientList").innerHTML = drink.slices
+        .map(s => {
+          const vol = formatVolumeFromPct(s.pct, drink.baseMl, 1);
+          return `
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-black/30 border border-white/5 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20" style="background-color:${s.hex};"></span>
+                <span class="text-slate-200 truncate">${s.name}</span>
+              </div>
+              <span class="font-mono-code font-bold text-amber-300 ml-2 shrink-0">${formatPctLabel(s.pct)} • ${vol}</span>
             </div>
-            <span class="font-mono-code font-bold text-amber-300 ml-2 shrink-0">${formatPctLabel(s.pct)}</span>
-          </div>
-        `).join("");
+          `;
+        }).join("");
     }
 
     function stepHistory(delta) {
@@ -2426,8 +2340,8 @@
       }
       state.historyIndex = target;
       const item = state.history[target];
-      state.currentBeer = item.beer;
-      state.choices = [item.beer, ...pickDistractors(item.beer)].sort(() => Math.random() - 0.5);
+      state.currentDrink = item.drink;
+      state.choices = [item.drink, ...pickDistractors(item.drink)].sort(() => Math.random() - 0.5);
       state.eliminatedIds = new Set();
       state.usedLifelines = { "5050": false, pct: false, glass: false };
       state.pieExploded = item.answered;
@@ -2457,7 +2371,7 @@
     }
 
     // =========================================================================
-    // 7. 552-STYLE ATLAS & 2X HIGH-DPI PNG EXPORT
+    // 7. 552-STYLE ATLAS, BATCH SCALER & 2X HIGH-DPI PNG EXPORT
     // =========================================================================
     function switchPrimaryView(viewName) {
       state.view = viewName;
@@ -2485,21 +2399,21 @@
       const q = document.getElementById("atlasSearchInput").value.trim().toLowerCase();
       const cat = document.getElementById("atlasCategorySelect").value;
 
-      state.atlasFiltered = BEERS.filter(b => {
-        if (cat !== "all" && b.category !== cat) return false;
+      state.atlasFiltered = DRINKS.filter(d => {
+        if (cat !== "all" && d.category !== cat) return false;
         if (!q) return true;
         return (
-          b.name.toLowerCase().includes(q) ||
-          b.origin.toLowerCase().includes(q) ||
-          b.yeast.toLowerCase().includes(q) ||
-          b.hops.toLowerCase().includes(q) ||
-          b.slices.some(s => s.name.toLowerCase().includes(q))
+          d.name.toLowerCase().includes(q) ||
+          d.origin.toLowerCase().includes(q) ||
+          d.spirit.toLowerCase().includes(q) ||
+          d.method.toLowerCase().includes(q) ||
+          d.slices.some(s => s.name.toLowerCase().includes(q))
         );
       });
 
       if (state.atlasFiltered.length === 0) {
-        state.atlasFiltered = [...BEERS];
-        showToast("Showing all 552 beer styles", "🔍");
+        state.atlasFiltered = [...DRINKS];
+        showToast("Showing all 552 cocktails & mocktails", "🔍");
       }
       state.atlasIndex = 0;
       state.atlasSelectedIdx = null;
@@ -2507,20 +2421,25 @@
     }
 
     function renderAtlas() {
-      const beer = state.atlasFiltered[state.atlasIndex] || BEERS[0];
+      const drink = state.atlasFiltered[state.atlasIndex] || DRINKS[0];
+      const servings = Math.max(1, Math.min(120, Number(state.batchServings) || 1));
+
       document.getElementById("atlasCounterLabel").textContent = `${state.atlasIndex + 1}/${state.atlasFiltered.length}`;
       document.getElementById("atlasGridCount").textContent = state.atlasFiltered.length;
+      document.getElementById("atlasUnitToggleBtn").textContent = prefs.units === "metric" ? "⚖️ Metric (mL)" : "🥃 Imperial (oz)";
 
-      document.getElementById("atlasBeerCategory").textContent = beer.category;
-      document.getElementById("atlasBeerTitle").textContent = beer.name;
-      document.getElementById("atlasBeerSubtitle").textContent = `${beer.origin} • ${beer.abv} • ${beer.srm} SRM`;
-      document.getElementById("atlasGlassBadge").textContent = formatBeerGlassLabel(beer);
-      document.getElementById("atlasBeerNotes").textContent = beer.note;
-      document.getElementById("atlasYeastVal").textContent = beer.yeast;
-      document.getElementById("atlasHopsVal").textContent = beer.hops;
+      document.getElementById("atlasDrinkCategory").textContent = drink.category;
+      document.getElementById("atlasDrinkTitle").textContent = drink.name;
+      document.getElementById("atlasDrinkSubtitle").textContent = `${drink.origin} • ${formatDrinkGlassBadge(drink)}`;
+      document.getElementById("atlasGlassBadge").textContent = formatDrinkGlassBadge(drink);
+      document.getElementById("atlasDrinkNotes").textContent = drink.note;
+      document.getElementById("atlasSpiritVal").textContent = drink.spirit;
+      document.getElementById("atlasMethodVal").textContent = drink.method;
+      document.getElementById("atlasBatchTotalVal").textContent = formatTotalBatchVolume(drink.baseMl, servings);
+      document.getElementById("atlasPrepVal").textContent = drink.prep;
 
-      renderBeerVesselCanvas(document.getElementById("atlasGlassCanvas"), beer);
-      renderSolidPieWithCallouts(document.getElementById("atlasPieSvg"), beer, {
+      renderCocktailGlassCanvas(document.getElementById("atlasGlassCanvas"), drink);
+      renderSolidPieWithCallouts(document.getElementById("atlasPieSvg"), drink, {
         radius: 98,
         exploded: state.atlasExploded,
         selectedIdx: state.atlasSelectedIdx,
@@ -2529,29 +2448,31 @@
         maxY: 152,
         onSliceTap: (idx, slice) => {
           triggerFeedback("tap");
-          state.atlasExploded = true;
           state.atlasSelectedIdx = state.atlasSelectedIdx === idx ? null : idx;
           renderAtlas();
-          showToast(`${slice.name}: ${formatPctLabel(slice.pct)} (${slice.hex})`, "🍺");
+          const vol = formatVolumeFromPct(slice.pct, drink.baseMl, servings);
+          showToast(`${slice.name}: ${formatPctLabel(slice.pct)} (${vol} • ${slice.hex})`, "🍸");
         }
       });
 
-      document.getElementById("atlasLegendList").innerHTML = beer.slices.map((s, idx) => `
-        <button type="button" data-leg-idx="${idx}" class="atlas-leg-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg border text-xs text-left transition ${
-          state.atlasSelectedIdx === idx ? "accent-pill" : "bg-white/5 border-white/5 hover:border-white/20"
-        }">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/25" style="background-color:${s.hex};"></span>
-            <span class="text-slate-200 truncate">${s.name}</span>
-          </div>
-          <span class="font-mono-code font-bold text-amber-300 ml-2 shrink-0">${formatPctLabel(s.pct)}</span>
-        </button>
-      `).join("");
+      document.getElementById("atlasLegendList").innerHTML = drink.slices.map((s, idx) => {
+        const vol = formatVolumeFromPct(s.pct, drink.baseMl, servings);
+        return `
+          <button type="button" data-leg-idx="${idx}" class="atlas-leg-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg border text-xs text-left transition ${
+            state.atlasSelectedIdx === idx ? "accent-pill" : "bg-white/5 border-white/5 hover:border-white/20"
+          }">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/25" style="background-color:${s.hex};"></span>
+              <span class="text-slate-200 truncate">${s.name}</span>
+            </div>
+            <span class="font-mono-code font-bold text-amber-300 ml-2 shrink-0">${formatPctLabel(s.pct)} • ${vol}</span>
+          </button>
+        `;
+      }).join("");
 
       document.querySelectorAll(".atlas-leg-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const i = Number(btn.dataset.legIdx);
-          state.atlasExploded = true;
           state.atlasSelectedIdx = state.atlasSelectedIdx === i ? null : i;
           renderAtlas();
         });
@@ -2573,17 +2494,17 @@
       });
 
       const grid = document.getElementById("atlasGrid");
-      grid.innerHTML = state.atlasFiltered.map((b, idx) => {
+      grid.innerHTML = state.atlasFiltered.map((d, idx) => {
         const active = idx === state.atlasIndex;
-        const gradStops = buildConicStops(b.slices);
+        const gradStops = buildConicStops(d.slices);
         return `
           <button data-aidx="${idx}" class="atlas-card-btn p-2 rounded-xl text-left transition flex items-center gap-2 border min-w-0 ${
             active ? "accent-pill" : "surface-elevated hover:border-white/25"
           }">
             <span class="w-7 h-7 rounded-full shrink-0 border border-white/20" style="background: conic-gradient(${gradStops});"></span>
             <div class="min-w-0">
-              <div class="text-xs font-bold text-white truncate">${b.name}</div>
-              <div class="text-[10px] text-slate-400 truncate">${formatShortCategoryChip(b.category)} • ${b.abv} • ${b.srm} SRM</div>
+              <div class="text-xs font-bold text-white truncate">${d.name}</div>
+              <div class="text-[10px] text-slate-400 truncate">${formatShortCategoryChip(d.category)} • ${formatGlassLabel(d.glass)}</div>
             </div>
           </button>
         `;
@@ -2610,8 +2531,9 @@
     }
 
     function exportAtlasCardPNG() {
-      const beer = state.atlasFiltered[state.atlasIndex];
-      if (!beer) return;
+      const drink = state.atlasFiltered[state.atlasIndex];
+      if (!drink) return;
+      const servings = Math.max(1, Math.min(120, Number(state.batchServings) || 1));
       const scale = 2;
       const baseW = 960;
       const baseH = 540;
@@ -2629,20 +2551,20 @@
 
       ctx.fillStyle = "#f59e0b";
       ctx.font = "bold 15px Inter, sans-serif";
-      ctx.fillText(`BEERPIE 2X BREWING ATLAS • ${beer.category.toUpperCase()}`, 44, 54);
+      ctx.fillText(`COCKTAILPIE 2X MIXOLOGY ATLAS • ${drink.category.toUpperCase()}`, 44, 54);
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 34px Georgia, serif";
-      ctx.fillText(beer.name, 44, 98);
+      ctx.fillText(drink.name, 44, 98);
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = "15px Inter, sans-serif";
-      ctx.fillText(`${beer.origin}  •  ${beer.abv}  •  ${beer.srm} SRM  •  ${beer.hops}`, 44, 130);
+      ctx.fillText(`${drink.origin}  •  ${formatDrinkGlassBadge(drink)}  •  Serves ${servings}`, 44, 130);
 
       const cx = 210, cy = 335, r = 126;
-      const sweeps = computeVisualSweeps(beer.slices);
+      const sweeps = computeVisualSweeps(drink.slices);
       let start = -Math.PI / 2;
-      beer.slices.forEach((s, idx) => {
+      drink.slices.forEach((s, idx) => {
         const sweepRad = (sweeps[idx] * Math.PI) / 180;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
@@ -2657,8 +2579,8 @@
       });
 
       let ly = 186;
-      const stepY = Math.min(34, Math.max(22, Math.floor(310 / Math.max(1, beer.slices.length))));
-      beer.slices.forEach(s => {
+      const stepY = Math.min(34, Math.max(22, Math.floor(310 / Math.max(1, drink.slices.length))));
+      drink.slices.forEach(s => {
         if (ly > baseH - 36) return;
         ctx.fillStyle = s.hex;
         ctx.beginPath();
@@ -2668,16 +2590,17 @@
         ctx.font = "600 15px Inter, sans-serif";
         ctx.fillText(s.name, 422, ly);
         ctx.fillStyle = "#fbbf24";
-        ctx.font = "bold 15px monospace";
-        ctx.fillText(formatPctLabel(s.pct), 860, ly);
+        ctx.font = "bold 14px monospace";
+        const vol = formatVolumeFromPct(s.pct, drink.baseMl, servings);
+        ctx.fillText(`${formatPctLabel(s.pct)} • ${vol}`, 760, ly);
         ly += stepY;
       });
 
       const a = document.createElement("a");
-      a.download = `${beer.id}-beerpie-2x.png`;
+      a.download = `${drink.id}-cocktailpie-2x.png`;
       a.href = canvas.toDataURL("image/png");
       a.click();
-      showToast(`Saved 2x PNG for ${beer.name}!`, "📸");
+      showToast(`Saved 2x PNG for ${drink.name}!`, "📸");
     }
 
     // =========================================================================
@@ -2688,8 +2611,8 @@
       document.getElementById("hudStreak").textContent = state.sessionStreak;
       const rank = getRank();
       document.getElementById("headerRankBadge").textContent = rank.short;
-      document.getElementById("headerTotalBadge").textContent = `${BEERS.length}`;
-      document.getElementById("navAtlasCount").textContent = BEERS.length;
+      document.getElementById("headerTotalBadge").textContent = `${DRINKS.length}`;
+      document.getElementById("navAtlasCount").textContent = DRINKS.length;
     }
 
     function getRank() {
@@ -2700,9 +2623,9 @@
       return r;
     }
 
-    function toggleBrewmasterDrawer(open) {
+    function toggleBarbackDrawer(open) {
       document.getElementById("drawerBackdrop").classList.toggle("open", open);
-      document.getElementById("brewmasterDrawer").classList.toggle("open", open);
+      document.getElementById("barbackDrawer").classList.toggle("open", open);
       if (open) {
         const rank = getRank();
         const nextIdx = RANKS.findIndex(r => r.title === rank.title) + 1;
@@ -2715,9 +2638,8 @@
         document.getElementById("drawerXpBar").style.width = `${pct}%`;
         document.getElementById("statSolvedVal").textContent = stats.totalSolved;
         document.getElementById("statStreakVal").textContent = stats.bestStreak;
-        document.getElementById("statMasteredVal").textContent = `${stats.masteredIds.length}/${BEERS.length}`;
+        document.getElementById("statMasteredVal").textContent = `${stats.masteredIds.length}/${DRINKS.length}`;
         document.getElementById("drawerCategorySelect").value = state.categoryFilter;
-        document.getElementById("drawerSrmSelect").value = state.srmFilter;
 
         document.getElementById("badgesGrid").innerHTML = BADGES.map(b => {
           const unlocked = b.check(stats);
@@ -2742,16 +2664,16 @@
       savePrefs();
 
       if (state.view === "atlas") {
-        renderBeerVesselCanvas(document.getElementById("atlasGlassCanvas"), state.atlasFiltered[state.atlasIndex]);
+        renderCocktailGlassCanvas(document.getElementById("atlasGlassCanvas"), state.atlasFiltered[state.atlasIndex]);
       }
-      if (state.roundAnswered && state.currentBeer) {
-        renderBeerVesselCanvas(document.getElementById("quizGlassCanvas"), state.currentBeer);
+      if (state.roundAnswered && state.currentDrink) {
+        renderCocktailGlassCanvas(document.getElementById("quizGlassCanvas"), state.currentDrink);
       }
     }
 
     function copyShareSummary() {
       const rank = getRank();
-      const text = `🍺 BeerPie (${BEERS.length} Styles) — ${rank.title} | Score: ${state.sessionScore} | Streak: 🔥 ${state.sessionStreak} | Mastered: ${stats.masteredIds.length}/${BEERS.length}`;
+      const text = `🍸 CocktailPie (${DRINKS.length} Drinks) — ${rank.title} | Score: ${state.sessionScore} | Streak: 🔥 ${state.sessionStreak} | Mastered: ${stats.masteredIds.length}/${DRINKS.length}`;
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);
@@ -2760,31 +2682,17 @@
         document.execCommand("copy");
         showToast("Copied score summary!", "📋");
       } catch (e) {
-        showToast(text, "🍺");
+        showToast(text, "🍸");
       }
       document.body.removeChild(ta);
     }
 
-    function formatBeerGlassLabel(beer) {
-      const glassMap = {
-        pilsner: "Pilsner Glass",
-        weizen: "Weizen Glass",
-        tulip: "Tulip Glass",
-        chalice: "Abbey Chalice",
-        snifter: "Snifter Glass",
-        flute: "Sparkling Flute",
-        mug: "Taproom Mug",
-        pint: "Imperial Pint"
-      };
-      return `${glassMap[beer.glass] || "Pint Glass"} • ${beer.srm} SRM`;
-    }
-
     // =========================================================================
-    // 9. WIRE EVENT LISTENERS & INITIALIZE
+    // 9. WIRE EVENT LISTENERS & INITIALIZE IMMEDIATELY
     // =========================================================================
-    function initBeerPie() {
-      const datalist = document.getElementById("beerDatalist");
-      datalist.innerHTML = BEERS.map(b => `<option value="${b.name}"></option>`).join("");
+    function initCocktailPie() {
+      const datalist = document.getElementById("drinkDatalist");
+      datalist.innerHTML = DRINKS.map(d => `<option value="${d.name}"></option>`).join("");
 
       const atlasCatSel = document.getElementById("atlasCategorySelect");
       CATEGORIES.forEach((c, idx) => {
@@ -2797,10 +2705,10 @@
       document.getElementById("navQuizBtn").addEventListener("click", () => switchPrimaryView("quiz"));
       document.getElementById("navAtlasBtn").addEventListener("click", () => switchPrimaryView("atlas"));
       document.getElementById("shareBtn").addEventListener("click", copyShareSummary);
-      document.getElementById("openDrawerBtn").addEventListener("click", () => toggleBrewmasterDrawer(true));
-      document.getElementById("activePoolPillBtn").addEventListener("click", () => toggleBrewmasterDrawer(true));
-      document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleBrewmasterDrawer(false));
-      document.getElementById("drawerBackdrop").addEventListener("click", () => toggleBrewmasterDrawer(false));
+      document.getElementById("openDrawerBtn").addEventListener("click", () => toggleBarbackDrawer(true));
+      document.getElementById("activePoolPillBtn").addEventListener("click", () => toggleBarbackDrawer(true));
+      document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleBarbackDrawer(false));
+      document.getElementById("drawerBackdrop").addEventListener("click", () => toggleBarbackDrawer(false));
 
       document.querySelectorAll(".mode-btn").forEach(btn => {
         btn.addEventListener("click", () => setGameMode(btn.dataset.mode));
@@ -2812,25 +2720,25 @@
         setInputMode(state.inputMode === "choice" ? "typing" : "choice");
       });
 
-      document.getElementById("drawerSrmSelect").addEventListener("change", e => {
-        state.srmFilter = e.target.value;
-        applyDeckFilters();
+      document.getElementById("unitMetricBtn").addEventListener("click", () => setMeasurementUnits("metric"));
+      document.getElementById("unitImperialBtn").addEventListener("click", () => setMeasurementUnits("imperial"));
+      document.getElementById("atlasUnitToggleBtn").addEventListener("click", () => {
+        setMeasurementUnits(prefs.units === "metric" ? "imperial" : "metric");
       });
+
       document.getElementById("drawerCategorySelect").addEventListener("change", e => {
         state.categoryFilter = e.target.value;
         applyDeckFilters();
       });
       document.getElementById("drawerResetFiltersBtn").addEventListener("click", () => {
         state.categoryFilter = "all";
-        state.srmFilter = "all";
         applyDeckFilters();
-        showToast("Showing all 552 beer styles", "🔄");
+        showToast("Showing all 552 cocktails & mocktails", "🔄");
       });
 
       document.getElementById("fanOutBtn").addEventListener("click", () => {
         triggerFeedback("tap");
         state.pieExploded = !state.pieExploded;
-        if (!state.pieExploded) state.selectedSliceIdx = null;
         renderQuizPieChart();
       });
       document.getElementById("lifeline5050Btn").addEventListener("click", () => applyLifeline("5050"));
@@ -2844,11 +2752,11 @@
       });
       document.getElementById("submitTypingBtn").addEventListener("click", submitTypingAnswer);
       document.getElementById("firstLetterBtn").addEventListener("click", () => {
-        if (state.roundAnswered || !state.currentBeer) return;
-        const ch = state.currentBeer.name.charAt(0);
+        if (state.roundAnswered || !state.currentDrink) return;
+        const ch = state.currentDrink.name.charAt(0);
         if (!typingInput.value.trim()) typingInput.value = ch;
         typingInput.focus();
-        showToast(`Starts with "${ch.toUpperCase()}" (${state.currentBeer.name.length} chars)`, "💡");
+        showToast(`Starts with "${ch.toUpperCase()}" (${state.currentDrink.name.length} chars)`, "💡");
       });
       document.getElementById("skipRoundBtn").addEventListener("click", () => handleGuess(false, null));
 
@@ -2857,11 +2765,11 @@
         startRound();
       });
       document.getElementById("viewInAtlasBtn").addEventListener("click", () => {
-        if (!state.currentBeer) return;
+        if (!state.currentDrink) return;
         document.getElementById("atlasSearchInput").value = "";
         document.getElementById("atlasCategorySelect").value = "all";
-        state.atlasFiltered = [...BEERS];
-        const idx = state.atlasFiltered.findIndex(b => b.id === state.currentBeer.id);
+        state.atlasFiltered = [...DRINKS];
+        const idx = state.atlasFiltered.findIndex(d => d.id === state.currentDrink.id);
         state.atlasIndex = idx >= 0 ? idx : 0;
         state.atlasSelectedIdx = null;
         switchPrimaryView("atlas");
@@ -2871,6 +2779,10 @@
 
       document.getElementById("atlasSearchInput").addEventListener("input", filterAtlasCatalog);
       document.getElementById("atlasCategorySelect").addEventListener("change", filterAtlasCatalog);
+      document.getElementById("batchServingsInput").addEventListener("input", e => {
+        state.batchServings = Math.max(1, Math.min(120, Number(e.target.value) || 1));
+        renderAtlas();
+      });
       document.getElementById("atlasPrevBtn").addEventListener("click", () => {
         const n = state.atlasFiltered.length;
         state.atlasIndex = (state.atlasIndex - 1 + n) % n;
@@ -2896,11 +2808,11 @@
         renderAtlas();
       });
       document.getElementById("atlasSavePngBtn").addEventListener("click", exportAtlasCardPNG);
-      document.getElementById("atlasQuizBeerBtn").addEventListener("click", () => {
-        const b = state.atlasFiltered[state.atlasIndex];
-        if (!b) return;
+      document.getElementById("atlasQuizDrinkBtn").addEventListener("click", () => {
+        const d = state.atlasFiltered[state.atlasIndex];
+        if (!d) return;
         switchPrimaryView("quiz");
-        startRound(b);
+        startRound(d);
       });
 
       document.getElementById("modalCloseBtn").addEventListener("click", () => {
@@ -2939,7 +2851,7 @@
         state.sessionAttempts = 0;
         saveStats();
         updateHUD();
-        toggleBrewmasterDrawer(false);
+        toggleBarbackDrawer(false);
         showToast("Progress reset!", "🔄");
       });
 
@@ -2948,7 +2860,7 @@
         if (state.view === "quiz") {
           if (["1", "2", "3", "4"].includes(e.key) && !state.roundAnswered && state.inputMode === "choice") {
             const c = state.choices[Number(e.key) - 1];
-            if (c && !state.eliminatedIds.has(c.id)) handleGuess(c.id === state.currentBeer.id, c.id);
+            if (c && !state.eliminatedIds.has(c.id)) handleGuess(c.id === state.currentDrink.id, c.id);
           } else if ((e.key === " " || e.key === "Enter") && state.roundAnswered) {
             e.preventDefault();
             startRound();
@@ -2957,16 +2869,13 @@
       });
 
       applyTheme(prefs.theme);
+      setMeasurementUnits(prefs.units);
       renderCategoryChips();
       updateHUD();
       startRound();
     }
 
-    if (document.readyState === "loading") {
-      window.addEventListener("DOMContentLoaded", initBeerPie);
-    } else {
-      initBeerPie();
-    }
+    initCocktailPie();
   </script>
 </body>
 </html>
